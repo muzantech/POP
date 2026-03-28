@@ -7,20 +7,21 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
         *{margin:0;padding:0;box-sizing:border-box}
-        :root{--accent:#6366f1;--accent-light:#818cf8;--bg:#eef0f7;--surface:rgba(255,255,255,0.85);--surface-strong:rgba(255,255,255,0.96);--border:rgba(99,102,241,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:16px;--shadow:0 8px 24px -8px rgba(99,102,241,0.18)}
-        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.85);--surface-strong:rgba(30,37,48,0.95);--border:rgba(99,102,241,0.25);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e}
+        :root{--accent:#FACC15;--accent-light:#FDE047;--bg:#eef0f7;--surface:rgba(255,255,255,0.85);--surface-strong:rgba(255,255,255,0.96);--border:rgba(250,204,21,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:16px;--shadow:0 8px 24px -8px rgba(250,204,21,0.18)}
+        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.85);--surface-strong:rgba(30,37,48,0.95);--border:rgba(250,204,21,0.25);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh}
         .animated-bg{position:fixed;inset:0;z-index:-2;background:var(--bg)}
-        .animated-bg::before{content:'';position:absolute;top:-40%;left:-20%;width:80%;height:80%;background:radial-gradient(ellipse,rgba(99,102,241,0.12) 0%,transparent 70%);animation:pulse 8s ease-in-out infinite}
+        .animated-bg::before{content:'';position:absolute;top:-40%;left:-20%;width:80%;height:80%;background:radial-gradient(ellipse,rgba(250,204,21,0.12) 0%,transparent 70%);animation:pulse 8s ease-in-out infinite}
         @keyframes pulse{0%,100%{transform:scale(1) translate(0,0)}50%{transform:scale(1.1) translate(5%,3%)}}
 
         .topbar{background:var(--surface-strong);border-bottom:1px solid var(--border);padding:0 24px;height:64px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100;backdrop-filter:blur(20px)}
         .topbar-left{display:flex;align-items:center;gap:16px}
         .logo{font-size:20px;font-weight:800;background:linear-gradient(135deg,var(--accent),var(--accent-light));-webkit-background-clip:text;-webkit-text-fill-color:transparent}
         .back-btn{display:flex;align-items:center;gap:8px;color:var(--text-muted);font-size:14px;text-decoration:none;padding:8px 14px;border-radius:50px;border:1px solid var(--border);transition:all 0.2s}
-        .back-btn:hover{color:var(--text);border-color:var(--accent);background:var(--accent-dim,rgba(99,102,241,0.08))}
+        .back-btn:hover{color:var(--text);border-color:var(--accent);background:var(--accent-dim,rgba(250,204,21,0.08))}
         .user-badge{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:50px;padding:6px 14px;font-size:14px;font-weight:600}
 
         .container{max-width:1000px;margin:0 auto;padding:32px 20px}
@@ -55,7 +56,7 @@
         .badge-green{background:rgba(16,185,129,0.12);color:var(--green)}
         .badge-yellow{background:rgba(245,158,11,0.12);color:var(--warning)}
         .badge-gray{background:rgba(100,116,139,0.12);color:var(--text-muted)}
-        .badge-blue{background:rgba(99,102,241,0.12);color:var(--accent)}
+        .badge-blue{background:rgba(250,204,21,0.12);color:var(--accent)}
 
         .empty-state{text-align:center;padding:60px 20px;color:var(--text-muted)}
         .empty-state i{font-size:48px;margin-bottom:16px;display:block;opacity:0.4}
@@ -87,7 +88,7 @@
 
         .replies{display:flex;flex-direction:column;gap:16px}
         .reply-item{padding:16px;border-radius:14px;border:1px solid var(--border)}
-        .reply-item.user-reply{background:rgba(99,102,241,0.06);border-color:rgba(99,102,241,0.2)}
+        .reply-item.user-reply{background:rgba(250,204,21,0.06);border-color:rgba(250,204,21,0.2)}
         .reply-item.admin-reply{background:rgba(16,185,129,0.06);border-color:rgba(16,185,129,0.2)}
         .reply-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px}
         .reply-author{font-size:13px;font-weight:700}
@@ -104,6 +105,34 @@
         .toast.success{border-left:4px solid var(--green)}
         .toast.error{border-left:4px solid var(--error)}
         .toast.info{border-left:4px solid var(--accent)}
+
+        @media(max-width:768px){
+            .container{padding:20px 12px;}
+            .page-header{flex-direction:column;align-items:flex-start;}
+            .ticket-card{flex-wrap:wrap;gap:10px;}
+            .ticket-meta{flex-direction:column;gap:6px;}
+            .detail-header{flex-direction:column;align-items:flex-start;}
+            .modal-box{padding:20px 16px;}
+            .modal-actions{flex-direction:column;}
+            .modal-actions .btn{width:100%;justify-content:center;}
+        }
+
+        @media(max-width:480px){
+            .page-title{font-size:20px;}
+            .tabs-row{gap:6px;}
+            .tab-pill{padding:7px 12px;font-size:13px;}
+            .ticket-card{padding:14px;}
+            .reply-actions{flex-direction:column;}
+            .reply-actions .btn{width:100%;justify-content:center;}
+        }
+
+        @media(max-width:360px){
+            .container{padding:12px 8px;}
+            .page-title{font-size:18px;}
+            .tab-pill{padding:6px 10px;font-size:12px;}
+            .btn{padding:8px 12px;font-size:13px;}
+            .ticket-subject{font-size:13px;}
+        }
     </style>
 </head>
 <body>
@@ -220,6 +249,7 @@
         let currentFilter = 'all';
         let currentTicketId = null;
         let allTickets = [];
+        let ticketPollTimer = null;
 
         if (!authToken) window.location.href = '/login';
 
@@ -319,6 +349,14 @@
             document.getElementById('replyForm').style.display = ticket.status === 'closed' ? 'none' : 'block';
 
             await loadReplies(id, ticket);
+
+            // Polling toutes les 8s pour voir les nouvelles réponses admin
+            clearInterval(ticketPollTimer);
+            ticketPollTimer = setInterval(async () => {
+                if (!currentTicketId) return;
+                const t = allTickets.find(t => t.id === currentTicketId);
+                await loadRepliesSilent(currentTicketId, t);
+            }, 8000);
         }
 
         async function loadReplies(id, ticket) {
@@ -369,7 +407,40 @@
             } catch(e) { toast(e.message, 'error'); }
         }
 
+        // Version silencieuse (sans spinner) pour le polling
+        async function loadRepliesSilent(id, ticket) {
+            try {
+                const replies = [];
+                if (ticket?.message || ticket?.description) {
+                    replies.push({ author: ticket.username || 'Vous', role: 'user', content: ticket.message || ticket.description, created_at: ticket.created_at });
+                }
+                const d = await apiFetch(`/api/tickets/${id}/replies`);
+                (d.replies || d || []).forEach(r => replies.push(r));
+                const list = document.getElementById('repliesList');
+                // Seulement mettre à jour si le nombre de réponses a changé
+                const current = list.querySelectorAll('.reply-item').length;
+                if (replies.length !== current) {
+                    list.innerHTML = replies.map(r => `
+                        <div class="reply-item ${r.role === 'admin' || r.role === 'superadmin' ? 'admin-reply' : 'user-reply'}">
+                            <div class="reply-header">
+                                <span class="reply-author">
+                                    <i class="fas fa-${r.role === 'admin' || r.role === 'superadmin' ? 'shield-alt' : 'user'}" style="color:${r.role === 'admin' || r.role === 'superadmin' ? 'var(--green)' : 'var(--accent)'}"></i>
+                                    ${escHtml(r.author || r.username || 'Utilisateur')}
+                                    ${r.role === 'admin' || r.role === 'superadmin' ? '<span class="badge badge-green" style="font-size:11px;margin-left:6px">Support</span>' : ''}
+                                </span>
+                                <span class="reply-time">${fmtDate(r.created_at)}</span>
+                            </div>
+                            <div class="reply-content">${escHtml(r.content || r.message || r.body || '')}</div>
+                        </div>
+                    `).join('');
+                    if (replies.length > current) toast('Nouvelle réponse reçue !', 'success');
+                }
+            } catch(_) {}
+        }
+
         function backToList() {
+            clearInterval(ticketPollTimer);
+            ticketPollTimer = null;
             document.getElementById('listView').classList.remove('hidden');
             document.getElementById('detailView').classList.remove('open');
             currentTicketId = null;
@@ -415,5 +486,6 @@
         document.getElementById('createModal').addEventListener('click', e => { if (e.target === e.currentTarget) closeModal(); });
         init();
     </script>
+<script src="/notifications.js"></script>
 </body>
 </html>

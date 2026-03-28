@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paiement & Création de Serveur - FLYHOST</title>
     <meta name="description" content="Achetez, renouvelez ou transférez vos serveurs FLYHOST avec MoneyFusion ou vos coins. Devenez revendeur en un clic.">
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
 
         * {
@@ -20,35 +21,35 @@
         }
 
         :root {
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-dim: rgba(99, 102, 241, 0.1);
-            --bg: #eef0f7;
-            --surface: rgba(255, 255, 255, 0.75);
-            --surface-strong: rgba(255, 255, 255, 0.92);
-            --border: rgba(99, 102, 241, 0.18);
-            --border-strong: rgba(99, 102, 241, 0.35);
-            --text: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
+            --accent: #FACC15;
+            --accent-light: #FDE047;
+            --accent-dim: rgba(250, 204, 21, 0.10);
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
             --green: #10b981;
             --warning: #f59e0b;
             --error: #ef4444;
-            --radius: 18px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 8px 20px -8px rgba(99, 102, 241, 0.2);
-            --shadow-hover: 0 20px 30px -12px rgba(99, 102, 241, 0.3);
+            --radius: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-hover: 0 8px 32px rgba(250,204,21,0.20);
         }
 
         [data-theme="dark"] {
-            --bg: #0d1117;
-            --surface: rgba(22,27,34,0.85);
-            --surface-strong: rgba(30,37,48,0.95);
-            --border: rgba(99,102,241,0.25);
-            --border-strong: rgba(99,102,241,0.45);
-            --text: #f0f6fc;
-            --text-secondary: #c9d1d9;
-            --text-muted: #8b949e;
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
         }
 
         .theme-toggle-btn {
@@ -84,9 +85,9 @@
             opacity: 0.35;
             animation: float 25s infinite alternate ease-in-out;
         }
-        .orb1 { width: 600px; height: 600px; background: rgba(99,102,241,0.6); top: -200px; left: -100px; animation-duration: 20s; }
-        .orb2 { width: 500px; height: 500px; background: rgba(139,92,246,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
-        .orb3 { width: 400px; height: 400px; background: rgba(45,212,191,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
+        .orb1 { width: min(600px, 85vw); height: min(600px, 85vw); background: rgba(250,204,21,0.55); top: -200px; left: -100px; animation-duration: 20s; }
+        .orb2 { width: min(500px, 75vw); height: min(500px, 75vw); background: rgba(234,88,12,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
+        .orb3 { width: min(400px, 65vw); height: min(400px, 65vw); background: rgba(202,138,4,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
 
         /* ========== ANIMATIONS ========== */
         @keyframes float { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(80px,-60px) scale(1.3);} }
@@ -109,7 +110,7 @@
         .topbar {
             position: fixed;
             top: 0; width: 100%; height: 64px;
-            background: #1e1e2e;
+            background: rgba(9,9,11,0.95);
             border-top: 3px solid var(--accent);
             z-index: 90;
             display: flex; align-items: center;
@@ -146,7 +147,8 @@
             background: var(--accent);
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px;
-            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+            color: #09090B;
+            box-shadow: 0 4px 12px rgba(250,204,21,0.25);
             animation: glowPulse 3s infinite;
             flex-shrink: 0;
         }
@@ -154,9 +156,9 @@
         .topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .avatar-circle {
             width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: var(--accent);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 15px; color: white;
+            font-weight: 800; font-size: 15px; color: #09090B;
             cursor: pointer; border: 2px solid rgba(255,255,255,0.2);
             transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             flex-shrink: 0;
@@ -167,10 +169,10 @@
         .drawer {
             position: fixed; top: 0; left: 0;
             width: 300px; height: 100vh;
-            background: rgba(238,240,247,0.97);
+            background: rgba(12,12,16,0.98);
             backdrop-filter: blur(24px);
             border-right: 1px solid var(--border);
-            box-shadow: 4px 0 40px rgba(99,102,241,0.15);
+            box-shadow: 4px 0 40px rgba(250,204,21,0.15);
             z-index: 200;
             transform: translateX(-100%);
             transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
@@ -202,9 +204,9 @@
         }
         .drawer-avatar {
             width: 56px; height: 56px; border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 22px; color: white;
+            font-weight: 700; font-size: 22px; color: #09090B;
             flex-shrink: 0;
         }
         .drawer-user-info { flex: 1; min-width: 0; }
@@ -238,7 +240,7 @@
         .nav-item i { width: 20px; font-size: 16px; color: var(--accent); transition: all 0.3s ease; }
         .nav-item:hover i { transform: scale(1.2); }
         .nav-item:hover { background: var(--accent-dim); color: var(--accent); }
-        .nav-item.active { background: var(--accent); color: white; }
+        .nav-item.active { background: var(--accent); color: #09090B; }
         .nav-item.active i { color: white; }
 
         .drawer-footer { padding: 20px; border-top: 1px solid var(--border); }
@@ -540,7 +542,7 @@
             font-family: inherit;
             text-decoration: none;
         }
-        .btn-logout:hover { background: white; color: var(--text); }
+        .btn-logout:hover { background: rgba(255,255,255,0.06); color: var(--text); }
 
         
         .page {
@@ -611,7 +613,7 @@
             color: var(--error);
         }
         .alert-info {
-            background: rgba(99, 102, 241, 0.1);
+            background: rgba(250, 204, 21, 0.1);
             border-color: var(--border-strong);
             color: var(--accent);
         }
@@ -668,7 +670,7 @@
             display: flex;
             justify-content: space-between;
             padding: 6px 0;
-            border-bottom: 1px solid rgba(99,102,241,0.05);
+            border-bottom: 1px solid rgba(250,204,21,0.05);
             font-size: 14px;
         }
         .detail-label { color: var(--text-secondary); }
@@ -685,7 +687,7 @@
             font-size: 13px;
             font-weight: 600;
             border: 1px solid var(--border-strong);
-            background: white;
+            background: rgba(255,255,255,0.06);
             color: var(--text);
             cursor: pointer;
             transition: all 0.2s;
@@ -697,13 +699,13 @@
         }
         .btn-sm:hover {
             background: var(--accent);
-            color: white;
+            color: #09090B;
             border-color: var(--accent);
         }
         .btn-sm.renew { background: rgba(245,158,11,0.1); color: var(--warning); border-color: rgba(245,158,11,0.3); }
-        .btn-sm.renew:hover { background: var(--warning); color: white; }
-        .btn-sm.transfer { background: rgba(99,102,241,0.1); color: var(--accent); border-color: var(--border-strong); }
-        .btn-sm.transfer:hover { background: var(--accent); color: white; }
+        .btn-sm.renew:hover { background: var(--warning); color: #09090B; }
+        .btn-sm.transfer { background: rgba(250,204,21,0.1); color: var(--accent); border-color: var(--border-strong); }
+        .btn-sm.transfer:hover { background: var(--accent); color: #09090B; }
 
         
         .promo-box {
@@ -728,7 +730,7 @@
             padding: 12px 16px;
             border-radius: 10px;
             border: 1px solid var(--border-strong);
-            background: white;
+            background: rgba(255,255,255,0.06);
             font-family: inherit;
             font-size: 14px;
         }
@@ -744,7 +746,7 @@
         }
         .promo-input button:hover {
             background: var(--accent);
-            color: white;
+            color: #09090B;
         }
         .promo-message { font-size: 14px; margin-left: 10px; }
 
@@ -771,14 +773,14 @@
         }
         .plan-card.popular {
             border-color: var(--accent);
-            background: linear-gradient(145deg, rgba(99,102,241,0.05), transparent);
+            background: linear-gradient(145deg, rgba(250,204,21,0.05), transparent);
         }
         .plan-badge {
             position: absolute;
             top: -10px;
             right: 20px;
             background: var(--accent);
-            color: white;
+            color: #09090B;
             padding: 4px 16px;
             border-radius: 30px;
             font-size: 12px;
@@ -838,7 +840,7 @@
             font-weight: 700;
             cursor: pointer;
             border: 1.5px solid var(--border-strong);
-            background: white;
+            background: rgba(255,255,255,0.06);
             color: var(--accent);
             transition: 0.2s;
             font-family: inherit;
@@ -847,13 +849,13 @@
             justify-content: center;
             gap: 8px;
         }
-        .btn-plan:hover { background: var(--accent); color: white; border-color: var(--accent); }
+        .btn-plan:hover { background: var(--accent); color: #09090B; border-color: var(--accent); }
         .btn-plan.coins { background: rgba(245,158,11,0.1); color: var(--warning); border-color: rgba(245,158,11,0.3); }
-        .btn-plan.coins:hover { background: var(--warning); color: white; }
+        .btn-plan.coins:hover { background: var(--warning); color: #09090B; }
 
         
         .reseller-card {
-            background: linear-gradient(145deg, rgba(99,102,241,0.1), transparent);
+            background: linear-gradient(145deg, rgba(250,204,21,0.1), transparent);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius);
             padding: 2rem;
@@ -892,7 +894,7 @@
             backdrop-filter: blur(20px);
             border: 1px solid var(--border-strong);
             border-radius: var(--radius-lg);
-            max-width: 500px;
+            max-width: min(480px, calc(100vw - 24px));
             width: 90%;
             padding: 2rem;
             box-shadow: var(--shadow-hover);
@@ -987,12 +989,21 @@
             font-size: 14px;
         }
         .toast-container{position:fixed;top:72px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
-        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:white;border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
-        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.info{border-left-color:#6366f1;}
-        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.info i{color:#6366f1;}
+        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
+        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.info{border-left-color:#FACC15;}
+        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.info i{color:#FACC15;}
         .toast.out{animation:toastOut .25s ease forwards;}
         @keyframes toastIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
         @keyframes toastOut{to{opacity:0;transform:translateX(100%);}}
+
+        /* ===== 360px ===== */
+        @media (max-width: 360px) {
+            .main-content { padding-left: 8px !important; padding-right: 8px !important; }
+            .modal-content { padding: 14px 12px !important; border-radius: 14px !important; }
+            .plan-card { padding: 1rem !important; }
+            .plan-price { font-size: 20px !important; }
+            .page { padding: 1rem 3% !important; }
+        }
     </style>
 </head>
 <body>
@@ -1551,7 +1562,7 @@
             const existingBanner = document.getElementById('paymentPromoBanner');
             if (existingBanner) existingBanner.remove();
             if (activePricingPromo) {
-                const COLORS = { orange:'#f97316',red:'#ef4444',green:'#10b981',blue:'#3b82f6',purple:'#6366f1',gold:'#f59e0b' };
+                const COLORS = { orange:'#f97316',red:'#ef4444',green:'#10b981',blue:'#3b82f6',purple:'#FACC15',gold:'#f59e0b' };
                 const c = COLORS[activePricingPromo.color_scheme] || '#f97316';
                 const planLbl = activePricingPromo.server_type ? {
                     free:'Starter','1gb':'1 GB','2gb':'2 GB','4gb':'4 GB',
@@ -1681,30 +1692,41 @@
         // Paiement par coins
         async function createServerWithCoins(serverName) {
             const plan = PLANS[selectedPlan];
-            if (!currentUser || currentUser.coins < plan.coins) {
-                showAlert('Solde de coins insuffisant', 'error');
+            // Calculer le prix effectif (avec promo visuelle si applicable)
+            const promoAppliesHere = !activePromoCode && activePricingPromo && plan.coins > 0 &&
+                (!activePricingPromo.server_type || activePricingPromo.server_type === selectedPlan);
+            const effectiveCoins = promoAppliesHere
+                ? Math.round(plan.coins * (1 - activePricingPromo.discount_percent / 100))
+                : plan.coins;
+
+            // Si code promo actif → serveur gratuit, pas de vérif coins
+            if (!activePromoCode && currentUser && currentUser.coins < effectiveCoins) {
+                showAlert(`Solde insuffisant : ${effectiveCoins} coins requis, vous avez ${currentUser.coins} coins.`, 'error');
                 return;
             }
             try {
+                const body = {
+                    plan: selectedPlan,
+                    api_key: currentUser.api_key,
+                    server_name: serverName,
+                    env_type: selectedConfigEnv
+                };
+                if (activePromoCode) body.promo_code = activePromoCode;
+                if (promoAppliesHere && activePricingPromo?.id) body.active_promotion_id = activePricingPromo.id;
+
                 const res = await fetch(`${API_BASE}/api/servers/create`, {
                     method: 'POST',
-                    headers: {
-                        'Authorization': `Bearer ${authToken}`,
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({
-                        plan: selectedPlan,
-                        api_key: currentUser.api_key,
-                        server_name: serverName,
-                        env_type: selectedConfigEnv,
-                        promo_code: activePromoCode || undefined
-                    })
+                    headers: { 'Authorization': `Bearer ${authToken}`, 'Content-Type': 'application/json' },
+                    body: JSON.stringify(body)
                 });
                 const data = await res.json();
                 if (data.success) {
                     toast('Serveur créé avec succès !', 'success');
-                    currentUser.coins -= plan.coins;
-                    const _uc = document.getElementById('userCoins'); if(_uc) _uc.innerText = currentUser.coins;
+                    // Déduire les coins localement (0 si code promo, effectif si promo %, plein sinon)
+                    if (!activePromoCode) {
+                        currentUser.coins -= effectiveCoins;
+                        const _uc = document.getElementById('userCoins'); if(_uc) _uc.innerText = currentUser.coins;
+                    }
                     loadExistingServers();
                     activePromoCode = null;
                     document.getElementById('promoCodeInput').value = '';
@@ -1732,7 +1754,7 @@
                         panel_name: serverName,
                         phone_number: phone,
                         env_type: selectedConfigEnv,
-                        promo_code: activePromoCode
+                        promo_code: activePromoCode || undefined
                     })
                 });
                 const data = await res.json();
@@ -1918,7 +1940,7 @@
                 const serverId = creds.server_id || '';
                 m.innerHTML = `
                 <div style="background:#0f172a;border:1px solid #334155;border-radius:20px;max-width:460px;width:100%;box-shadow:0 25px 80px rgba(0,0,0,0.6);overflow:hidden;">
-                    <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:28px;">
+                    <div style="background:linear-gradient(135deg,#FACC15,#CA8A04);padding:28px;">
                         <div style="text-align:center;">
                             <div style="font-size:48px;margin-bottom:10px;">${icon}</div>
                             <h2 style="margin:0;color:#fff;font-size:22px;font-weight:800;">Application déployée !</h2>
@@ -1926,7 +1948,7 @@
                         </div>
                     </div>
                     <div style="padding:24px 28px;">
-                        <div style="background:rgba(99,102,241,0.1);border:1px solid rgba(99,102,241,0.25);border-radius:12px;padding:16px;margin-bottom:20px;">
+                        <div style="background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.25);border-radius:12px;padding:16px;margin-bottom:20px;">
                             <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px;">
                                 <div style="width:8px;height:8px;border-radius:50%;background:#10b981;animation:pulse 1.5s infinite;"></div>
                                 <span style="font-size:14px;font-weight:700;color:#e2e8f0;">Serveur actif</span>
@@ -1934,7 +1956,7 @@
                             <p style="margin:0;font-size:13px;color:#94a3b8;line-height:1.6;">Votre application est maintenant hébergée sur notre infrastructure. Gérez-la depuis votre tableau de bord.</p>
                         </div>
                         <div style="display:flex;gap:10px;">
-                            ${serverId ? `<a href="/server?id=${serverId}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:linear-gradient(135deg,#6366f1,#8b5cf6);color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:14px;"><i class="fas fa-server"></i> Gérer le serveur</a>` : ''}
+                            ${serverId ? `<a href="/server?id=${serverId}" style="flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;background:linear-gradient(135deg,#FACC15,#CA8A04);color:#fff;text-decoration:none;border-radius:10px;font-weight:700;font-size:14px;"><i class="fas fa-server"></i> Gérer le serveur</a>` : ''}
                             <button onclick="document.getElementById('credentialsModal').remove()" style="flex:1;padding:12px;background:#1e293b;border:1px solid #334155;color:#fff;border-radius:10px;font-weight:700;font-size:14px;cursor:pointer;">Fermer</button>
                         </div>
                     </div>
@@ -1952,7 +1974,7 @@
             return `<div style="margin-bottom:14px;">
                 <p style="margin:0 0 6px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;">${label}</p>
                 <div style="display:flex;align-items:center;gap:8px;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 14px;">
-                    ${isLink ? `<i class="fas fa-link" style="color:#6366f1;flex-shrink:0;"></i>` : `<i class="fas fa-key" style="color:#6366f1;flex-shrink:0;"></i>`}
+                    ${isLink ? `<i class="fas fa-link" style="color:#FACC15;flex-shrink:0;"></i>` : `<i class="fas fa-key" style="color:#FACC15;flex-shrink:0;"></i>`}
                     <span id="${passId}" style="flex:1;font-family:monospace;font-size:14px;color:#e2e8f0;word-break:break-all;">${display}</span>
                     ${eye}
                     <button onclick="navigator.clipboard.writeText('${value}');toast('Copié !','success',2000);" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:4px 8px;font-size:14px;" title="Copier"><i class="fas fa-copy"></i></button>
@@ -1981,5 +2003,6 @@
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
 </script>
+<script src="/notifications.js"></script>
 </body>
 </html>

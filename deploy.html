@@ -8,23 +8,24 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
     <style>
         *{margin:0;padding:0;box-sizing:border-box;}
         :root{
-            --accent:#6366f1;--accent-l:#818cf8;--accent-d:rgba(99,102,241,0.1);
+            --accent:#FACC15;--accent-l:#FDE047;--accent-d:rgba(250,204,21,0.1);
             --bg:#eef0f7;--sf:rgba(255,255,255,0.92);--sf2:rgba(255,255,255,0.98);
-            --br:rgba(99,102,241,0.18);--tx:#0f172a;--tx2:#334155;--txm:#64748b;
+            --br:rgba(250,204,21,0.18);--tx:#0f172a;--tx2:#334155;--txm:#64748b;
             --green:#10b981;--err:#ef4444;--warn:#f59e0b;--r:12px;
         }
         body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--tx);height:100vh;display:flex;flex-direction:column;overflow:hidden;}
         ::-webkit-scrollbar{width:5px;height:5px;}::-webkit-scrollbar-thumb{background:var(--accent-d);border-radius:3px;}
-        ::-webkit-scrollbar-thumb:hover{background:rgba(99,102,241,0.3);}
+        ::-webkit-scrollbar-thumb:hover{background:rgba(250,204,21,0.3);}
         @keyframes spin{to{transform:rotate(360deg);}}.spin{animation:spin 0.8s linear infinite;display:inline-block;}
         @keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}.blink{animation:blink 1s infinite;}
 
         /* TOPBAR */
-        .topbar{height:50px;background:#1e1e2e;border-bottom:2px solid var(--accent);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;}
+        .topbar{height:50px;background:rgba(9,9,11,0.95);border-bottom:2px solid var(--accent);display:flex;align-items:center;padding:0 14px;gap:10px;flex-shrink:0;}
         .logo{width:30px;height:30px;border-radius:7px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:12px;color:#fff;flex-shrink:0;}
         .logo-t{font-weight:800;font-size:14px;color:#fff;}
         .tsep{color:rgba(255,255,255,0.2);}
@@ -32,7 +33,7 @@
         .tr{margin-left:auto;display:flex;align-items:center;gap:8px;}
         .pill{display:flex;align-items:center;gap:5px;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;}
         .pill-ok{background:rgba(16,185,129,0.15);color:var(--green);}
-        .pill-run{background:rgba(99,102,241,0.15);color:var(--accent-l);}
+        .pill-run{background:rgba(250,204,21,0.15);color:var(--accent-l);}
         .pill-err{background:rgba(239,68,68,0.15);color:var(--err);}
         .pill-dot{width:6px;height:6px;border-radius:50%;background:currentColor;}
         .tbtn{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.12);color:rgba(255,255,255,0.65);padding:5px 12px;border-radius:7px;font-size:12px;font-weight:600;cursor:pointer;text-decoration:none;display:flex;align-items:center;gap:5px;font-family:inherit;transition:all 0.15s;}
@@ -89,8 +90,8 @@
         /* Buttons */
         .btn{display:inline-flex;align-items:center;gap:6px;padding:8px 16px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;border:none;font-family:inherit;transition:all 0.15s;width:100%;justify-content:center;}
         .btn-p{background:var(--accent);color:#fff;}
-        .btn-p:hover{background:#5254d4;}
-        .btn-p:disabled{background:rgba(99,102,241,0.3);color:rgba(255,255,255,0.6);cursor:default;}
+        .btn-p:hover{background:var(--accent-light);}
+        .btn-p:disabled{background:rgba(250,204,21,0.3);color:rgba(255,255,255,0.6);cursor:default;}
         .btn-s{background:rgba(16,185,129,0.1);border:1px solid rgba(16,185,129,0.3);color:var(--green);}
         .btn-s:hover{background:rgba(16,185,129,0.2);}
         .btn-sm{padding:5px 10px;font-size:11px;width:auto;}
@@ -102,8 +103,8 @@
         .right-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;}
 
         /* TABS */
-        .tabs-bar{display:flex;background:var(--sf2);border-bottom:1px solid var(--br);padding:0 12px;flex-shrink:0;}
-        .tab-btn{padding:9px 14px;font-size:12px;font-weight:700;cursor:pointer;color:var(--txm);border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;display:flex;align-items:center;gap:6px;}
+        .tabs-bar{display:flex;background:var(--sf2);border-bottom:1px solid var(--br);padding:0 8px;flex-shrink:0;}
+        .tab-btn{padding:10px 14px;font-size:12px;font-weight:700;cursor:pointer;color:var(--txm);border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;display:flex;align-items:center;gap:5px;white-space:nowrap;}
         .tab-btn:hover{color:var(--accent);}
         .tab-btn.act{color:var(--accent);border-bottom-color:var(--accent);}
         .tab-content{flex:1;overflow:hidden;display:none;}
@@ -140,8 +141,8 @@
         /* Rows */
         .fe-list{flex:1;overflow-y:auto;padding:6px 8px;}
         .fi{display:flex;align-items:center;gap:8px;padding:8px 10px;border-radius:10px;cursor:pointer;font-size:13px;color:var(--tx2);transition:background 0.12s,border 0.12s;margin:2px 0;border:1.5px solid transparent;}
-        .fi:hover{background:var(--accent-d);border-color:rgba(99,102,241,0.15);}
-        .fi.selected{background:rgba(99,102,241,0.12);border-color:rgba(99,102,241,0.35);}
+        .fi:hover{background:var(--accent-d);border-color:rgba(250,204,21,0.15);}
+        .fi.selected{background:rgba(250,204,21,0.12);border-color:rgba(250,204,21,0.35);}
         .fi.act{background:var(--accent);color:#fff;border-color:var(--accent);}
         .fi-check{width:15px;height:15px;flex-shrink:0;accent-color:var(--accent);cursor:pointer;}
         .fi-icon{font-size:14px;color:var(--accent);flex-shrink:0;width:16px;text-align:center;}
@@ -166,7 +167,7 @@
         .ef-name{font-size:12px;font-weight:700;color:var(--tx2);font-family:'Fira Code',monospace;}
         .ef-status{font-size:11px;color:var(--txm);}
         .editor-body{flex:1;overflow:hidden;position:relative;}
-        #code-editor{width:100%;height:100%;border:none;outline:none;resize:none;font-family:'Fira Code',monospace;font-size:13px;line-height:1.7;background:#1e1e2e;color:#cdd6f4;padding:14px;tab-size:2;box-sizing:border-box;}
+        #code-editor{width:100%;height:100%;border:none;outline:none;resize:none;font-family:'Fira Code',monospace;font-size:13px;line-height:1.7;background:rgba(9,9,11,0.95);color:#cdd6f4;padding:14px;tab-size:2;box-sizing:border-box;}
         .editor-ph{display:flex;flex-direction:column;align-items:center;justify-content:center;height:100%;color:var(--txm);gap:12px;text-align:center;padding:20px;}
         .editor-ph i{font-size:40px;color:var(--accent-l);}
         .btn-back-list{background:none;border:1px solid var(--br);color:var(--txm);padding:4px 10px;border-radius:7px;font-size:11px;cursor:pointer;display:flex;align-items:center;gap:5px;}
@@ -188,7 +189,7 @@
         .logs-ph i{font-size:32px;}
         /* CONSOLE INPUT */
         .console-wrap{display:flex;flex-direction:column;flex:1;overflow:hidden;}
-        .console-sub-tabs{display:flex;background:#161b22;border-bottom:1px solid #30363d;padding:0 10px;gap:4px;flex-shrink:0;}
+        .console-sub-tabs{display:flex;align-items:center;background:#161b22;border-bottom:1px solid #30363d;padding:0 10px;gap:4px;flex-shrink:0;min-width:0;overflow:hidden;}
         .cst-btn{padding:7px 12px;font-size:11px;font-weight:700;cursor:pointer;color:#586069;border:none;background:none;font-family:inherit;border-bottom:2px solid transparent;margin-bottom:-1px;transition:all 0.15s;}
         .cst-btn:hover{color:#58a6ff;}.cst-btn.act{color:#58a6ff;border-bottom-color:#58a6ff;}
         .console-input-bar{display:flex;align-items:center;gap:6px;padding:8px 10px;background:#0d1117;border-top:1px solid #30363d;flex-shrink:0;}
@@ -264,6 +265,11 @@
             .tbtn{padding:5px 8px;}
             .lp-section{padding:10px 12px;}
             .mtab{font-size:11px;padding:6px 3px;}
+            .tpl-g{grid-template-columns:1fr;}
+            .env-type-grid{grid-template-columns:repeat(2,1fr);}
+            .gh-url-row{flex-wrap:wrap;}
+            .btn-deploy-main{font-size:13px;padding:12px 16px;}
+            .deploy-cost-line{flex-direction:column;align-items:flex-start;gap:4px;}
         }
         .hist-icon{font-size:18px;color:var(--accent);flex-shrink:0;}
         .hist-info{flex:1;min-width:0;}
@@ -277,12 +283,12 @@
         .badge{display:inline-block;padding:2px 7px;border-radius:20px;font-size:10px;font-weight:700;}
         .b-ok{background:rgba(16,185,129,0.12);color:var(--green);}
         .b-err{background:rgba(239,68,68,0.12);color:var(--err);}
-        .b-run{background:rgba(99,102,241,0.12);color:var(--accent-l);}
+        .b-run{background:rgba(250,204,21,0.12);color:var(--accent-l);}
         .b-pnd{background:rgba(245,158,11,0.12);color:var(--warn);}
         .toast-container{position:fixed;top:72px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
-        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:white;border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
-        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.info{border-left-color:#6366f1;}.toast.warn{border-left-color:#f59e0b;}
-        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.info i{color:#6366f1;}.toast.warn i{color:#f59e0b;}
+        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:white;border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:min(280px, calc(100vw - 32px));max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
+        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.info{border-left-color:#FACC15;}.toast.warn{border-left-color:#f59e0b;}
+        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.info i{color:#FACC15;}.toast.warn i{color:#f59e0b;}
         .toast.out{animation:toastOut .25s ease forwards;}
         @keyframes toastIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
         @keyframes toastOut{to{opacity:0;transform:translateX(100%);}}
@@ -297,36 +303,36 @@
         .deploy-step{display:flex;align-items:center;gap:14px;padding:12px 0;position:relative;}
         .deploy-step:not(:last-child)::after{content:'';position:absolute;left:17px;top:44px;width:2px;height:calc(100% - 8px);background:var(--br);}
         .deploy-step.done::after{background:var(--green);}
-        .deploy-step.active::after{background:rgba(99,102,241,0.3);}
+        .deploy-step.active::after{background:rgba(250,204,21,0.3);}
         .ds-icon{width:36px;height:36px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;font-size:14px;z-index:1;transition:all .3s;}
         .ds-icon.pending{background:#f1f5f9;color:#94a3b8;}
-        .ds-icon.active{background:rgba(99,102,241,0.12);color:var(--accent);animation:pulse-ring 1.5s infinite;}
+        .ds-icon.active{background:rgba(250,204,21,0.12);color:var(--accent);animation:pulse-ring 1.5s infinite;}
         .ds-icon.done{background:rgba(16,185,129,0.12);color:var(--green);}
         .ds-icon.error{background:rgba(239,68,68,0.12);color:var(--err);}
-        @keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(99,102,241,.3);}50%{box-shadow:0 0 0 6px rgba(99,102,241,.0);}}
+        @keyframes pulse-ring{0%,100%{box-shadow:0 0 0 0 rgba(250,204,21,.3);}50%{box-shadow:0 0 0 6px rgba(250,204,21,.0);}}
         .ds-text{flex:1;}
         .ds-label{font-size:13px;font-weight:700;color:var(--tx);}
         .ds-detail{font-size:11px;color:var(--txm);margin-top:2px;min-height:14px;font-family:'Fira Code',monospace;}
         .deploy-progress-bar{height:4px;background:var(--br);border-radius:2px;margin-top:24px;overflow:hidden;}
-        .deploy-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#818cf8);border-radius:2px;width:0%;transition:width .6s ease;}
+        .deploy-progress-fill{height:100%;background:linear-gradient(90deg,var(--accent),#FDE047);border-radius:2px;width:0%;transition:width .6s ease;}
         .deploy-modal-actions{margin-top:22px;display:flex;gap:10px;justify-content:flex-end;}
 
         /* Server context pill (below dropdown) */
-        .srv-context{background:rgba(99,102,241,0.06);border:1px solid rgba(99,102,241,0.15);border-radius:10px;padding:10px 12px;margin-top:8px;display:none;font-size:12px;}
+        .srv-context{background:rgba(250,204,21,0.06);border:1px solid rgba(250,204,21,0.15);border-radius:10px;padding:10px 12px;margin-top:8px;display:none;font-size:12px;}
         .srv-context-name{font-weight:800;font-size:13px;color:var(--tx);margin-bottom:4px;}
         .srv-context-meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
         .srv-ctx-pill{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:20px;font-size:10px;font-weight:700;}
         .scp-running{background:rgba(16,185,129,0.12);color:var(--green);}
         .scp-offline{background:rgba(239,68,68,0.1);color:var(--err);}
-        .scp-type{background:rgba(99,102,241,0.1);color:var(--accent);}
+        .scp-type{background:rgba(250,204,21,0.1);color:var(--accent);}
         .scp-expire{background:rgba(245,158,11,0.1);color:var(--warn);}
 
         /* Method cards */
         .method-cards{display:flex;flex-direction:column;gap:7px;margin-bottom:2px;}
         .mc{border:2px solid var(--br);border-radius:11px;padding:10px 13px;cursor:pointer;transition:all .15s;background:#fff;display:flex;align-items:center;gap:11px;}
-        .mc:hover{border-color:rgba(99,102,241,0.4);background:rgba(99,102,241,0.03);}
-        .mc.act{border-color:var(--accent);background:rgba(99,102,241,0.06);}
-        .mc-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:rgba(99,102,241,0.08);color:var(--accent);}
+        .mc:hover{border-color:rgba(250,204,21,0.4);background:rgba(250,204,21,0.03);}
+        .mc.act{border-color:var(--accent);background:rgba(250,204,21,0.06);}
+        .mc-ico{width:32px;height:32px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px;flex-shrink:0;background:rgba(250,204,21,0.08);color:var(--accent);}
         .mc.act .mc-ico{background:var(--accent);color:#fff;}
         .mc-txt{flex:1;}
         .mc-title{font-size:13px;font-weight:700;color:var(--tx);line-height:1.2;}
@@ -338,8 +344,8 @@
         /* Deploy button zone */
         .deploy-zone{padding:14px;border-top:2px solid var(--accent-d);background:linear-gradient(to bottom,var(--sf2),rgba(255,255,255,0.95));}
         .deploy-cost-line{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:var(--txm);margin-bottom:10px;padding:0 2px;}
-        .btn-deploy-main{background:linear-gradient(135deg,#6366f1,#818cf8);color:#fff;border:none;border-radius:12px;padding:14px 20px;font-size:14px;font-weight:800;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:all .2s;box-shadow:0 4px 16px rgba(99,102,241,0.3);}
-        .btn-deploy-main:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(99,102,241,0.4);}
+        .btn-deploy-main{background:linear-gradient(135deg,#FACC15,#FDE047);color:#fff;border:none;border-radius:12px;padding:14px 20px;font-size:14px;font-weight:800;cursor:pointer;width:100%;display:flex;align-items:center;justify-content:center;gap:8px;font-family:inherit;transition:all .2s;box-shadow:0 4px 16px rgba(250,204,21,0.3);}
+        .btn-deploy-main:hover{transform:translateY(-1px);box-shadow:0 8px 24px rgba(250,204,21,0.4);}
         .btn-deploy-main:disabled{background:#d1d5db;box-shadow:none;transform:none;cursor:not-allowed;color:#9ca3af;}
         .btn-deploy-main:active{transform:translateY(0);}
 
@@ -352,7 +358,7 @@
         .coin-est-amount{font-size:36px;font-weight:800;color:var(--warn);text-align:center;margin:12px 0 6px;}
         .coin-est-balance{font-size:13px;color:var(--txm);text-align:center;}
     </style>
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
 </head>
 <body>
@@ -367,6 +373,7 @@
     <div class="tr">
         <span id="deploy-pill" class="pill" style="display:none"></span>
         <a id="live-preview-btn" href="#" target="_blank" rel="noopener" class="tbtn" style="display:none;background:rgba(16,185,129,0.15);border-color:rgba(16,185,129,0.3);color:#3fb950;" title="Ouvrir l'aperçu en direct"><i class="fas fa-external-link-alt"></i> <span>Voir en ligne</span></a>
+        <button id="focusModeBtn" onclick="toggleFocusMode()" class="tbtn" title="Mode Focus — masque les options avancées" style="border-color:rgba(250,204,21,0.3);color:#FACC15;"><i class="fas fa-compress-arrows-alt"></i> <span>Focus</span></button>
         <a href="/dashboard" class="tbtn"><i class="fas fa-arrow-left"></i> <span>Dashboard</span></a>
     </div>
 </div>
@@ -641,7 +648,7 @@
                             <i class="fas fa-mouse-pointer"></i>
                             <p>Sélectionnez un fichier dans la liste</p>
                         </div>
-                        <textarea id="prev-editor" spellcheck="false" style="display:none;width:100%;height:100%;border:none;outline:none;resize:none;font-family:'Fira Code',monospace;font-size:13px;line-height:1.7;background:#1e1e2e;color:#d4d4d4;padding:14px;tab-size:2;"></textarea>
+                        <textarea id="prev-editor" spellcheck="false" style="display:none;width:100%;height:100%;border:none;outline:none;resize:none;font-family:'Fira Code',monospace;font-size:13px;line-height:1.7;background:rgba(9,9,11,0.95);color:#d4d4d4;padding:14px;tab-size:2;"></textarea>
                     </div>
                 </div>
             </div>
@@ -652,23 +659,26 @@
             <div class="console-wrap">
                 <!-- Sub-tab bar + status + power -->
                 <div class="console-sub-tabs">
-                    <button class="cst-btn act" id="cst-deploy" onclick="switchConsoleMode('deploy')"><i class="fas fa-list-alt"></i> Logs déploiement</button>
-                    <button class="cst-btn" id="cst-console" onclick="switchConsoleMode('console')"><i class="fas fa-terminal"></i> Console interactive</button>
-                    <div class="ml-auto flx" style="gap:6px;">
-                        <span id="srv-status-badge" class="srv-status-badge">---</span>
-                        <div class="log-conn" style="margin-left:4px;">
-                            <div class="log-dot" id="log-dot"></div>
-                            <span id="log-status" style="font-size:10px;color:#8b949e;">Déconnecté</span>
-                        </div>
-                        <div class="power-btns" id="power-btns" style="display:none;">
-                            <button class="pw-btn pw-start" onclick="sendPower('start')" title="Démarrer"><i class="fas fa-play"></i></button>
-                            <button class="pw-btn pw-restart" onclick="sendPower('restart')" title="Redémarrer"><i class="fas fa-redo"></i></button>
-                            <button class="pw-btn pw-stop" onclick="sendPower('stop')" title="Arrêter"><i class="fas fa-stop"></i></button>
-                        </div>
-                        <label style="font-size:10px;color:#586069;display:flex;align-items:center;gap:3px;cursor:pointer;margin-left:6px;">
+                    <button class="cst-btn act" id="cst-deploy" onclick="switchConsoleMode('deploy')" style="white-space:nowrap;flex-shrink:0;"><i class="fas fa-list-alt"></i> Logs</button>
+                    <button class="cst-btn" id="cst-console" onclick="switchConsoleMode('console')" style="white-space:nowrap;flex-shrink:0;"><i class="fas fa-terminal"></i> Console</button>
+                    <div style="width:1px;background:#30363d;margin:5px 6px;flex-shrink:0;align-self:stretch;"></div>
+                    <span id="srv-status-badge" class="srv-status-badge" style="flex-shrink:0;">---</span>
+                    <div class="log-conn" style="flex-shrink:0;gap:4px;display:flex;align-items:center;">
+                        <div class="log-dot" id="log-dot"></div>
+                        <span id="log-status" style="font-size:10px;color:#8b949e;white-space:nowrap;">Déconnecté</span>
+                    </div>
+                    <div class="power-btns" id="power-btns" style="display:none;flex-shrink:0;">
+                        <button class="pw-btn pw-start" onclick="sendPower('start')" title="Démarrer"><i class="fas fa-play"></i></button>
+                        <button class="pw-btn pw-restart" onclick="sendPower('restart')" title="Redémarrer"><i class="fas fa-redo"></i></button>
+                        <button class="pw-btn pw-stop" onclick="sendPower('stop')" title="Arrêter"><i class="fas fa-stop"></i></button>
+                    </div>
+                    <div style="margin-left:auto;display:flex;align-items:center;gap:6px;flex-shrink:0;">
+                        <label style="font-size:10px;color:#586069;display:flex;align-items:center;gap:3px;cursor:pointer;">
                             <input type="checkbox" id="auto-scroll" checked> auto
                         </label>
-                        <button onclick="clearActiveLogs()" style="background:rgba(248,81,73,0.08);border:1px solid rgba(248,81,73,0.25);color:#f85149;padding:3px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-trash"></i></button>
+                        <button type="button" onclick="copyLogs()" title="Copier les logs" style="background:rgba(16,185,129,0.08);border:1px solid rgba(16,185,129,0.25);color:#10b981;padding:3px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-copy"></i></button>
+                        <button type="button" onclick="const a=document.getElementById('logs-area');a.scrollTop=a.scrollHeight;" title="Aller en bas" style="background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.2);color:#FACC15;padding:3px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-arrow-down"></i></button>
+                        <button type="button" onclick="clearActiveLogs()" style="background:rgba(248,81,73,0.08);border:1px solid rgba(248,81,73,0.25);color:#f85149;padding:3px 8px;border-radius:5px;font-size:10px;cursor:pointer;font-family:inherit;font-weight:700;"><i class="fas fa-trash"></i></button>
                     </div>
                 </div>
 
@@ -723,12 +733,12 @@
                 <div id="domain-panel" style="display:none;padding:20px;max-width:640px;flex-direction:column;gap:20px;">
 
                     <!-- URL actuelle -->
-                    <div style="background:var(--accent-d);border:1.5px solid rgba(99,102,241,0.3);border-radius:14px;padding:18px 20px;">
+                    <div style="background:var(--accent-d);border:1.5px solid rgba(250,204,21,0.3);border-radius:14px;padding:18px 20px;">
                         <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;color:var(--accent-l);margin-bottom:10px;"><i class="fas fa-link"></i> URL ACTIVE DE VOTRE SERVEUR</div>
                         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
                             <div id="current-url-display" style="font-family:'Fira Code',monospace;font-size:14px;font-weight:700;color:var(--tx);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;background:rgba(255,255,255,0.7);border-radius:8px;padding:8px 12px;">—</div>
-                            <button onclick="copyCurrentUrl()" style="padding:8px 14px;background:var(--accent);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;"><i class="fas fa-copy"></i> Copier</button>
-                            <a id="current-url-link" href="#" target="_blank" rel="noopener" style="padding:8px 14px;background:rgba(16,185,129,0.1);color:var(--green);border:1.5px solid rgba(16,185,129,0.3);border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;flex-shrink:0;"><i class="fas fa-external-link-alt"></i> Ouvrir</button>
+                            <button onclick="copyCurrentUrl()" style="padding:8px 14px;background:var(--accent);color:#09090B;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;"><i class="fas fa-copy"></i> Copier</button>
+                            <a id="current-url-link" href="#" target="_blank" rel="noopener" style="padding:8px 14px;background:rgba(16,185,129,0.1);color:var(--green);border:1.5px solid rgba(16,185,129,0.3);border-radius:8px;font-size:12px;font-weight:700;text-decoration:none;flex-shrink:0;"><i class="fas fa-external-link-alt"></i> Ouvrir</a>
                         </div>
                         <div id="domain-port-info" style="font-size:11px;color:var(--txm);margin-top:8px;"><i class="fas fa-info-circle"></i> Port serveur : —</div>
                     </div>
@@ -741,7 +751,7 @@
                             <input type="text" id="subdomain-input" placeholder="monapp" pattern="[a-z0-9-]+" maxlength="32"
                                 style="flex:1;min-width:120px;padding:8px 12px;border:1.5px solid var(--br);border-radius:8px;font-size:13px;font-family:'Fira Code',monospace;outline:none;">
                             <span style="font-size:13px;font-weight:700;color:var(--txm);white-space:nowrap;">.flihost.site</span>
-                            <button onclick="saveSubdomain()" style="padding:8px 14px;background:var(--accent);color:white;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;"><i class="fas fa-save"></i> Enregistrer</button>
+                            <button onclick="saveSubdomain()" style="padding:8px 14px;background:var(--accent);color:#09090B;border:none;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;flex-shrink:0;"><i class="fas fa-save"></i> Enregistrer</button>
                             <button onclick="clearSubdomain()" title="Réinitialiser" style="padding:8px 10px;background:rgba(239,68,68,0.08);color:var(--err);border:1.5px solid rgba(239,68,68,0.2);border-radius:8px;font-size:12px;cursor:pointer;flex-shrink:0;"><i class="fas fa-times"></i></button>
                         </div>
                         <div style="font-size:11px;color:var(--txm);margin-top:8px;">3 à 32 caractères. Lettres minuscules, chiffres et tirets uniquement.</div>
@@ -794,6 +804,38 @@ function toast(message, type='info', duration=4000){
 if (!token) location.href = '/login';
 const H = { 'Authorization': `Bearer ${token}`, 'Content-Type': 'application/json' };
 const HA = { 'Authorization': `Bearer ${token}` };
+
+/* --- Copy Logs --- */
+function copyLogs() {
+    const area = document.getElementById('logs-area') || document.getElementById('console-area');
+    if (!area) return;
+    const text = area.innerText || area.textContent || '';
+    navigator.clipboard.writeText(text).then(() => {
+        const btn = event.currentTarget;
+        const orig = btn.innerHTML;
+        btn.innerHTML = '<i class="fas fa-check"></i>';
+        btn.style.color = '#10b981';
+        setTimeout(() => { btn.innerHTML = orig; }, 1500);
+    }).catch(() => {
+        const ta = document.createElement('textarea');
+        ta.value = text; ta.style.position='fixed'; ta.style.opacity='0';
+        document.body.appendChild(ta); ta.select(); document.execCommand('copy');
+        document.body.removeChild(ta);
+    });
+}
+
+/* --- Focus Mode --- */
+let focusMode = false;
+function toggleFocusMode() {
+    focusMode = !focusMode;
+    document.body.classList.toggle('focus-mode', focusMode);
+    const btn = document.getElementById('focusModeBtn');
+    if (btn) {
+        btn.classList.toggle('active', focusMode);
+        btn.title = focusMode ? 'Quitter le mode Focus' : 'Mode Focus — masque les options avancées';
+        btn.innerHTML = focusMode ? '<i class="fas fa-expand-arrows-alt"></i> <span>Normal</span>' : '<i class="fas fa-compress-arrows-alt"></i> <span>Focus</span>';
+    }
+}
 
 /* --- Mobile left-panel toggle --- */
 let leftPanelVisible = true;
@@ -1475,7 +1517,9 @@ function addLog(msg, cls = 'info') {
     d.className = 'log-l';
     d.innerHTML = `<span class="log-ts">${now}</span><span class="log-m log-${cls}">${escHtml(String(msg))}</span>`;
     area.appendChild(d);
-    if (document.getElementById('auto-scroll')?.checked) area.scrollTop = area.scrollHeight;
+    if (document.getElementById('auto-scroll')?.checked) {
+        requestAnimationFrame(() => { area.scrollTop = area.scrollHeight; });
+    }
 }
 function clearLogs() { document.getElementById('logs-area').innerHTML = ''; }
 function clearActiveLogs() {
@@ -1531,7 +1575,9 @@ function addConsoleLine(msg, cls = 'info') {
     d.className = 'log-l';
     d.innerHTML = `<span class="log-ts">${now}</span><span class="log-m log-${cls}">${escHtml(String(msg))}</span>`;
     area.appendChild(d);
-    if (document.getElementById('auto-scroll')?.checked) area.scrollTop = area.scrollHeight;
+    if (document.getElementById('auto-scroll')?.checked) {
+        requestAnimationFrame(() => { area.scrollTop = area.scrollHeight; });
+    }
 }
 async function sendConsoleCommand() {
     const inp = document.getElementById('console-input');
@@ -1651,6 +1697,8 @@ async function doDeploy() {
     const _ddp = document.getElementById('deploy-diagnosis-panel');
     if (_ddp) _ddp.style.display = 'none';
 
+    // Switch automatique vers le tab Logs pour voir les logs en temps réel
+    showTab('logs');
     addLog('🚀 Démarrage du déploiement…', 'dep');
 
     // Étape 1 — Préparation
@@ -1894,6 +1942,646 @@ function escAttr(s) { return String(s).replace(/"/g,'&quot;'); }
 
 init();
 </script>
+
+<!-- ============================
+     DEPLOY WIZARD — 3 ÉTAPES
+     ============================ -->
+<style>
+.wiz-overlay {
+    position: fixed; inset: 0; z-index: 9990;
+    background: rgba(0,0,0,0.72);
+    backdrop-filter: blur(6px);
+    display: flex; align-items: center; justify-content: center;
+    padding: 12px;
+    animation: wizFadeIn 0.3s ease;
+    overflow-y: auto;
+}
+@keyframes wizFadeIn { from { opacity:0; } to { opacity:1; } }
+.wiz-overlay.hiding { animation: wizFadeOut 0.25s ease forwards; }
+@keyframes wizFadeOut { to { opacity:0; } }
+
+.wiz-card {
+    background: #09090B;
+    border: 1px solid rgba(250,204,21,0.2);
+    border-radius: 24px;
+    width: 100%; max-width: min(580px, calc(100vw - 24px));
+    box-sizing: border-box;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.7);
+    overflow: hidden;
+    animation: wizSlideUp 0.35s cubic-bezier(0.34,1.56,0.64,1);
+    margin: auto;
+}
+@keyframes wizSlideUp { from { opacity:0; transform:translateY(40px) scale(0.95); } to { opacity:1; transform:none; } }
+
+.wiz-head {
+    padding: 24px 28px 20px;
+    border-bottom: 1px solid rgba(250,204,21,0.1);
+    display: flex; align-items: flex-start; justify-content: space-between;
+}
+.wiz-logo { display:flex; align-items:center; gap:10px; }
+.wiz-logo-mark { width:36px; height:36px; border-radius:9px; background:#FACC15; display:flex; align-items:center; justify-content:center; font-weight:900; font-size:14px; color:#09090B; }
+.wiz-logo-text { font-weight:800; font-size:16px; color:#FAFAFA; }
+
+.wiz-close {
+    background: none; border: none; color: #52525B; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 8px; font-size: 18px;
+    display: flex; align-items: center; justify-content: center; transition: all 0.15s;
+}
+.wiz-close:hover { background: rgba(239,68,68,0.1); color: #ef4444; }
+
+/* Step bar */
+.wiz-steps {
+    display: flex; align-items: center; gap: 0;
+    padding: 20px 28px 0;
+}
+.wiz-s { display:flex; flex-direction:column; align-items:center; gap:5px; }
+.wiz-s-dot {
+    width: 32px; height: 32px; border-radius: 50%;
+    border: 2px solid rgba(250,204,21,0.2);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 800; font-size: 13px; color: #52525B;
+    transition: all 0.3s;
+}
+.wiz-s.active .wiz-s-dot { border-color:#FACC15; background:rgba(250,204,21,0.12); color:#FACC15; box-shadow:0 0 16px rgba(250,204,21,0.25); }
+.wiz-s.done .wiz-s-dot { border-color:#10b981; background:rgba(16,185,129,0.12); color:#10b981; }
+.wiz-s-lbl { font-size:10px; font-weight:700; text-transform:uppercase; letter-spacing:0.5px; color:#52525B; white-space:nowrap; }
+.wiz-s.active .wiz-s-lbl { color:#FACC15; }
+.wiz-s.done .wiz-s-lbl { color:#10b981; }
+.wiz-connector { flex:1; height:2px; background:rgba(250,204,21,0.1); margin-bottom:18px; transition:background 0.4s; }
+.wiz-connector.done { background:#10b981; }
+
+/* Step bodies */
+.wiz-body { padding: 24px 28px 20px; min-height: 260px; }
+.wiz-step-c { display:none; animation: wizStepIn 0.3s ease; }
+.wiz-step-c.active { display:block; }
+@keyframes wizStepIn { from { opacity:0; transform:translateX(20px); } to { opacity:1; transform:none; } }
+
+.wiz-title { font-size:20px; font-weight:800; color:#FAFAFA; letter-spacing:-0.5px; margin-bottom:6px; }
+.wiz-sub { font-size:13px; color:#71717A; margin-bottom:22px; line-height:1.5; }
+
+/* Server picker cards */
+.wiz-srv-list { display:flex; flex-direction:column; gap:7px; max-height:260px; overflow-y:auto; }
+.wiz-srv-card {
+    display:flex; align-items:center; gap:14px; padding:12px 16px;
+    border-radius:12px; border:1.5px solid rgba(250,204,21,0.1);
+    background: rgba(255,255,255,0.02); cursor:pointer; transition:all 0.15s;
+}
+.wiz-srv-card:hover { border-color:rgba(250,204,21,0.3); background:rgba(250,204,21,0.04); }
+.wiz-srv-card.sel { border-color:#FACC15; background:rgba(250,204,21,0.08); }
+.wiz-srv-icon { width:38px; height:38px; border-radius:10px; background:rgba(250,204,21,0.1); display:flex; align-items:center; justify-content:center; color:#FACC15; font-size:16px; flex-shrink:0; }
+.wiz-srv-name { font-weight:700; font-size:13px; color:#FAFAFA; }
+.wiz-srv-meta { font-size:11px; color:#71717A; margin-top:2px; }
+.wiz-srv-status { margin-left:auto; padding:3px 10px; border-radius:20px; font-size:11px; font-weight:700; }
+.wiz-status-run { background:rgba(16,185,129,0.12); color:#10b981; }
+.wiz-status-off { background:rgba(239,68,68,0.1); color:#ef4444; }
+.wiz-empty { text-align:center; padding:32px 20px; color:#52525B; font-size:13px; }
+
+/* Tech detection grid */
+.wiz-tech-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:18px; }
+.wiz-tech-btn {
+    padding:12px 8px; border-radius:12px;
+    border:1.5px solid rgba(250,204,21,0.12);
+    background:rgba(255,255,255,0.02); cursor:pointer;
+    font-family:inherit; font-size:12px; font-weight:700;
+    color:#A1A1AA; transition:all 0.15s;
+    display:flex; flex-direction:column; align-items:center; gap:7px;
+}
+.wiz-tech-btn i { font-size:22px; color:#52525B; transition:color 0.15s; }
+.wiz-tech-btn:hover { border-color:rgba(250,204,21,0.3); color:#FAFAFA; }
+.wiz-tech-btn:hover i { color:#FACC15; }
+.wiz-tech-btn.sel { border-color:#FACC15; background:rgba(250,204,21,0.1); color:#FACC15; }
+.wiz-tech-btn.sel i { color:#FACC15; }
+.wiz-tech-btn.detected { border-color:#10b981; background:rgba(16,185,129,0.08); color:#10b981; }
+.wiz-tech-btn.detected i { color:#10b981; }
+
+.wiz-detect-banner {
+    display:none; align-items:center; gap:10px;
+    padding:10px 14px; border-radius:10px;
+    background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2);
+    font-size:12px; color:#10b981; font-weight:700; margin-bottom:14px;
+}
+.wiz-detect-banner.show { display:flex; }
+
+/* Method mini-tabs */
+.wiz-method-tabs { display:flex; gap:6px; margin-bottom:18px; }
+.wiz-mtab {
+    flex:1; padding:9px 8px; border-radius:10px;
+    border:1.5px solid rgba(250,204,21,0.12);
+    background:transparent; cursor:pointer;
+    font-family:inherit; font-size:12px; font-weight:700; color:#71717A;
+    display:flex; align-items:center; justify-content:center; gap:6px; transition:all 0.15s;
+}
+.wiz-mtab:hover { border-color:rgba(250,204,21,0.3); color:#FAFAFA; }
+.wiz-mtab.sel { border-color:#FACC15; background:rgba(250,204,21,0.1); color:#FACC15; }
+
+/* Step 3 summary */
+.wiz-summary { display:flex; flex-direction:column; gap:10px; margin-bottom:20px; }
+.wiz-sum-row {
+    display:flex; align-items:center; gap:12px; padding:12px 16px;
+    border-radius:12px; background:rgba(255,255,255,0.03); border:1px solid rgba(250,204,21,0.08);
+}
+.wiz-sum-ico { width:34px; height:34px; border-radius:9px; background:rgba(250,204,21,0.08); display:flex; align-items:center; justify-content:center; color:#FACC15; font-size:14px; flex-shrink:0; }
+.wiz-sum-lbl { font-size:11px; color:#52525B; font-weight:600; text-transform:uppercase; letter-spacing:0.5px; }
+.wiz-sum-val { font-size:13px; font-weight:700; color:#FAFAFA; margin-top:2px; }
+
+/* Start cmd input */
+.wiz-input {
+    width:100%; padding:10px 14px; border-radius:10px;
+    background:rgba(255,255,255,0.04); border:1.5px solid rgba(250,204,21,0.15);
+    color:#FAFAFA; font-family:'Fira Code',monospace; font-size:13px; outline:none;
+    transition:border 0.2s;
+}
+.wiz-input:focus { border-color:#FACC15; }
+.wiz-input::placeholder { color:#52525B; }
+
+/* Footer nav */
+.wiz-foot {
+    padding: 16px 28px 24px;
+    border-top: 1px solid rgba(250,204,21,0.08);
+    display: flex; gap: 10px; align-items: center;
+}
+.wiz-btn-next {
+    flex:1; padding:13px; border-radius:50px;
+    background:#FACC15; color:#09090B;
+    font-weight:800; font-size:14px; border:none; cursor:pointer;
+    font-family:inherit; display:flex; align-items:center; justify-content:center; gap:8px;
+    box-shadow:0 4px 20px rgba(250,204,21,0.3); transition:all 0.2s;
+}
+.wiz-btn-next:hover { background:#FDE047; transform:translateY(-1px); box-shadow:0 6px 28px rgba(250,204,21,0.45); }
+.wiz-btn-next:disabled { opacity:0.4; cursor:not-allowed; transform:none; }
+.wiz-btn-back {
+    padding:13px 20px; border-radius:50px;
+    background:transparent; color:#71717A; border:1.5px solid rgba(255,255,255,0.08);
+    font-weight:700; font-size:13px; cursor:pointer; font-family:inherit; transition:all 0.15s;
+}
+.wiz-btn-back:hover { color:#FAFAFA; border-color:rgba(255,255,255,0.2); }
+
+.wiz-skip { font-size:12px; color:#52525B; cursor:pointer; transition:color 0.15s; }
+.wiz-skip:hover { color:#A1A1AA; }
+
+@media(max-width:600px) {
+    .wiz-card { border-radius:16px; }
+    .wiz-head { padding:16px 18px 14px; }
+    .wiz-body { padding:16px 18px; }
+    .wiz-foot { padding:14px 18px; }
+    .wiz-steps { padding:12px 16px; }
+    .wiz-s-lbl { font-size:10px; }
+    .wiz-btn-next, .wiz-btn-back { padding:11px 16px; font-size:12px; }
+    .wiz-title { font-size:16px; }
+    .wiz-tech-grid { grid-template-columns: repeat(3,1fr); }
+    .wiz-method-tabs { flex-direction:column; gap:6px; }
+    .wiz-mtab { justify-content:center; }
+}
+
+/* FOCUS MODE */
+body.focus-mode .left-panel { width:0;overflow:hidden;border:none; }
+body.focus-mode .mob-toggle { display:none; }
+#focusModeBtn.active { background:rgba(250,204,21,0.15);color:#FACC15; }
+
+@media (max-width: 480px) {
+    .wiz-tech-grid { grid-template-columns: repeat(2, 1fr) !important; }
+    .wiz-srv-list, .wiz-servers-grid { grid-template-columns: 1fr !important; }
+    .toast { min-width: min(280px, calc(100vw - 32px)) !important; right: 16px !important; }
+}
+@media (max-width: 360px) {
+    .page-content { padding: 8px !important; }
+    .left-panel { width: 100% !important; }
+}
+</style>
+
+<!-- WIZARD HTML -->
+<div class="wiz-overlay" id="wizOverlay" style="display:none">
+    <div class="wiz-card" id="wizCard" onclick="event.stopPropagation()">
+
+        <!-- Header -->
+        <div class="wiz-head">
+            <div class="wiz-logo">
+                <div class="wiz-logo-mark">F</div>
+                <span class="wiz-logo-text">Assistant de déploiement</span>
+            </div>
+            <button type="button" class="wiz-close" onclick="closeWizard()" title="Fermer le wizard">&times;</button>
+        </div>
+
+        <!-- Step bar -->
+        <div class="wiz-steps">
+            <div class="wiz-s active" id="ws1">
+                <div class="wiz-s-dot" id="wsd1">1</div>
+                <div class="wiz-s-lbl">Serveur</div>
+            </div>
+            <div class="wiz-connector" id="wc1"></div>
+            <div class="wiz-s" id="ws2">
+                <div class="wiz-s-dot" id="wsd2">2</div>
+                <div class="wiz-s-lbl">Méthode</div>
+            </div>
+            <div class="wiz-connector" id="wc2"></div>
+            <div class="wiz-s" id="ws3">
+                <div class="wiz-s-dot" id="wsd3">3</div>
+                <div class="wiz-s-lbl">Lancer</div>
+            </div>
+        </div>
+
+        <!-- Bodies -->
+        <div class="wiz-body">
+
+            <!-- STEP 1: Server selection -->
+            <div class="wiz-step-c active" id="wsc1">
+                <div class="wiz-title">Quel serveur voulez-vous déployer ?</div>
+                <div class="wiz-sub">Choisissez le serveur cible parmi vos serveurs actifs.</div>
+                <div class="wiz-srv-list" id="wizSrvList">
+                    <div class="wiz-empty"><i class="fas fa-spinner fa-spin"></i><br>Chargement...</div>
+                </div>
+            </div>
+
+            <!-- STEP 2: Method + tech detection -->
+            <div class="wiz-step-c" id="wsc2">
+                <div class="wiz-title">Comment voulez-vous déployer ?</div>
+                <div class="wiz-sub">Choisissez la méthode et votre stack technique sera détectée automatiquement.</div>
+
+                <!-- Method tabs -->
+                <div class="wiz-method-tabs">
+                    <button type="button" class="wiz-mtab sel" id="wm-github" onclick="selectWizMethod('github',this)">
+                        <i class="fab fa-github"></i> GitHub
+                    </button>
+                    <button type="button" class="wiz-mtab" id="wm-zip" onclick="selectWizMethod('zip',this)">
+                        <i class="fas fa-file-archive"></i> ZIP
+                    </button>
+                    <button type="button" class="wiz-mtab" id="wm-template" onclick="selectWizMethod('template',this)">
+                        <i class="fas fa-layer-group"></i> Template
+                    </button>
+                </div>
+
+                <!-- GitHub URL -->
+                <div id="wiz-github-fields">
+                    <div style="display:flex;gap:8px;margin-bottom:14px">
+                        <input type="url" class="wiz-input" id="wizGhUrl" placeholder="https://github.com/user/repo" oninput="wizOnGhInput()" style="flex:1">
+                        <button type="button" onclick="wizDetectTech()" style="padding:10px 14px;border-radius:10px;background:rgba(250,204,21,0.1);border:1.5px solid rgba(250,204,21,0.25);color:#FACC15;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;white-space:nowrap;transition:all 0.2s" id="wizDetectBtn" disabled>
+                            <i class="fas fa-magic"></i> Détecter
+                        </button>
+                    </div>
+                    <!-- Detection result -->
+                    <div class="wiz-detect-banner" id="wizDetectBanner">
+                        <i class="fas fa-check-circle"></i>
+                        <span id="wizDetectText">Technologie détectée !</span>
+                    </div>
+                </div>
+
+                <!-- ZIP drop -->
+                <div id="wiz-zip-fields" style="display:none">
+                    <div style="border:2px dashed rgba(250,204,21,0.2);border-radius:12px;padding:28px;text-align:center;cursor:pointer;transition:all 0.2s" id="wizDropZone" onclick="document.getElementById('wizZipFile').click()" ondragover="event.preventDefault();this.style.borderColor='#FACC15'" ondragleave="this.style.borderColor='rgba(250,204,21,0.2)'" ondrop="wizOnDrop(event)">
+                        <i class="fas fa-cloud-upload-alt" style="font-size:28px;color:#52525B;display:block;margin-bottom:10px"></i>
+                        <div style="font-size:13px;font-weight:700;color:#A1A1AA" id="wizZipLabel">Glissez votre ZIP ici ou cliquez</div>
+                        <div style="font-size:11px;color:#52525B;margin-top:4px">.zip uniquement</div>
+                        <input type="file" id="wizZipFile" accept=".zip" style="display:none" onchange="wizOnZipSelect(event)">
+                    </div>
+                </div>
+
+                <!-- Template grid -->
+                <div id="wiz-template-fields" style="display:none">
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" id="wizTplGrid">
+                        <div onclick="selectWizTemplate(this,'nodejs-bot')" style="padding:12px;border-radius:11px;border:1.5px solid rgba(250,204,21,0.12);background:rgba(255,255,255,0.02);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.15s" class="wiz-tpl-card">
+                            <i class="fas fa-robot" style="color:#FACC15;font-size:18px;width:22px;text-align:center"></i>
+                            <div><div style="font-size:12px;font-weight:700;color:#FAFAFA">Bot Discord</div><div style="font-size:10px;color:#71717A">Node.js + discord.js</div></div>
+                        </div>
+                        <div onclick="selectWizTemplate(this,'minecraft')" style="padding:12px;border-radius:11px;border:1.5px solid rgba(250,204,21,0.12);background:rgba(255,255,255,0.02);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.15s" class="wiz-tpl-card">
+                            <i class="fas fa-cube" style="color:#FACC15;font-size:18px;width:22px;text-align:center"></i>
+                            <div><div style="font-size:12px;font-weight:700;color:#FAFAFA">Minecraft</div><div style="font-size:10px;color:#71717A">Vanilla / Paper</div></div>
+                        </div>
+                        <div onclick="selectWizTemplate(this,'express-api')" style="padding:12px;border-radius:11px;border:1.5px solid rgba(250,204,21,0.12);background:rgba(255,255,255,0.02);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.15s" class="wiz-tpl-card">
+                            <i class="fab fa-node-js" style="color:#FACC15;font-size:18px;width:22px;text-align:center"></i>
+                            <div><div style="font-size:12px;font-weight:700;color:#FAFAFA">API Express</div><div style="font-size:10px;color:#71717A">Node.js REST API</div></div>
+                        </div>
+                        <div onclick="selectWizTemplate(this,'python-bot')" style="padding:12px;border-radius:11px;border:1.5px solid rgba(250,204,21,0.12);background:rgba(255,255,255,0.02);cursor:pointer;display:flex;align-items:center;gap:10px;transition:all 0.15s" class="wiz-tpl-card">
+                            <i class="fab fa-python" style="color:#FACC15;font-size:18px;width:22px;text-align:center"></i>
+                            <div><div style="font-size:12px;font-weight:700;color:#FAFAFA">Bot Python</div><div style="font-size:10px;color:#71717A">discord.py / hikari</div></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tech detection (GitHub only) -->
+                <div id="wiz-tech-section" style="margin-top:16px">
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#52525B;margin-bottom:10px">Stack technique</div>
+                    <div class="wiz-tech-grid">
+                        <button type="button" class="wiz-tech-btn sel" id="wt-auto" onclick="selectWizTech('auto',this)"><i class="fas fa-magic"></i>Auto</button>
+                        <button type="button" class="wiz-tech-btn" id="wt-nodejs" onclick="selectWizTech('nodejs',this)"><i class="fab fa-node-js"></i>Node.js</button>
+                        <button type="button" class="wiz-tech-btn" id="wt-python" onclick="selectWizTech('python',this)"><i class="fab fa-python"></i>Python</button>
+                        <button type="button" class="wiz-tech-btn" id="wt-php" onclick="selectWizTech('php',this)"><i class="fab fa-php"></i>PHP</button>
+                        <button type="button" class="wiz-tech-btn" id="wt-java" onclick="selectWizTech('java',this)"><i class="fab fa-java"></i>Java</button>
+                        <button type="button" class="wiz-tech-btn" id="wt-static" onclick="selectWizTech('static',this)"><i class="fas fa-globe"></i>Static</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- STEP 3: Summary + launch -->
+            <div class="wiz-step-c" id="wsc3">
+                <div class="wiz-title">Prêt à déployer !</div>
+                <div class="wiz-sub">Vérifiez le résumé avant de lancer le déploiement.</div>
+                <div class="wiz-summary" id="wizSummary"></div>
+                <div>
+                    <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.5px;color:#52525B;margin-bottom:8px">
+                        Commande de démarrage <span style="color:#3a3a3a;font-size:10px;text-transform:none;letter-spacing:0">(optionnel — laissez vide pour auto)</span>
+                    </div>
+                    <input type="text" class="wiz-input" id="wizStartCmd" placeholder="Ex: node index.js  |  python main.py  |  npm start">
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="wiz-foot">
+            <button type="button" class="wiz-btn-back" id="wizBtnBack" onclick="wizPrev()" style="display:none">
+                <i class="fas fa-arrow-left"></i> Retour
+            </button>
+            <span class="wiz-skip" id="wizSkip" onclick="closeWizard()">Passer le wizard</span>
+            <button type="button" class="wiz-btn-next" id="wizBtnNext" onclick="wizNext()" disabled>
+                Suivant <i class="fas fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// ============================================================
+//  DEPLOY WIZARD
+// ============================================================
+let wizStep = 1;
+let wizSrv = null;
+let wizMethod = 'github';
+let wizTech = 'auto';
+let wizTemplate = null;
+let wizZipFileObj = null;
+
+const TECH_LABELS = { auto:'Auto-détection', nodejs:'Node.js', python:'Python', php:'PHP', java:'Java', static:'HTML/Static' };
+const TECH_ICONS  = { auto:'fa-magic', nodejs:'fab fa-node-js', python:'fab fa-python', php:'fab fa-php', java:'fab fa-java', static:'fa-globe' };
+const METHOD_LABELS = { github:'GitHub', zip:'Fichier ZIP', template:'Template' };
+
+function openWizard() {
+    const ov = document.getElementById('wizOverlay');
+    ov.style.display = 'flex';
+    wizStep = 1; wizSrv = null; wizMethod = 'github'; wizTech = 'auto'; wizTemplate = null; wizZipFileObj = null;
+    // Restore wizard state from sessionStorage if available
+    const savedStep = sessionStorage.getItem('wiz_step');
+    const savedSrvId = sessionStorage.getItem('wiz_srv_id');
+    if (savedStep) wizStep = parseInt(savedStep, 10) || 1;
+    updateWizUI();
+    populateWizServers().then(() => {
+        // After servers are populated, restore selected server highlight
+        if (savedSrvId && window._wizServersMap && window._wizServersMap[savedSrvId]) {
+            wizSrv = window._wizServersMap[savedSrvId];
+            const card = document.querySelector(`.wiz-srv-card[data-id="${savedSrvId}"]`);
+            if (card) { card.classList.add('sel'); document.getElementById('wizBtnNext').disabled = false; }
+        }
+    });
+}
+
+function closeWizard() {
+    const ov = document.getElementById('wizOverlay');
+    ov.classList.add('hiding');
+    setTimeout(() => { ov.style.display = 'none'; ov.classList.remove('hiding'); }, 250);
+}
+
+function wizNext() {
+    if (wizStep === 1) {
+        if (!wizSrv) return;
+        // Sync server selection to main form
+        const sel = document.getElementById('srv-sel');
+        if (sel) { sel.value = wizSrv.id; sel.dispatchEvent(new Event('change')); }
+    }
+    if (wizStep === 2) {
+        // Sync method + tech to main form
+        setMethod(wizMethod);
+        if (wizMethod === 'github') {
+            const u = document.getElementById('wizGhUrl')?.value || '';
+            if (u) { const inp = document.getElementById('gh-url'); if (inp) inp.value = u; }
+            if (wizTech !== 'auto') selEnvType('gh', wizTech);
+        } else if (wizMethod === 'zip' && wizZipFileObj) {
+            setZipFile(wizZipFileObj);
+        } else if (wizMethod === 'template' && wizTemplate) {
+            const tpls = document.querySelectorAll('[id^="tpl-"]');
+            tpls.forEach(t => { if (t.id.includes(wizTemplate)) t.click(); });
+        }
+        // Fill start cmd if provided
+        const cmd = document.getElementById('wizStartCmd')?.value?.trim();
+        if (cmd) { const ci = document.getElementById('gh-cmd'); if (ci) ci.value = cmd; }
+        buildWizSummary();
+    }
+    if (wizStep === 3) {
+        // Apply start cmd from step 3
+        const cmd = document.getElementById('wizStartCmd')?.value?.trim();
+        if (cmd) { const ci = document.getElementById('gh-cmd'); if (ci) ci.value = cmd; }
+        closeWizard();
+        // Trigger deploy
+        setTimeout(() => { const btn = document.getElementById('deploy-btn') || document.querySelector('.btn-deploy-main'); if (btn) btn.click(); }, 200);
+        return;
+    }
+    wizStep++;
+    sessionStorage.setItem('wiz_step', wizStep);
+    updateWizUI();
+}
+
+function wizPrev() { if (wizStep > 1) { wizStep--; sessionStorage.setItem('wiz_step', wizStep); updateWizUI(); } }
+
+function updateWizUI() {
+    // Step content
+    [1,2,3].forEach(i => {
+        document.getElementById('wsc'+i).classList.toggle('active', i === wizStep);
+        const s = document.getElementById('ws'+i);
+        s.classList.toggle('active', i === wizStep);
+        s.classList.toggle('done', i < wizStep);
+        const dot = document.getElementById('wsd'+i);
+        dot.innerHTML = i < wizStep ? '<i class="fas fa-check" style="font-size:11px"></i>' : i;
+    });
+    [1,2].forEach(i => document.getElementById('wc'+i).classList.toggle('done', i < wizStep));
+
+    // Back button
+    document.getElementById('wizBtnBack').style.display = wizStep > 1 ? '' : 'none';
+    document.getElementById('wizSkip').style.display = wizStep > 1 ? 'none' : '';
+
+    // Next button label
+    const nxt = document.getElementById('wizBtnNext');
+    if (wizStep === 3) { nxt.innerHTML = '<i class="fas fa-rocket"></i> Lancer le déploiement'; nxt.disabled = false; }
+    else { nxt.innerHTML = 'Suivant <i class="fas fa-arrow-right"></i>'; }
+
+    // Update next button state per step
+    if (wizStep === 1) nxt.disabled = !wizSrv;
+    if (wizStep === 2) updateWizStep2Btn();
+}
+
+function updateWizStep2Btn() {
+    const nxt = document.getElementById('wizBtnNext');
+    if (wizMethod === 'github') nxt.disabled = !document.getElementById('wizGhUrl')?.value?.trim();
+    else if (wizMethod === 'zip') nxt.disabled = !wizZipFileObj;
+    else if (wizMethod === 'template') nxt.disabled = !wizTemplate;
+    else nxt.disabled = false;
+}
+
+// Populate server list in wizard
+async function populateWizServers() {
+    const list = document.getElementById('wizSrvList');
+    const token = localStorage.getItem('flyhost_token');
+    if (!token) { list.innerHTML = '<div class="wiz-empty">Connectez-vous pour voir vos serveurs.</div>'; return; }
+    try {
+        const r = await fetch('/api/servers', { headers: { Authorization: 'Bearer ' + token } });
+        const d = await r.json();
+        const servers = d.servers || d.data || [];
+        if (!servers.length) {
+            list.innerHTML = '<div class="wiz-empty"><i class="fas fa-server" style="font-size:24px;color:#52525B;display:block;margin-bottom:8px"></i>Aucun serveur trouvé.<br><a href="/payment" style="color:#FACC15;font-weight:700;text-decoration:none">Créer un serveur</a></div>';
+            return;
+        }
+        // Store server data by ID to avoid JSON encoding issues in onclick attributes
+        window._wizServersMap = {};
+        servers.forEach(s => { window._wizServersMap[s.id] = s; });
+        list.innerHTML = servers.map(s => {
+            const running = s.status === 'running';
+            return `<div class="wiz-srv-card" onclick="selectWizSrv(event,this,${s.id})" data-id="${s.id}">
+                <div class="wiz-srv-icon"><i class="fas fa-server"></i></div>
+                <div>
+                    <div class="wiz-srv-name">${s.server_name || 'Sans nom'}</div>
+                    <div class="wiz-srv-meta">${s.server_type || s.current_plan || 'free'} · ID ${s.id}</div>
+                </div>
+                <span class="wiz-srv-status ${running ? 'wiz-status-run' : 'wiz-status-off'}">${running ? 'En ligne' : 'Hors ligne'}</span>
+            </div>`;
+        }).join('');
+    } catch(e) {
+        list.innerHTML = '<div class="wiz-empty">Erreur de chargement des serveurs.</div>';
+    }
+}
+
+function selectWizSrv(event, el, serverId) {
+    event.stopPropagation();
+    document.querySelectorAll('.wiz-srv-card').forEach(c => c.classList.remove('sel'));
+    el.classList.add('sel');
+    wizSrv = (window._wizServersMap && window._wizServersMap[serverId]) || { id: serverId };
+    sessionStorage.setItem('wiz_srv_id', serverId);
+    document.getElementById('wizBtnNext').disabled = false;
+}
+
+function selectWizMethod(m, btn) {
+    wizMethod = m; wizTemplate = null; wizZipFileObj = null;
+    document.querySelectorAll('.wiz-mtab').forEach(b => b.classList.remove('sel'));
+    btn.classList.add('sel');
+    document.getElementById('wiz-github-fields').style.display = m === 'github' ? '' : 'none';
+    document.getElementById('wiz-zip-fields').style.display = m === 'zip' ? '' : 'none';
+    document.getElementById('wiz-template-fields').style.display = m === 'template' ? '' : 'none';
+    document.getElementById('wiz-tech-section').style.display = m === 'template' ? 'none' : '';
+    updateWizStep2Btn();
+}
+
+function selectWizTech(t, btn) {
+    wizTech = t;
+    document.querySelectorAll('.wiz-tech-btn').forEach(b => { b.classList.remove('sel','detected'); });
+    btn.classList.add('sel');
+}
+
+function selectWizTemplate(el, name) {
+    wizTemplate = name;
+    document.querySelectorAll('.wiz-tpl-card').forEach(c => {
+        c.style.borderColor = 'rgba(250,204,21,0.12)';
+        c.style.background = 'rgba(255,255,255,0.02)';
+    });
+    el.style.borderColor = '#FACC15';
+    el.style.background = 'rgba(250,204,21,0.08)';
+    updateWizStep2Btn();
+}
+
+function wizOnGhInput() {
+    const v = document.getElementById('wizGhUrl')?.value?.trim();
+    document.getElementById('wizDetectBtn').disabled = !v;
+    document.getElementById('wizBtnNext').disabled = !v;
+}
+
+function wizOnDrop(e) {
+    e.preventDefault();
+    const f = e.dataTransfer.files[0];
+    if (f && f.name.endsWith('.zip')) { wizZipFileObj = f; document.getElementById('wizZipLabel').textContent = f.name; updateWizStep2Btn(); }
+}
+
+function wizOnZipSelect(e) {
+    const f = e.target.files[0];
+    if (f) { wizZipFileObj = f; document.getElementById('wizZipLabel').textContent = f.name; updateWizStep2Btn(); }
+}
+
+// Auto-detect tech from GitHub repo (reads file listing via public API)
+async function wizDetectTech() {
+    const url = document.getElementById('wizGhUrl')?.value?.trim();
+    if (!url) return;
+    const btn = document.getElementById('wizDetectBtn');
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i>';
+    btn.disabled = true;
+    try {
+        const match = url.match(/github\.com\/([^/]+)\/([^/]+)/);
+        if (!match) throw new Error('URL invalide');
+        const [,owner,repo] = match;
+        const r = await fetch(`https://api.github.com/repos/${owner}/${repo.replace(/\.git$/,'')}/contents`);
+        if (!r.ok) throw new Error('Repo inaccessible');
+        const files = await r.json();
+        const names = files.map(f => f.name.toLowerCase());
+
+        let detected = 'auto';
+        if (names.includes('package.json')) detected = 'nodejs';
+        else if (names.includes('requirements.txt') || names.includes('main.py') || names.includes('bot.py')) detected = 'python';
+        else if (names.includes('pom.xml') || names.includes('build.gradle')) detected = 'java';
+        else if (names.some(n => n.endsWith('.php'))) detected = 'php';
+        else if (names.includes('index.html')) detected = 'static';
+
+        wizTech = detected;
+        document.querySelectorAll('.wiz-tech-btn').forEach(b => { b.classList.remove('sel','detected'); });
+        const techBtn = document.getElementById('wt-' + detected);
+        if (techBtn) techBtn.classList.add('detected');
+        const banner = document.getElementById('wizDetectBanner');
+        document.getElementById('wizDetectText').textContent = `Technologie détectée : ${TECH_LABELS[detected] || detected}`;
+        banner.classList.add('show');
+    } catch(e) {
+        document.getElementById('wizDetectText').textContent = 'Impossible de détecter automatiquement.';
+        document.getElementById('wizDetectBanner').classList.add('show');
+        document.getElementById('wizDetectBanner').style.background = 'rgba(239,68,68,0.08)';
+        document.getElementById('wizDetectBanner').style.borderColor = 'rgba(239,68,68,0.2)';
+        document.getElementById('wizDetectBanner').style.color = '#ef4444';
+    }
+    btn.innerHTML = '<i class="fas fa-magic"></i> Détecter';
+    btn.disabled = false;
+}
+
+function buildWizSummary() {
+    const rows = [
+        { icon:'fa-server', label:'Serveur cible', val: wizSrv?.server_name || 'ID ' + wizSrv?.id },
+        { icon:'fa-code-branch', label:'Méthode', val: METHOD_LABELS[wizMethod] || wizMethod },
+        wizMethod === 'github' ? { icon:'fab fa-github', label:'URL GitHub', val: document.getElementById('wizGhUrl')?.value || '—' } : null,
+        wizMethod === 'template' ? { icon:'fa-layer-group', label:'Template', val: wizTemplate || '—' } : null,
+        wizMethod === 'zip' ? { icon:'fa-file-archive', label:'Fichier ZIP', val: wizZipFileObj?.name || '—' } : null,
+        { icon: TECH_ICONS[wizTech] || 'fa-magic', label:'Stack', val: TECH_LABELS[wizTech] || wizTech },
+    ].filter(Boolean);
+
+    document.getElementById('wizSummary').innerHTML = rows.map(r => `
+        <div class="wiz-sum-row">
+            <div class="wiz-sum-ico"><i class="${r.icon.startsWith('fab') ? r.icon : 'fas '+r.icon}"></i></div>
+            <div><div class="wiz-sum-lbl">${r.label}</div><div class="wiz-sum-val" style="word-break:break-all">${r.val}</div></div>
+        </div>`).join('');
+}
+
+// Add "Wizard" button to topbar
+document.addEventListener('DOMContentLoaded', () => {
+    const tr = document.querySelector('.tr');
+    if (tr) {
+        const wizBtn = document.createElement('button');
+        wizBtn.className = 'tbtn';
+        wizBtn.innerHTML = '<i class="fas fa-magic"></i> <span>Wizard</span>';
+        wizBtn.title = 'Ouvrir l\'assistant de déploiement';
+        wizBtn.style.background = 'rgba(250,204,21,0.15)';
+        wizBtn.style.borderColor = 'rgba(250,204,21,0.4)';
+        wizBtn.style.color = '#FDE047';
+        wizBtn.onclick = openWizard;
+        tr.insertBefore(wizBtn, tr.firstChild);
+    }
+
+    // Auto-open wizard on first visit if no URL params
+    const params = new URLSearchParams(window.location.search);
+    if (!params.get('server') && !params.get('skip_wizard') && !sessionStorage.getItem('wiz_skip')) {
+        setTimeout(openWizard, 600);
+    }
+});
+</script>
+
+<script src="/utils.js"></script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script src="/notifications.js"></script>
 </body>
 </html>

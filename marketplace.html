@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Marketplace - FLYHOST</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
-        :root{--accent:#6366f1;--accent-dim:rgba(99,102,241,0.1);--bg:#eef0f7;--surface:rgba(255,255,255,0.75);--surface-strong:rgba(255,255,255,0.92);--border:rgba(99,102,241,0.18);--border-strong:rgba(99,102,241,0.35);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:18px;}
-        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.85);--surface-strong:rgba(30,37,48,0.95);--border:rgba(99,102,241,0.25);--border-strong:rgba(99,102,241,0.45);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e;}
+        :root{--accent:#FACC15;--accent-dim:rgba(250,204,21,0.1);--bg:#eef0f7;--surface:rgba(255,255,255,0.75);--surface-strong:rgba(255,255,255,0.92);--border:rgba(250,204,21,0.18);--border-strong:rgba(250,204,21,0.35);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:18px;}
+        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.85);--surface-strong:rgba(30,37,48,0.95);--border:rgba(250,204,21,0.25);--border-strong:rgba(250,204,21,0.45);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e;}
         *{margin:0;padding:0;box-sizing:border-box;}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
         .topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;background:var(--surface-strong);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);}
@@ -66,7 +67,7 @@
         .toast-container{position:fixed;top:20px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;}
         .toast{background:var(--surface-strong);border:1px solid var(--border);border-radius:12px;padding:12px 16px;font-size:14px;min-width:200px;}
     </style>
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
 </head>
 <body>
@@ -185,7 +186,14 @@
                 </select>
             </div>
             <div class="form-group"><label>Jeu / Technologie</label><input id="sGame" placeholder="Ex: Minecraft, Node.js, Python..."></div>
-            <div class="form-group"><label>Prix (coins) *</label><input id="sPrice" type="number" min="1" placeholder="Ex: 50"></div>
+            <div class="form-group">
+                <label>Prix (coins)</label>
+                <input id="sPrice" type="number" min="0" placeholder="0 = gratuit, Ex: 50">
+                <label style="display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px;cursor:pointer;">
+                    <input type="checkbox" id="sIsFree" onchange="toggleFreeCheck()" style="width:16px;height:16px;accent-color:var(--accent);">
+                    <span>Template gratuit (0 coin)</span>
+                </label>
+            </div>
             <div class="form-group">
                 <label>Contenu * <small style="color:var(--text-muted)">(sera révélé après achat)</small></label>
                 <div style="display:flex;gap:8px;margin-bottom:8px;align-items:center;">
@@ -232,6 +240,31 @@
             <div class="modal-actions">
                 <button class="btn-secondary" onclick="closeContent()">Fermer</button>
                 <button class="btn-primary" onclick="copyContent()"><i class="fas fa-copy"></i> Copier</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- REVIEWS MODAL -->
+    <div class="modal" id="reviewsModal">
+        <div class="modal-box" style="max-width:560px">
+            <h2><i class="fas fa-star" style="color:var(--accent)"></i> Avis — <span id="reviewsModalTitle"></span></h2>
+            <div id="reviewsListArea" style="margin-bottom:20px;max-height:260px;overflow-y:auto;"></div>
+            <div id="reviewFormArea" style="border-top:1px solid var(--border);padding-top:16px;">
+                <div style="font-size:14px;font-weight:700;margin-bottom:10px;color:var(--text-secondary)">Laisser un avis</div>
+                <div style="display:flex;gap:6px;margin-bottom:12px;font-size:28px;" id="starPicker">
+                    <span class="star-pick" data-v="1" onclick="pickStar(1)" style="cursor:pointer;color:var(--border-strong)">★</span>
+                    <span class="star-pick" data-v="2" onclick="pickStar(2)" style="cursor:pointer;color:var(--border-strong)">★</span>
+                    <span class="star-pick" data-v="3" onclick="pickStar(3)" style="cursor:pointer;color:var(--border-strong)">★</span>
+                    <span class="star-pick" data-v="4" onclick="pickStar(4)" style="cursor:pointer;color:var(--border-strong)">★</span>
+                    <span class="star-pick" data-v="5" onclick="pickStar(5)" style="cursor:pointer;color:var(--border-strong)">★</span>
+                </div>
+                <div class="form-group" style="margin-bottom:10px;">
+                    <textarea id="reviewComment" placeholder="Commentaire (optionnel)..." style="min-height:70px;width:100%;padding:10px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-family:inherit;font-size:13px;resize:vertical;"></textarea>
+                </div>
+                <button class="btn-primary" onclick="submitReview()" style="width:100%;"><i class="fas fa-paper-plane"></i> Envoyer l'avis</button>
+            </div>
+            <div class="modal-actions" style="margin-top:16px;">
+                <button class="btn-secondary" onclick="document.getElementById('reviewsModal').classList.remove('open')">Fermer</button>
             </div>
         </div>
     </div>
@@ -291,28 +324,49 @@
             }
             const icons = { template:'📄', config:'⚙️', script:'💻', api:'🔌', command:'⌨️', function:'🧩', file:'📁', plugin:'🔌', autre:'📦' };
             const canDelete = (l) => currentUserId && (l.seller_id === currentUserId || currentUserRole === 'superadmin');
+            const isFree = (l) => l.is_free || !l.price_coins || l.price_coins === 0;
+            const starsHtml = (avg, total) => {
+                if (!total) return '';
+                const full = Math.round(avg);
+                let s = '';
+                for (let i = 1; i <= 5; i++) s += `<span style="color:${i <= full ? '#FACC15' : 'var(--border-strong)'}">★</span>`;
+                return `<span style="font-size:13px;">${s} <span style="color:var(--text-muted);font-size:11px;">${avg} (${total})</span></span>`;
+            };
             grid.innerHTML = data.listings.map(l => `
                 <div class="listing-card" id="card-${l.id}">
                     <div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:4px;">
                         <div class="listing-icon" style="margin-bottom:0">${icons[l.category] || '📦'}</div>
-                        ${canDelete(l) ? `<button onclick="deleteListing(${l.id})" title="Supprimer cet article" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px;"><i class="fas fa-trash"></i></button>` : ''}
+                        <div style="display:flex;gap:6px;align-items:center;">
+                            <span style="font-size:12px;font-weight:700;padding:3px 10px;border-radius:20px;${isFree(l) ? 'background:rgba(16,185,129,0.12);color:#10b981;' : 'background:rgba(250,204,21,0.12);color:var(--accent);'}">${isFree(l) ? '✅ Gratuit' : '🔒 ' + l.price_coins + ' coins'}</span>
+                            ${canDelete(l) ? `<button onclick="deleteListing(${l.id})" title="Supprimer cet article" style="background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);color:#ef4444;border-radius:8px;padding:5px 10px;cursor:pointer;font-size:13px;"><i class="fas fa-trash"></i></button>` : ''}
+                        </div>
                     </div>
                     <div class="listing-cat">${l.category}</div>
                     <div class="listing-title">${escH(l.title)}</div>
                     <div class="listing-desc">${escH(l.description || 'Aucune description.')}</div>
+                    <div style="margin-bottom:8px;" id="stars-${l.id}"></div>
                     <div class="listing-meta">
                         <div>
-                            <div class="listing-price">${l.price_coins} <span>coins</span></div>
+                            <div class="listing-price">${isFree(l) ? '<span style="color:#10b981;font-size:14px;">Gratuit</span>' : l.price_coins + ' <span>coins</span>'}</div>
                         </div>
                         <div class="listing-stats">
                             <span><i class="fas fa-download"></i> ${l.downloads}</span>
+                            <span style="cursor:pointer;color:var(--accent);" onclick="openReviews(${l.id}, '${escH(l.title).replace(/'/g,"\\'")}')"><i class="fas fa-star"></i> Avis</span>
                         </div>
                     </div>
                     <div class="seller-tag">Par <strong>${escH(l.seller_name || '?')}</strong>${l.game ? ` • ${escH(l.game)}` : ''}</div>
-                    <button class="buy-btn" onclick="buy(${l.id}, '${escH(l.title)}', ${l.price_coins})" ${!token ? 'disabled title="Connectez-vous"' : ''}>
-                        <i class="fas fa-shopping-cart"></i> Acheter pour ${l.price_coins} coins
-                    </button>
+                    ${isFree(l)
+                        ? `<button class="buy-btn" onclick="buy(${l.id}, '${escH(l.title).replace(/'/g,"\\'")}', ${l.price_coins})" ${!token ? 'disabled title="Connectez-vous"' : ''}><i class="fas fa-download"></i> Télécharger</button>`
+                        : `<button class="buy-btn" onclick="buy(${l.id}, '${escH(l.title).replace(/'/g,"\\'")}', ${l.price_coins})" ${!token ? 'disabled title="Connectez-vous"' : ''}><i class="fas fa-shopping-cart"></i> Acheter — ${l.price_coins} coins</button>`
+                    }
                 </div>`).join('');
+            // Load star ratings for each listing
+            data.listings.forEach(l => {
+                fetch(`/api/marketplace/${l.id}/reviews`).then(r => r.json()).then(d => {
+                    const el = document.getElementById(`stars-${l.id}`);
+                    if (el && d.total > 0) el.innerHTML = starsHtml(d.avg_rating, d.total);
+                }).catch(() => {});
+            });
         }
 
         let pendingBuyId = null, pendingBuyPrice = 0;
@@ -514,5 +568,6 @@
         fetchCoins(); renderOneClickGrid();
     </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script src="/notifications.js"></script>
 </body>
 </html>

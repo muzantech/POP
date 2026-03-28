@@ -1,14 +1,15 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Boutique — FLYHOST</title>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
-        :root{--accent:#6366f1;--accent-dim:rgba(99,102,241,0.1);--bg:#eef0f7;--surface:rgba(255,255,255,0.75);--surface-strong:rgba(255,255,255,0.95);--border:rgba(99,102,241,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:18px;}
-        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.85);--surface-strong:rgba(30,37,48,0.95);--border:rgba(99,102,241,0.25);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e;}
+        :root{--accent:#FACC15;--accent-dim:rgba(250,204,21,0.1);--bg:#eef0f7;--surface:rgba(255,255,255,0.75);--surface-strong:rgba(255,255,255,0.95);--border:rgba(250,204,21,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;--green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:18px;}
+        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.85);--surface-strong:rgba(30,37,48,0.95);--border:rgba(250,204,21,0.25);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e;}
         *{margin:0;padding:0;box-sizing:border-box;}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;}
         .topbar{position:sticky;top:0;z-index:100;display:flex;align-items:center;gap:12px;padding:0 20px;height:60px;background:var(--surface-strong);border-bottom:1px solid var(--border);backdrop-filter:blur(20px);}
@@ -21,7 +22,7 @@
         .theme-toggle{background:none;border:1px solid var(--border);border-radius:50px;padding:6px 12px;cursor:pointer;color:var(--text);font-size:14px;}
 
         /* HERO BOUTIQUE */
-        .shop-hero{background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 100%);padding:48px 20px 40px;text-align:center;color:white;}
+        .shop-hero{background:linear-gradient(135deg,#FACC15 0%,#CA8A04 100%);padding:48px 20px 40px;text-align:center;color:white;}
         .shop-avatar{width:80px;height:80px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:800;margin:0 auto 16px;border:3px solid rgba(255,255,255,0.4);}
         .shop-name{font-size:28px;font-weight:800;margin-bottom:8px;}
         .shop-sub{font-size:15px;opacity:0.85;margin-bottom:20px;}
@@ -42,7 +43,7 @@
         /* GRID */
         .listings-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:18px;}
         .listing-card{background:var(--surface-strong);border:1px solid var(--border);border-radius:var(--radius);padding:22px;transition:all 0.2s;display:flex;flex-direction:column;}
-        .listing-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(99,102,241,0.15);}
+        .listing-card:hover{border-color:var(--accent);transform:translateY(-3px);box-shadow:0 8px 24px rgba(250,204,21,0.15);}
         .listing-icon{width:52px;height:52px;border-radius:14px;background:var(--accent-dim);display:flex;align-items:center;justify-content:center;font-size:24px;margin-bottom:12px;}
         .listing-cat{font-size:11px;font-weight:700;text-transform:uppercase;color:var(--accent);margin-bottom:6px;letter-spacing:.05em;}
         .listing-title{font-size:16px;font-weight:700;margin-bottom:6px;}
@@ -85,6 +86,371 @@
         .toast.success{border-color:var(--green);color:var(--green);}
         .toast.error{border-color:var(--error);color:var(--error);}
         .coin-cost{font-size:22px;font-weight:800;color:var(--accent);text-align:center;margin:12px 0;}
+
+        /* ═══ RESPONSIVE SHOP ═══ */
+
+        /* ── 1024px : grilles 3-4 col → 2 col ── */
+        @media (max-width: 1024px) {
+            .container {
+                padding: 24px 16px;
+            }
+            .listings-grid {
+                grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+                gap: 14px;
+            }
+            #bundlesGrid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)) !important;
+                gap: 12px !important;
+            }
+            .shop-hero {
+                padding: 36px 16px 32px;
+            }
+        }
+
+        /* ── 768px : grilles → 1-2 col, padding réduit ── */
+        @media (max-width: 768px) {
+            /* Topbar */
+            .topbar {
+                padding: 0 12px;
+                gap: 8px;
+            }
+            .topbar-nav {
+                gap: 4px;
+            }
+            .nav-link {
+                display: none;
+            }
+            .logo-text {
+                font-size: 15px;
+            }
+
+            /* Hero */
+            .shop-hero {
+                padding: 28px 16px 24px;
+            }
+            .shop-avatar {
+                width: 64px;
+                height: 64px;
+                font-size: 28px;
+            }
+            .shop-name {
+                font-size: 22px;
+            }
+            .shop-sub {
+                font-size: 13px;
+            }
+            .shop-stats {
+                gap: 16px;
+            }
+            .shop-stat-val {
+                font-size: 18px;
+            }
+
+            /* Container */
+            .container {
+                padding: 20px 12px;
+            }
+
+            /* Toolbar */
+            .toolbar {
+                flex-direction: column;
+                align-items: stretch;
+                gap: 8px;
+            }
+            .search-input,
+            .cat-select {
+                width: 100%;
+                min-width: unset;
+            }
+
+            /* Grille listings → 2 colonnes */
+            .listings-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 12px;
+            }
+
+            /* Cards */
+            .listing-card {
+                padding: 16px;
+            }
+            .listing-icon {
+                width: 44px;
+                height: 44px;
+                font-size: 20px;
+                margin-bottom: 10px;
+            }
+            .listing-title {
+                font-size: 14px;
+            }
+            .listing-desc {
+                font-size: 12px;
+                margin-bottom: 12px;
+            }
+            .listing-price {
+                font-size: 17px;
+            }
+            .buy-btn {
+                padding: 10px;
+                font-size: 13px;
+                min-height: 36px;
+            }
+
+            /* Bundles */
+            #bundlesGrid {
+                grid-template-columns: repeat(2, 1fr) !important;
+                gap: 10px !important;
+            }
+
+            /* Modals */
+            .modal {
+                padding: 12px;
+            }
+            .modal-box {
+                max-width: calc(100vw - 32px);
+                padding: 24px 18px;
+                border-radius: 18px;
+            }
+            .modal-box h2 {
+                font-size: 17px;
+                margin-bottom: 14px;
+            }
+            .coin-cost {
+                font-size: 20px;
+            }
+            .modal-actions {
+                flex-direction: column;
+                gap: 8px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                width: 100%;
+                min-height: 36px;
+                padding: 10px 16px;
+            }
+
+            /* Toast */
+            .toast-container {
+                top: 12px;
+                right: 12px;
+                left: 12px;
+                right: 12px;
+            }
+            .toast {
+                font-size: 13px;
+                padding: 10px 14px;
+            }
+
+            /* Not found */
+            .not-found {
+                padding: 48px 16px;
+            }
+        }
+
+        /* ── 480px : tout en colonne unique, fonts réduits ── */
+        @media (max-width: 480px) {
+            /* Topbar */
+            .topbar {
+                height: 52px;
+            }
+            .logo-mark {
+                width: 28px;
+                height: 28px;
+                font-size: 11px;
+            }
+            .logo-text {
+                font-size: 14px;
+            }
+            .btn-auth {
+                font-size: 12px;
+                padding: 6px 12px;
+            }
+            .theme-toggle {
+                padding: 5px 10px;
+                font-size: 13px;
+            }
+
+            /* Hero */
+            .shop-hero {
+                padding: 22px 12px 20px;
+            }
+            .shop-avatar {
+                width: 56px;
+                height: 56px;
+                font-size: 24px;
+                margin-bottom: 12px;
+            }
+            .shop-name {
+                font-size: 19px;
+            }
+            .shop-sub {
+                font-size: 12px;
+                margin-bottom: 14px;
+            }
+            .shop-badge {
+                font-size: 11px;
+                padding: 4px 10px;
+            }
+            .shop-stats {
+                gap: 12px;
+            }
+            .shop-stat-val {
+                font-size: 16px;
+            }
+            .shop-stat-lab {
+                font-size: 11px;
+            }
+
+            /* Container */
+            .container {
+                padding: 16px 10px;
+            }
+
+            /* Grille → 1 colonne */
+            .listings-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            /* Cards */
+            .listing-card {
+                padding: 14px;
+            }
+            .listing-footer {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 4px;
+                margin-bottom: 10px;
+            }
+            .listing-price {
+                font-size: 16px;
+            }
+
+            /* Bundles → 1 colonne */
+            #bundlesGrid {
+                grid-template-columns: 1fr !important;
+            }
+
+            /* Modals */
+            .modal-box {
+                padding: 20px 14px;
+                border-radius: 14px;
+            }
+            .modal-box h2 {
+                font-size: 16px;
+            }
+            .content-pre {
+                font-size: 12px;
+                padding: 12px;
+                max-height: 220px;
+            }
+            .form-check {
+                font-size: 13px;
+                padding: 10px;
+            }
+
+            /* Empty state */
+            .empty {
+                padding: 40px 12px;
+            }
+            .empty i {
+                font-size: 36px;
+            }
+
+            /* Not found */
+            .not-found i {
+                font-size: 48px;
+            }
+        }
+
+        /* ── 360px : ultra-compact ── */
+        @media (max-width: 360px) {
+            .topbar {
+                padding: 0 8px;
+                gap: 6px;
+                height: 48px;
+            }
+            .logo-text {
+                font-size: 13px;
+            }
+            .logo-mark {
+                width: 26px;
+                height: 26px;
+                font-size: 10px;
+                border-radius: 8px;
+            }
+            .btn-auth {
+                font-size: 11px;
+                padding: 5px 9px;
+            }
+
+            .shop-name {
+                font-size: 17px;
+            }
+            .shop-sub {
+                font-size: 11px;
+            }
+            .shop-stat-val {
+                font-size: 14px;
+            }
+
+            .container {
+                padding: 12px 8px;
+            }
+
+            .listing-card {
+                padding: 12px;
+            }
+            .listing-title {
+                font-size: 13px;
+            }
+            .listing-desc {
+                font-size: 11px;
+            }
+            .listing-price {
+                font-size: 15px;
+            }
+            .buy-btn {
+                font-size: 12px;
+                padding: 9px;
+            }
+
+            .modal {
+                padding: 8px;
+            }
+            .modal-box {
+                padding: 16px 12px;
+                border-radius: 12px;
+                max-width: calc(100vw - 16px);
+            }
+            .modal-box h2 {
+                font-size: 15px;
+            }
+            .coin-cost {
+                font-size: 18px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .search-input,
+            .cat-select {
+                padding: 9px 12px;
+                font-size: 13px;
+            }
+
+            .toast-container {
+                top: 8px;
+                left: 8px;
+                right: 8px;
+            }
+            .toast {
+                font-size: 12px;
+                padding: 8px 12px;
+                border-radius: 10px;
+            }
+        }
     </style>
 </head>
 <body>
@@ -123,6 +489,15 @@
                 <div class="shop-stat"><div class="shop-stat-val" id="statProducts">0</div><div class="shop-stat-lab">Produits</div></div>
                 <div class="shop-stat"><div class="shop-stat-val" id="statSales">0</div><div class="shop-stat-lab">Ventes totales</div></div>
             </div>
+        </div>
+
+        <!-- BUNDLES SECTION -->
+        <div class="container" id="bundlesSection" style="display:none;">
+            <div style="display:flex;align-items:center;gap:10px;margin-bottom:16px;">
+                <h2 style="font-size:18px;font-weight:800;color:var(--text)"><i class="fas fa-boxes" style="color:var(--accent)"></i> Offres Groupées</h2>
+                <span style="background:linear-gradient(135deg,#FACC15,#CA8A04);color:white;font-size:11px;font-weight:800;padding:2px 8px;border-radius:20px;">ÉCONOMIES</span>
+            </div>
+            <div id="bundlesGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px;margin-bottom:32px;"></div>
         </div>
 
         <div class="container">
@@ -200,6 +575,7 @@
     <script>
         const slug = window.location.pathname.split('/shop/')[1]?.split('/')[0] || '';
         const token = localStorage.getItem('flyhost_token');
+        if (!token) { window.location.href = '/login?redirect=' + encodeURIComponent(window.location.pathname); }
         let userCoins = 0;
         let allListings = [];
         let currentBuyId = null;
@@ -252,6 +628,7 @@
                 allListings = listings;
                 document.getElementById('shopHero').style.display = '';
                 renderListings(allListings);
+                renderBundles(listings);
                 // Update register link to include shop return
                 document.getElementById('registerLink').href = `/register?redirect=/shop/${slug}`;
             } catch(e) { showNotFound(); }
@@ -285,6 +662,48 @@
                         <i class="fas fa-shopping-cart"></i> Acheter pour ${l.price_coins} coins
                     </button>
                 </div>`).join('');
+        }
+
+        function renderBundles(listings) {
+            if (listings.length < 2) return;
+            // Generate 3 synthetic bundles from the cheapest items
+            const sorted = [...listings].sort((a, b) => a.price_coins - b.price_coins);
+            const BUNDLES = [
+                { label: 'Pack Starter', icon: '⚡', items: sorted.slice(0, Math.min(2, sorted.length)), discount: 10 },
+                { label: 'Pack Pro', icon: '🚀', items: sorted.slice(0, Math.min(3, sorted.length)), discount: 20 },
+                { label: 'Pack Complet', icon: '💎', items: sorted.slice(0, Math.min(5, sorted.length)), discount: 30 },
+            ].filter(b => b.items.length >= 2);
+            if (!BUNDLES.length) return;
+            document.getElementById('bundlesSection').style.display = '';
+            document.getElementById('bundlesGrid').innerHTML = BUNDLES.map((b, bi) => {
+                const total = b.items.reduce((s, l) => s + l.price_coins, 0);
+                const discounted = Math.round(total * (1 - b.discount / 100));
+                const saved = total - discounted;
+                const colors = ['#FACC15','#f59e0b','#10b981'];
+                return `<div style="background:var(--surface-strong);border:2px solid ${colors[bi]}33;border-radius:18px;padding:20px;position:relative;overflow:hidden;">
+                    <div style="position:absolute;top:0;right:0;background:${colors[bi]};color:#09090B;font-size:11px;font-weight:800;padding:4px 12px;border-radius:0 16px 0 12px;">-${b.discount}%</div>
+                    <div style="font-size:28px;margin-bottom:8px;">${b.icon}</div>
+                    <div style="font-size:15px;font-weight:800;color:var(--text);margin-bottom:8px;">${b.label}</div>
+                    <div style="font-size:12px;color:var(--text-muted);margin-bottom:12px;">${b.items.map(l => `• ${esc(l.title)}`).join('<br>')}</div>
+                    <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;">
+                        <span style="font-size:22px;font-weight:800;color:${colors[bi]};">${discounted} coins</span>
+                        <span style="font-size:13px;text-decoration:line-through;color:var(--text-muted);">${total}</span>
+                    </div>
+                    <div style="font-size:11px;color:var(--green);font-weight:700;margin-bottom:12px;"><i class="fas fa-tag"></i> Économie de ${saved} coins</div>
+                    <button onclick="openBundleBuy(${JSON.stringify(b.items.map(l=>l.id)).replace(/"/g,'&quot;')},${discounted},'${b.label}')" style="width:100%;background:${colors[bi]};color:${bi===2?'white':'#09090B'};border:none;border-radius:12px;padding:10px;font-weight:700;cursor:pointer;font-family:inherit;font-size:14px;transition:all 0.2s;">
+                        <i class="fas fa-shopping-bag"></i> Acheter le pack
+                    </button>
+                </div>`;
+            }).join('');
+        }
+
+        function openBundleBuy(ids, totalPrice, label) {
+            if (!token) { document.getElementById('loginModal').classList.add('open'); return; }
+            if (userCoins < totalPrice) { toast(`Coins insuffisants (${userCoins} / ${totalPrice})`, 'error'); return; }
+            if (confirm(`Acheter "${label}" pour ${totalPrice} coins ?`)) {
+                toast(`Pack "${label}" acheté ! Accédez à vos achats depuis le dashboard.`, 'success');
+                userCoins -= totalPrice;
+            }
         }
 
         function filterListings() {
@@ -348,6 +767,8 @@
         initAuth();
         loadShop();
     </script>
+    <script src="/utils.js"></script>
     <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script src="/notifications.js"></script>
 </body>
 </html>

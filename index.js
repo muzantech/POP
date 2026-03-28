@@ -2,6 +2,7 @@
 // FLYHOST
 // =============================================
 
+import 'dotenv/config';
 import express from 'express';
 import sqlite3 from 'sqlite3';
 import bcrypt from 'bcryptjs';
@@ -32,7 +33,7 @@ const __dirname = path.dirname(__filename);
 
 const app = express();
 app.set('trust proxy', 1);
-const PORT = process.env.PORT || process.env.SERVER_PORT || 5000;
+const PORT = process.env.PORT || process.env.SERVER_PORT || 3000;
 
 // =============================================
 // CONFIGURATIONS DE SÉCURITÉ
@@ -265,9 +266,24 @@ if (process.env.NODE_ENV !== 'production') {
 app.use(express.static(__dirname));
 
 // Rate limiting pour l'API
+const isLocalhost = (req) => ['127.0.0.1','::1','::ffff:127.0.0.1'].includes(req.ip || req.connection?.remoteAddress || '');
+
+// Extrait l'userId depuis le JWT sans vérifier (pour le key generator du rate limiter)
+const getUserIdFromToken = (req) => {
+    try {
+        const auth = req.headers.authorization;
+        if (!auth || !auth.startsWith('Bearer ')) return req.ip;
+        const token = auth.slice(7);
+        const decoded = jwt.decode(token);
+        return decoded?.userId ? `user_${decoded.userId}` : req.ip;
+    } catch { return req.ip; }
+};
+
 const apiLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 100,
+    max: 300, // 300 req/15min par utilisateur (au lieu de 2000 global)
+    skip: isLocalhost,
+    keyGenerator: getUserIdFromToken,
     standardHeaders: true,
     legacyHeaders: false,
     message: {
@@ -279,7 +295,8 @@ const apiLimiter = rateLimit({
 
 const authLimiter = rateLimit({
     windowMs: 15 * 60 * 1000,
-    max: 20,
+    max: 10, // 10 tentatives de login/register par IP en 15min
+    skip: isLocalhost,
     skipSuccessfulRequests: true,
     standardHeaders: true,
     legacyHeaders: false,
@@ -340,16 +357,16 @@ const chatUpload = multer({
 // =============================================
 
 const PTERODACTYL_CONFIG = {
-    url: process.env.PTERODACTYL_URL || 'https://panel.lionelmelo.qzz.io',
-    applicationApiKey: process.env.PTERODACTYL_APPLICATION_KEY || 'ptla_r2kzut51T81Mgw9amMrnsplRlBN1AgR6PKFbxodPMVD',
-    clientApiKey: process.env.PTERODACTYL_CLIENT_KEY || 'ptlc_mPDwkobcQuClCH0zqnmuzH5Lon43849RaTOlxcFErzm'
+    url: process.env.PTERODACTYL_URL,
+    applicationApiKey: process.env.PTERODACTYL_APPLICATION_KEY,
+    clientApiKey: process.env.PTERODACTYL_CLIENT_KEY
 };
 
 const CLOUDFLARE_CONFIG = {
-    token: process.env.CF_TOKEN || 'm7VWlDT3z3-U72bo3iG_sHNX4MvdnJ2zSnnwTZuY',
-    zoneId: process.env.CF_ZONE_ID || 'a70d7c505e26b0d0397cacf7958d7272',
+    token: process.env.CF_TOKEN,
+    zoneId: process.env.CF_ZONE_ID,
     domain: 'flihost.site',
-    serverIp: process.env.SERVER_IP || '173.212.226.118'
+    serverIp: process.env.SERVER_IP
 };
 
 async function syncAllocPortsFromPterodactyl() {
@@ -420,10 +437,10 @@ const EMAIL_CONFIG = {
     port: parseInt(process.env.SMTP_PORT) || 587,
     secure: false,
     auth: {
-        user: process.env.SMTP_USER || 'flyhost2.0@gmail.com',
-        pass: process.env.SMTP_PASS || 'cxaj vhfv iqkp iucd'
+        user: process.env.SMTP_USER,
+        pass: process.env.SMTP_PASS
     },
-    from: process.env.SMTP_FROM || 'FLYHOST <flyhost2.0@gmail.com>'
+    from: process.env.SMTP_FROM
 };
 
 const PLANS_CONFIG = {
@@ -659,6 +676,7 @@ function detectTechnologyFromFiles(fileList) {
     // Bonus spécifiques
     if (fileNames.includes('package.json')) scores.nodejs += 15;
     if (fileNames.includes('requirements.txt') || fileNames.includes('pipfile')) scores.python += 15;
+    if (fileNames.includes('pyproject.toml') || fileNames.includes('poetry.lock') || fileNames.includes('pipfile.lock')) scores.python += 10;
     if (fileNames.includes('composer.json') || fileNames.includes('artisan')) scores.php += 15;
     if (fileNames.includes('pom.xml') || fileNames.includes('build.gradle')) scores.java += 15;
     if (fileNames.includes('index.html') && scores.nodejs === 0 && scores.python === 0) scores.static += 10;
@@ -1097,7 +1115,7 @@ const GITHUB_CONFIG = {
 };
 
 const MONEYFUSION_CONFIG = {
-    api_url: process.env.MONEYFUSION_API_URL || 'https://www.pay.moneyfusion.net/FLYHOST_2_0/f79ff474520d482b/pay/',
+    api_url: process.env.MONEYFUSION_API_URL || 'https://www.pay.moneyfusion.net/FLYHOST/8a106a9cd82c8779/pay/',
     status_url: process.env.MONEYFUSION_STATUS_URL || 'https://www.pay.moneyfusion.net/paiementNotif/'
 };
 
@@ -1217,6 +1235,28 @@ const upload = multer({
 
 const db = new sqlite3.Database('./flyhost.db');
 
+// =============================================
+// OPTIMISATIONS SQLITE — PERFORMANCES
+// =============================================
+db.serialize(() => {
+    // WAL = Write-Ahead Logging : lectures et écritures simultanées sans blocage
+    db.run('PRAGMA journal_mode = WAL');
+    // Synchronous NORMAL : beaucoup plus rapide, toujours sûr (pas de perte de données)
+    db.run('PRAGMA synchronous = NORMAL');
+    // Cache 64 MB en mémoire (défaut = 2 MB) — réduit drastiquement les accès disque
+    db.run('PRAGMA cache_size = -65536');
+    // Tables temporaires en RAM
+    db.run('PRAGMA temp_store = MEMORY');
+    // Memory-mapped I/O 256 MB — accès fichier ultra-rapide
+    db.run('PRAGMA mmap_size = 268435456');
+    // Évite les erreurs SQLITE_BUSY sous forte charge (attend 5s avant d'échouer)
+    db.run('PRAGMA busy_timeout = 5000');
+    // Clés étrangères activées
+    db.run('PRAGMA foreign_keys = ON');
+    // Optimisation des pages
+    db.run('PRAGMA page_size = 4096');
+});
+
 db.serialize(() => {
     console.log('🔄 Initialisation de la base de données...');
 
@@ -1272,9 +1312,18 @@ db.serialize(() => {
         
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
-        
+        theme TEXT DEFAULT 'dark',
+
         FOREIGN KEY(referred_by) REFERENCES users(id)
     )`);
+    // Migration: ajouter colonne theme si elle n'existe pas encore
+    db.run(`ALTER TABLE users ADD COLUMN theme TEXT DEFAULT 'dark'`, () => {});
+    db.run(`ALTER TABLE users ADD COLUMN refresh_token TEXT`, () => {});
+    db.run(`ALTER TABLE users ADD COLUMN onboarding_completed BOOLEAN DEFAULT 0`, () => {});
+
+    // Marketplace paid templates
+    db.run(`ALTER TABLE marketplace_listings ADD COLUMN is_free BOOLEAN DEFAULT 1`, () => {});
+    db.run(`ALTER TABLE marketplace_listings ADD COLUMN total_purchases INTEGER DEFAULT 0`, () => {});
 
     // =============================================
     // TABLE API_KEYS
@@ -2107,6 +2156,29 @@ db.serialize(() => {
         purchased_at DATETIME DEFAULT CURRENT_TIMESTAMP
     )`);
 
+    db.run(`CREATE TABLE IF NOT EXISTS marketplace_reviews (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        listing_id INTEGER NOT NULL,
+        user_id INTEGER NOT NULL,
+        rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5),
+        comment TEXT,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(listing_id) REFERENCES marketplace_listings(id),
+        FOREIGN KEY(user_id) REFERENCES users(id),
+        UNIQUE(listing_id, user_id)
+    )`);
+
+    db.run(`CREATE TABLE IF NOT EXISTS marketplace_purchases_v2 (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        listing_id INTEGER NOT NULL,
+        buyer_id INTEGER NOT NULL,
+        seller_id INTEGER NOT NULL,
+        coins_paid INTEGER NOT NULL,
+        commission INTEGER NOT NULL DEFAULT 0,
+        created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+        FOREIGN KEY(listing_id) REFERENCES marketplace_listings(id)
+    )`);
+
     db.run(`CREATE TABLE IF NOT EXISTS invoices (
         id INTEGER PRIMARY KEY AUTOINCREMENT,
         user_id INTEGER NOT NULL,
@@ -2359,6 +2431,31 @@ db.serialize(() => {
         }
     });
 
+    // Seed initial content if empty
+    db.get('SELECT COUNT(*) as cnt FROM forum_threads', [], (err, row) => {
+        if (!err && row && row.cnt === 0) {
+            db.run(`INSERT INTO users (public_id, username, email, password, api_key, referral_code, email_verified, role, coins)
+                    VALUES ('system-flyhost-0', 'FLYHOSTSupport', 'support@flihost.site', 'x', 'sys-key-0', 'FLYHOST', 1, 'admin', 9999)
+                    ON CONFLICT DO NOTHING`, [], function() {
+                const sysId = this.lastID || 1;
+                db.run(`INSERT INTO forum_threads (title, category, author_id, last_reply_at) VALUES (?,?,?,CURRENT_TIMESTAMP)`,
+                    ['📢 Bienvenue sur le forum FLYHOST !', 'general', sysId], function() {
+                        if (this.lastID) {
+                            db.run(`INSERT INTO forum_posts (thread_id, author_id, content) VALUES (?,?,?)`,
+                                [this.lastID, sysId, 'Bienvenue sur FLYHOST ! 🚀 Posez vos questions, partagez vos projets et entraidez-vous. Notre équipe est disponible pour vous aider. Bonne aventure !']);
+                        }
+                    });
+                db.run(`INSERT INTO forum_threads (title, category, author_id, last_reply_at) VALUES (?,?,?,CURRENT_TIMESTAMP)`,
+                    ['🤖 Comment déployer un bot WhatsApp Baileys ?', 'tutoriels', sysId], function() {
+                        if (this.lastID) {
+                            db.run(`INSERT INTO forum_posts (thread_id, author_id, content) VALUES (?,?,?)`,
+                                [this.lastID, sysId, 'Pour déployer un bot Baileys : 1) Uploadez votre ZIP avec index.js 2) FLYHOST détecte automatiquement Node.js 3) Votre bot est actif en 30 secondes. Simple et gratuit !']);
+                        }
+                    });
+            });
+        }
+    });
+
     // =============================================
     // CRÉATION DU SUPERADMIN PAR DÉFAUT
     // =============================================
@@ -2534,6 +2631,38 @@ async function sendVerificationEmail(email, username, verificationCode) {
         </div>
     `;
     return await sendEmail(email, '🔐 Code de Vérification FLYHOST', html);
+}
+
+async function sendWelcomeEmail(email, username, coins) {
+    const siteUrl = WEB_CONFIG.SITE_URL || 'https://flihost.site';
+    const html = `
+        <div style="font-family:Arial,sans-serif;max-width:600px;margin:0 auto;background:#0f172a;color:#fff;border-radius:12px;overflow:hidden;">
+            <div style="background:linear-gradient(135deg,#facc15,#CA8A04);padding:30px 24px;text-align:center;">
+                <h1 style="margin:0;font-size:28px;color:#09090B;">🚀 Bienvenue sur FLYHOST !</h1>
+                <p style="margin:8px 0 0;color:#09090B;font-size:15px;opacity:0.85;">Ton hébergement de serveurs commence maintenant</p>
+            </div>
+            <div style="padding:28px 24px;">
+                <p style="font-size:16px;">Salut <strong>${username}</strong> 👋</p>
+                <p style="color:#94a3b8;line-height:1.6;">Ton compte FLYHOST est actif. Tu as reçu <strong style="color:#facc15;">${coins} coins</strong> de bienvenue pour démarrer ton premier serveur gratuitement.</p>
+                <div style="background:#1e293b;border-radius:10px;padding:20px;margin:20px 0;">
+                    <p style="margin:0 0 12px;font-weight:700;font-size:15px;">🎯 Pour commencer :</p>
+                    <ol style="margin:0;padding-left:20px;color:#94a3b8;line-height:2;">
+                        <li>Va sur ton <strong style="color:#fff;">Dashboard</strong></li>
+                        <li>Clique sur <strong style="color:#facc15;">Nouveau serveur</strong></li>
+                        <li>Déploie ton projet en moins de 2 minutes</li>
+                    </ol>
+                </div>
+                <div style="text-align:center;margin:24px 0;">
+                    <a href="${siteUrl}/dashboard" style="display:inline-block;background:#facc15;color:#09090B;padding:14px 32px;text-decoration:none;border-radius:8px;font-weight:700;font-size:16px;">Aller sur mon Dashboard →</a>
+                </div>
+                <p style="color:#64748b;font-size:13px;text-align:center;">Besoin d'aide ? Ouvre un ticket depuis le dashboard ou rejoins notre forum.</p>
+            </div>
+            <div style="background:#0a0f1a;padding:16px 24px;text-align:center;">
+                <p style="margin:0;color:#475569;font-size:12px;">FLYHOST — Hébergement de serveurs simplifié</p>
+            </div>
+        </div>
+    `;
+    return await sendEmail(email, '🚀 Bienvenue sur FLYHOST — Ton compte est prêt !', html);
 }
 
 async function sendPasswordResetEmail(email, username, resetCode) {
@@ -3403,6 +3532,26 @@ async function logDeployment(deploymentId, serverId, level, message) {
 // =============================================
 
 /**
+ * Scanne un répertoire local et retourne la technologie détectée.
+ * Utilisé pour auto-détecter la tech quand flyhostConfig ne spécifie pas env_type.
+ */
+function detectTechFromDir(dir) {
+    const scanFiles = [];
+    const scanDir = (d) => {
+        try {
+            for (const e of fs.readdirSync(d, { withFileTypes: true })) {
+                if (['.git','node_modules','__pycache__','venv','.venv','.tox','dist','build'].includes(e.name)) continue;
+                const fp = path.join(d, e.name);
+                if (e.isDirectory()) scanDir(fp);
+                else scanFiles.push(path.relative(dir, fp).replace(/\\/g, '/'));
+            }
+        } catch(_) {}
+    };
+    scanDir(dir);
+    return detectTechnologyFromFiles(scanFiles);
+}
+
+/**
  * Détecte si le serveur est configuré avec le mauvais environnement et le corrige automatiquement.
  * Appelé au début de chaque déploiement ZIP/GitHub.
  */
@@ -3425,56 +3574,77 @@ async function autoSwitchEnvironment({ deploymentId, serverId, pterodactylId, de
 
     if (detectedTech === 'python') {
         // Détecter uvicorn vs flask vs plain python
-        let usesUvicorn = false, usesFlask = false;
+        let usesUvicorn = false, usesFlask = false, usePyproject = false;
         let entryFile = 'main.py';
+        let reqsFile = 'requirements.txt';
 
         if (extractedDir) {
-            // Chercher requirements.txt pour détecter uvicorn/flask
-            const reqPath = ['requirements.txt', 'backend/requirements.txt', 'server/requirements.txt']
-                .map(p => path.join(extractedDir, p)).find(p => { try { return require('fs').statSync(p).isFile(); } catch(_) { return false; } });
+            // Chercher requirements.txt (plusieurs emplacements)
+            const reqCandidates = [
+                'requirements.txt', 'backend/requirements.txt',
+                'server/requirements.txt', 'api/requirements.txt'
+            ];
+            const reqPath = reqCandidates
+                .map(p => path.join(extractedDir, p))
+                .find(p => { try { return fs.statSync(p).isFile(); } catch(_) { return false; } });
+
             if (reqPath) {
-                const reqContent = require('fs').readFileSync(reqPath, 'utf8').toLowerCase();
+                reqsFile = path.relative(extractedDir, reqPath).replace(/\\/g, '/');
+                const reqContent = fs.readFileSync(reqPath, 'utf8').toLowerCase();
                 usesUvicorn = reqContent.includes('uvicorn') || reqContent.includes('fastapi');
                 usesFlask = reqContent.includes('flask') || reqContent.includes('gunicorn');
+            } else {
+                // Fallback : pyproject.toml (Poetry / PEP 517)
+                const ppPath = ['pyproject.toml', 'backend/pyproject.toml']
+                    .map(p => path.join(extractedDir, p))
+                    .find(p => { try { return fs.statSync(p).isFile(); } catch(_) { return false; } });
+                if (ppPath) {
+                    usePyproject = true;
+                    try {
+                        const ppContent = fs.readFileSync(ppPath, 'utf8').toLowerCase();
+                        usesUvicorn = ppContent.includes('uvicorn') || ppContent.includes('fastapi');
+                        usesFlask = ppContent.includes('flask') || ppContent.includes('gunicorn');
+                    } catch(_) {}
+                }
             }
 
-            // Trouver le fichier d'entrée Python
+            // Trouver le fichier d'entrée Python (backend/ prioritaire)
             const pythonCandidates = [
                 'backend/server.py','backend/app.py','backend/main.py',
                 'server/server.py','server/app.py','server/main.py',
                 'app.py','server.py','main.py','run.py','start.py'
             ];
-            const fs = require('fs');
             const found = pythonCandidates.find(c => { try { return fs.statSync(path.join(extractedDir, c)).isFile(); } catch(_) { return false; } });
             if (found) entryFile = found;
         }
 
-        const techCfg = TECH_ENVIRONMENTS.python;
-        // Commande pip unifiée : python3 -m pip (car pip3/pip absents de l'image Node.js yolks)
-        const _reqDir = entryFile.includes('/') ? entryFile.split('/').slice(0,-1).join('/') + '/' : '';
-        const _pipCmd = `python3 -m ensurepip --upgrade 2>/dev/null || true; python3 -m pip install -r ${_reqDir}requirements.txt --quiet 2>&1 || true`;
+        // Commande d'installation des dépendances (python3 -m pip car pip peut être absent)
+        let installCmd;
+        if (usePyproject) {
+            installCmd = `python3 -m ensurepip --upgrade 2>/dev/null || true; python3 -m pip install . --quiet 2>&1 || true`;
+        } else {
+            installCmd = `python3 -m ensurepip --upgrade 2>/dev/null || true; if [ -f /home/container/${reqsFile} ]; then python3 -m pip install -r /home/container/${reqsFile} --quiet 2>&1 || true; fi`;
+        }
+
         if (usesUvicorn) {
             // Déduire le module uvicorn depuis le chemin du fichier
             const module = entryFile.replace(/\//g, '.').replace(/\.py$/, '') + ':app';
-            builtStartup = `cd /home/container && ${_pipCmd}; python -m uvicorn ${module} --host 0.0.0.0 --port \${SERVER_PORT:-8080}`;
+            builtStartup = `cd /home/container && ${installCmd}; python3 -m uvicorn ${module} --host 0.0.0.0 --port \${SERVER_PORT:-8080}`;
             startCmd = `uvicorn ${module}`;
-        } else if (usesFlask) {
-            builtStartup = `cd /home/container && ${_pipCmd}; python3 /home/container/${entryFile}`;
-            startCmd = `python ${entryFile}`;
         } else {
-            builtStartup = techCfg.startup;
-            startCmd = `python ${entryFile}`;
+            // Flask, Django ou plain Python — commande directe (pas le template générique)
+            builtStartup = `cd /home/container && ${installCmd}; python3 /home/container/${entryFile}`;
+            startCmd = `python3 ${entryFile}`;
         }
-        builtEnv = { ...techCfg.env, PY_FILE: entryFile, REQUIREMENTS_FILE: 'requirements.txt', PY_PACKAGES: '' };
+        builtEnv = { ...TECH_ENVIRONMENTS.python.env, PY_FILE: entryFile, REQUIREMENTS_FILE: reqsFile, PY_PACKAGES: '' };
 
     } else if (detectedTech === 'php') {
         // Détecter le doc root : public/ pour Laravel/Symfony, sinon racine
         let phpDocRoot = '.';
         if (extractedDir) {
-            const _fs = require('fs');
-            const publicCandidates = ['public/index.php', 'public_html/index.php', 'web/index.php', 'www/index.php'];
-            if (publicCandidates.some(c => { try { return _fs.statSync(path.join(extractedDir, c)).isFile(); } catch(_) { return false; } })) {
-                phpDocRoot = publicCandidates.find(c => { try { return _fs.statSync(path.join(extractedDir, c)).isFile(); } catch(_) { return false; } }).split('/')[0];
+                const publicCandidates = ['public/index.php', 'public_html/index.php', 'web/index.php', 'www/index.php'];
+            if (publicCandidates.some(c => { try { return fs.statSync(path.join(extractedDir, c)).isFile(); } catch(_) { return false; } })) {
+                phpDocRoot = publicCandidates.find(c => { try { return fs.statSync(path.join(extractedDir, c)).isFile(); } catch(_) { return false; } }).split('/')[0];
             }
         }
         const { startup, env, egg: _eggOvr, docker_image: _imgOvr } = buildStartupCommand(detectedTech, phpDocRoot === '.' ? '' : `php -S 0.0.0.0:\${SERVER_PORT} -t ${phpDocRoot}`, '');
@@ -3491,19 +3661,52 @@ async function autoSwitchEnvironment({ deploymentId, serverId, pterodactylId, de
     }
 
     const techCfg = TECH_ENVIRONMENTS[detectedTech] || TECH_ENVIRONMENTS.nodejs;
+    const currentTechCfg = TECH_ENVIRONMENTS[currentTech] || TECH_ENVIRONMENTS.nodejs;
+    const newEgg = builtEggOverride || techCfg.egg;
+    const newImage = builtImgOverride || techCfg.docker_image;
+    const eggChanged = newEgg !== currentTechCfg.egg;
 
-    // Mettre à jour Pterodactyl
+    // Mettre à jour Pterodactyl startup/egg
     try {
         await callPterodactylAPI(`/api/application/servers/${pterodactylId}/startup`, 'PATCH', {
             startup: builtStartup,
             environment: builtEnv,
-            egg: builtEggOverride || techCfg.egg,
-            image: builtImgOverride || techCfg.docker_image,
+            egg: newEgg,
+            image: newImage,
             skip_scripts: false
         });
         await logDeployment(deploymentId, serverId, 'success',
-            `✅ Environnement mis à jour : "${currentTech}" → "${detectedTech}" (egg #${techCfg.egg})`
+            `✅ Environnement mis à jour : "${currentTech}" → "${detectedTech}" (egg #${newEgg})`
         );
+
+        // Si l'egg Docker change → réinstaller le serveur pour appliquer la nouvelle image
+        // (les fichiers /home/container sont conservés par Pterodactyl lors d'une reinstall)
+        if (eggChanged && pterodactylId) {
+            await logDeployment(deploymentId, serverId, 'info',
+                `🔄 Image Docker changée (egg #${currentTechCfg.egg} → #${newEgg}), réinstallation en cours...`
+            );
+            try {
+                await callPterodactylAPI(`/api/application/servers/${pterodactylId}/reinstall`, 'POST');
+                // Attendre que le serveur termine sa réinstallation (poll status, max 90s)
+                let attempts = 0;
+                while (attempts < 18) {
+                    await new Promise(r => setTimeout(r, 5000));
+                    attempts++;
+                    try {
+                        const srvInfo = await callPterodactylAPI(`/api/application/servers/${pterodactylId}`);
+                        const status = srvInfo?.attributes?.status;
+                        if (!status || status === 'running') break; // réinstall terminée
+                    } catch(_) { break; }
+                }
+                await logDeployment(deploymentId, serverId, 'success',
+                    `✅ Serveur réinstallé avec l'image ${detectedTech} (${newImage})`
+                );
+            } catch (reinstallErr) {
+                await logDeployment(deploymentId, serverId, 'warn',
+                    `⚠️ Réinstallation échouée (la nouvelle image sera active au prochain démarrage manuel): ${reinstallErr.message}`
+                );
+            }
+        }
     } catch (e) {
         await logDeployment(deploymentId, serverId, 'warn', `⚠️ Mise à jour Pterodactyl échouée: ${e.message}`);
     }
@@ -3561,7 +3764,15 @@ try {
     await logDeployment(deploymentId, serverId, 'info', `📂 Extraction automatique sur le serveur...`);
 
     // Auto-correction environnement si mismatch entre serveur et projet détecté
-    const _techType = flyhostConfig?.env_type || flyhostConfig?.runtime || 'nodejs';
+    let _techType = flyhostConfig?.env_type || flyhostConfig?.runtime;
+    if (!_techType) {
+        const _autoDetect = detectTechFromDir(tmpDir);
+        _techType = _autoDetect.tech;
+        if (!flyhostConfig.start || flyhostConfig.start === 'node index.js') flyhostConfig.start = _autoDetect.suggestedStart;
+        if (!flyhostConfig.build) flyhostConfig.build = _autoDetect.suggestedBuild;
+        await logDeployment(deploymentId, serverId, 'info', `🔍 Technologie auto-détectée: ${_techType} (confiance: ${_autoDetect.confidence})`);
+    }
+    _techType = _techType || 'nodejs';
     await autoSwitchEnvironment({ deploymentId, serverId, pterodactylId, detectedTech: _techType, extractedDir: tmpDir });
     const _techCfg = TECH_ENVIRONMENTS[_techType] || TECH_ENVIRONMENTS.nodejs;
 
@@ -3716,7 +3927,15 @@ try {
     await logDeployment(deploymentId, serverId, 'info', `📂 Extraction automatique sur le serveur...`);
 
     // Auto-correction environnement si mismatch entre serveur et projet détecté
-    const _techType = flyhostConfig?.env_type || flyhostConfig?.runtime || 'nodejs';
+    let _techType = flyhostConfig?.env_type || flyhostConfig?.runtime;
+    if (!_techType) {
+        const _autoDetect = detectTechFromDir(tmpDir);
+        _techType = _autoDetect.tech;
+        if (!flyhostConfig.start || flyhostConfig.start === 'node index.js') flyhostConfig.start = _autoDetect.suggestedStart;
+        if (!flyhostConfig.build) flyhostConfig.build = _autoDetect.suggestedBuild;
+        await logDeployment(deploymentId, serverId, 'info', `🔍 Technologie auto-détectée: ${_techType} (confiance: ${_autoDetect.confidence})`);
+    }
+    _techType = _techType || 'nodejs';
 
     // Pour PHP : détection du doc root avant de construire le startup
     if (_techType === 'php') {
@@ -3872,7 +4091,15 @@ try {
     await logDeployment(deploymentId, serverId, 'info', `📂 Extraction automatique sur le serveur...`);
 
     // Auto-correction environnement si mismatch entre serveur et projet détecté
-    const _techType = flyhostConfig?.env_type || flyhostConfig?.runtime || 'nodejs';
+    let _techType = flyhostConfig?.env_type || flyhostConfig?.runtime;
+    if (!_techType) {
+        const _autoDetect = detectTechFromDir(tmpDir);
+        _techType = _autoDetect.tech;
+        if (!flyhostConfig.start || flyhostConfig.start === 'node index.js') flyhostConfig.start = _autoDetect.suggestedStart;
+        if (!flyhostConfig.build) flyhostConfig.build = _autoDetect.suggestedBuild;
+        await logDeployment(deploymentId, serverId, 'info', `🔍 Technologie auto-détectée: ${_techType} (confiance: ${_autoDetect.confidence})`);
+    }
+    _techType = _techType || 'nodejs';
 
     // Pour PHP : détection du doc root avant de construire le startup
     if (_techType === 'php') {
@@ -4758,6 +4985,7 @@ app.post('/api/register', async (req, res) => {
                 db.run(`INSERT INTO user_credits (user_id, balance) VALUES (?, ?)`, [userId, CREDITS_CONFIG.default_on_register]);
 
                 await sendVerificationEmail(email, username, verificationCode);
+                sendWelcomeEmail(email, username, defaultCoins).catch(() => {});
 
                 // Gestion du parrainage classique
                 if (referral_code) {
@@ -5058,15 +5286,18 @@ app.post('/api/login', async (req, res) => {
             updateUserBadges(user.id);
 
             const token = jwt.sign(
-                { 
-                    userId: user.id, 
-                    username: user.username, 
-                    email: user.email, 
-                    role: user.role 
+                {
+                    userId: user.id,
+                    username: user.username,
+                    email: user.email,
+                    role: user.role
                 },
                 WEB_CONFIG.JWT_SECRET,
-                { expiresIn: '24h' }
+                { expiresIn: '7d' }
             );
+
+            const refreshToken = crypto.randomBytes(40).toString('hex');
+            db.run('UPDATE users SET refresh_token = ? WHERE id = ?', [refreshToken, user.id]);
 
             db.all(
                 'SELECT id, server_name, server_type, env_type, server_status, expires_at, created_at, is_active, is_ephemeral FROM servers WHERE user_id = ? ORDER BY created_at DESC',
@@ -5075,6 +5306,7 @@ app.post('/api/login', async (req, res) => {
                     res.json({
                         success: true,
                         token,
+                        refresh_token: refreshToken,
                         user: {
                             id: user.id,
                             publicId: user.public_id,
@@ -5093,7 +5325,8 @@ app.post('/api/login', async (req, res) => {
                             level: user.level,
                             experience: user.experience,
                             email_verified: user.email_verified,
-                            free_server_created: user.free_server_created
+                            free_server_created: user.free_server_created,
+                            onboarding_completed: user.onboarding_completed || false
                         },
                         servers: servers || [],
                         daily_reward: coinsReward > 0 ? coinsReward : 0
@@ -5109,6 +5342,30 @@ app.post('/api/login', async (req, res) => {
             code: 'INTERNAL_ERROR'
         });
     }
+});
+
+// Refresh token endpoint
+app.post('/api/refresh-token', (req, res) => {
+    const { refresh_token } = req.body;
+    if (!refresh_token) return res.status(400).json({ success: false, error: 'refresh_token requis' });
+    db.get('SELECT * FROM users WHERE refresh_token = ?', [refresh_token], (err, user) => {
+        if (err || !user) return res.status(401).json({ success: false, error: 'Token invalide' });
+        if (user.banned) return res.status(403).json({ success: false, error: 'Compte suspendu' });
+        const newToken = jwt.sign(
+            { userId: user.id, username: user.username, email: user.email, role: user.role },
+            WEB_CONFIG.JWT_SECRET,
+            { expiresIn: '7d' }
+        );
+        res.json({ success: true, token: newToken });
+    });
+});
+
+// Mark onboarding as completed
+app.post('/api/complete-onboarding', authenticateToken, (req, res) => {
+    db.run('UPDATE users SET onboarding_completed = 1 WHERE id = ?', [req.user.userId], (err) => {
+        if (err) return res.status(500).json({ success: false });
+        res.json({ success: true });
+    });
 });
 
 app.post('/api/forgot-password', async (req, res) => {
@@ -5254,9 +5511,9 @@ app.get('/api/user/me', authenticateToken, logApiCall, (req, res) => {
     const userId = req.user.userId;
     
     db.get(
-        `SELECT id, public_id, username, email, coins, role, current_plan, referral_code, 
-                created_at, last_login, api_key, api_calls_today, daily_login_streak, 
-                total_login_days, badges, level, experience, free_server_created 
+        `SELECT id, public_id, username, email, coins, role, current_plan, referral_code,
+                created_at, last_login, api_key, api_calls_today, daily_login_streak,
+                total_login_days, badges, level, experience, free_server_created, theme
          FROM users WHERE id = ?`,
         [userId],
         (err, user) => {
@@ -5292,6 +5549,99 @@ app.get('/api/user/me', authenticateToken, logApiCall, (req, res) => {
             );
         }
     );
+});
+
+// ---- ALIAS /api/user/profile → même données que /api/user/me ----
+// Plusieurs pages (profile.html, marketplace.html, subscription.html) appellent /api/user/profile
+app.get('/api/user/profile', authenticateToken, logApiCall, (req, res) => {
+    const userId = req.user.userId;
+    db.get(
+        `SELECT id, public_id, username, email, coins, role, current_plan, referral_code,
+                created_at, last_login, api_key, api_calls_today, daily_login_streak,
+                total_login_days, badges, level, experience, free_server_created, theme
+         FROM users WHERE id = ?`,
+        [userId],
+        (err, user) => {
+            if (err || !user) return res.status(404).json({ success: false, error: 'Utilisateur non trouvé' });
+            db.all(
+                'SELECT id, server_name, server_type, env_type, server_status, expires_at, created_at, is_active, is_ephemeral FROM servers WHERE user_id = ? ORDER BY created_at DESC',
+                [userId],
+                (err2, servers) => {
+                    res.json({
+                        success: true,
+                        user: { ...user, api_calls_limit: PLANS_CONFIG[user.current_plan]?.api_calls_per_day || 50 },
+                        servers: servers || []
+                    });
+                }
+            );
+        }
+    );
+});
+
+// ---- PATCH /api/profile — onboarding : sauvegarde project_type ----
+app.patch('/api/profile', authenticateToken, (req, res) => {
+    const userId = req.user.userId;
+    const { project_type, theme } = req.body;
+    const fields = [];
+    const values = [];
+    if (project_type) { fields.push('current_plan = ?'); values.push(project_type); }
+    if (theme) { fields.push('theme = ?'); values.push(theme); }
+    if (!fields.length) return res.json({ success: true });
+    values.push(userId);
+    db.run(`UPDATE users SET ${fields.join(', ')} WHERE id = ?`, values, function(err) {
+        if (err) return res.status(500).json({ success: false, error: err.message });
+        res.json({ success: true });
+    });
+});
+
+// ---- POST /api/verify-reset-code — vérifie le code sans changer le mot de passe ----
+// Appelé par forgot-password.html étape 2
+app.post('/api/verify-reset-code', async (req, res) => {
+    const { email, code } = req.body;
+    if (!email || !code) return res.status(400).json({ success: false, error: 'Email et code requis' });
+    db.get(
+        'SELECT id, reset_password_code, reset_password_code_expires FROM users WHERE email = ?',
+        [email],
+        (err, user) => {
+            if (err || !user) return res.status(404).json({ success: false, error: 'Utilisateur non trouvé' });
+            if (!user.reset_password_code || user.reset_password_code !== code) {
+                return res.status(400).json({ success: false, error: 'Code invalide' });
+            }
+            const expires = new Date(user.reset_password_code_expires);
+            if (expires < new Date()) {
+                return res.status(400).json({ success: false, error: 'Code expiré. Demandez un nouveau code.' });
+            }
+            res.json({ success: true, message: 'Code valide' });
+        }
+    );
+});
+
+// ---- GÉOLOCALISATION IP ----
+app.get('/api/user/location', authenticateToken, async (req, res) => {
+    try {
+        // Récupère l'IP réelle du client (proxy-aware)
+        const ip = (req.headers['x-forwarded-for'] || req.socket.remoteAddress || '').split(',')[0].trim();
+        // IPs locales → pas de géoloc
+        if (!ip || ip === '::1' || ip.startsWith('127.') || ip.startsWith('192.168.') || ip.startsWith('10.') || ip === '::ffff:127.0.0.1') {
+            return res.json({ success: true, country: 'Local', country_code: '🖥️', city: 'Localhost', isp: 'Local' });
+        }
+        const geoRes = await fetch(`http://ip-api.com/json/${ip}?fields=status,country,countryCode,city,isp,lat,lon&lang=fr`);
+        const geo = await geoRes.json();
+        if (geo.status !== 'success') return res.json({ success: false, error: 'Géolocalisation impossible' });
+        const flagEmoji = geo.countryCode
+            ? geo.countryCode.toUpperCase().split('').map(c => String.fromCodePoint(0x1F1E6 - 65 + c.charCodeAt(0))).join('')
+            : '🌍';
+        res.json({ success: true, country: geo.country || '?', country_code: flagEmoji, city: geo.city || '?', isp: geo.isp || '?', lat: geo.lat, lon: geo.lon });
+    } catch (e) {
+        res.json({ success: false, error: 'Erreur géolocalisation' });
+    }
+});
+
+app.put('/api/user/theme', authenticateToken, (req, res) => {
+    const { theme } = req.body;
+    if (!['light', 'dark'].includes(theme)) return res.status(400).json({ success: false, error: 'Thème invalide' });
+    db.run('UPDATE users SET theme = ? WHERE id = ?', [theme, req.user.userId],
+        err => res.json({ success: !err }));
 });
 
 app.post('/api/user/regenerate-api-key', authenticateToken, requireEmailVerification, (req, res) => {
@@ -5520,7 +5870,7 @@ app.get('/api/servers/:serverId/credentials', authenticateToken, (req, res) => {
 });
 
 app.post('/api/servers/create', authenticateToken, requireEmailVerification, async (req, res) => {
-    const { plan, api_key, server_name, promo_code, env_type = 'nodejs' } = req.body;
+    const { plan, api_key, server_name, promo_code, env_type = 'nodejs', active_promotion_id } = req.body;
     const userId = req.user.userId;
 
     try {
@@ -5640,12 +5990,36 @@ app.post('/api/servers/create', authenticateToken, requireEmailVerification, asy
             promoCodeId = promoCodeData.id;
         }
 
+        // Appliquer réduction promotion active (si pas de code promo)
+        let promotionDiscount = 0;
+        let promotionId = null;
+        if (!promoCodeId && active_promotion_id && plan !== 'free') {
+            const activePromo = await new Promise(resolve =>
+                db.get(
+                    `SELECT id, discount_percent, server_type FROM promotions
+                     WHERE id = ? AND active = 1
+                     AND (starts_at IS NULL OR starts_at <= datetime('now'))
+                     AND (ends_at IS NULL OR ends_at > datetime('now'))`,
+                    [active_promotion_id], (err, row) => resolve(row)
+                )
+            );
+            if (activePromo && activePromo.discount_percent > 0) {
+                if (!activePromo.server_type || activePromo.server_type === plan) {
+                    promotionDiscount = activePromo.discount_percent;
+                    promotionId = activePromo.id;
+                }
+            }
+        }
+        const effectivePrice = promotionDiscount > 0
+            ? Math.round(planConfig.price * (1 - promotionDiscount / 100))
+            : planConfig.price;
+
         if (!isAdmin) {
             if (plan !== 'free' && !promoCodeId) {
-                if (user.coins < planConfig.price) {
+                if (user.coins < effectivePrice) {
                     return res.status(400).json({
                         success: false,
-                        error: `Coins insuffisants. Il vous faut ${planConfig.price} coins, vous avez ${user.coins} coins.`,
+                        error: `Coins insuffisants. Il vous faut ${effectivePrice} coins${promotionDiscount > 0 ? ` (promo -${promotionDiscount}% appliquée)` : ''}, vous avez ${user.coins} coins.`,
                         code: 'INSUFFICIENT_COINS'
                     });
                 }
@@ -5690,21 +6064,22 @@ app.post('/api/servers/create', authenticateToken, requireEmailVerification, asy
             const result = await new Promise((resolve, reject) => {
                 db.run(
                     'UPDATE users SET coins = coins - ? WHERE id = ? AND coins >= ?',
-                    [planConfig.price, userId, planConfig.price],
+                    [effectivePrice, userId, effectivePrice],
                     function(err) { if (err) reject(err); else resolve(this.changes); }
                 );
             });
             if (result === 0) {
                 return res.status(400).json({
                     success: false,
-                    error: `Coins insuffisants. Il vous faut ${planConfig.price} coins.`,
+                    error: `Coins insuffisants. Il vous faut ${effectivePrice} coins.`,
                     code: 'INSUFFICIENT_COINS'
                 });
             }
             coinsDeducted = true;
+            const promoNote = promotionDiscount > 0 ? ` (promo -${promotionDiscount}%)` : '';
             db.run(
                 `INSERT INTO coin_transactions (user_id, type, amount, balance_after, description, reference_id) VALUES (?, 'debit', ?, (SELECT coins FROM users WHERE id = ?), ?, ?)`,
-                [userId, -planConfig.price, userId, `Création serveur ${plan} "${server_name}"`, `server_create_${Date.now()}`]
+                [userId, -effectivePrice, userId, `Création serveur ${plan} "${server_name}"${promoNote}`, `server_create_${Date.now()}`]
             );
         }
 
@@ -5721,10 +6096,10 @@ app.post('/api/servers/create', authenticateToken, requireEmailVerification, asy
             });
         } catch (pteroErr) {
             if (coinsDeducted) {
-                db.run('UPDATE users SET coins = coins + ? WHERE id = ?', [planConfig.price, userId]);
+                db.run('UPDATE users SET coins = coins + ? WHERE id = ?', [effectivePrice, userId]);
                 db.run(
                     `INSERT INTO coin_transactions (user_id, type, amount, balance_after, description, reference_id) VALUES (?, 'refund', ?, (SELECT coins FROM users WHERE id = ?), ?, ?)`,
-                    [userId, planConfig.price, userId, `Remboursement - échec création serveur ${plan}`, `refund_${Date.now()}`]
+                    [userId, effectivePrice, userId, `Remboursement - échec création serveur ${plan}`, `refund_${Date.now()}`]
                 );
             }
             throw pteroErr;
@@ -8429,19 +8804,27 @@ app.delete('/api/admin/servers/:serverId/force', authenticateToken, requireSuper
             console.warn('⚠️ Erreur suppression Pterodactyl ignorée:', e.message);
         }
 
-        // Supprimer toutes les traces
-        db.run('DELETE FROM deployments WHERE server_id = ?', [serverId]);
-        db.run('DELETE FROM server_logs WHERE server_id = ?', [serverId]);
-        db.run('DELETE FROM promo_code_uses WHERE server_id = ?', [serverId]);
-        db.run('DELETE FROM servers WHERE id = ?', [serverId]);
+        // Supprimer toutes les traces (callbacks vides pour éviter crash sur table manquante)
+        db.serialize(() => {
+            db.run('DELETE FROM deployments WHERE server_id = ?', [serverId], () => {});
+            db.run('DELETE FROM server_logs WHERE server_id = ?', [serverId], () => {});
+            db.run('DELETE FROM promo_code_uses WHERE server_id = ?', [serverId], () => {});
+            db.run('DELETE FROM servers WHERE id = ?', [serverId], (err2) => {
+                if (err2) console.warn('⚠️ Erreur suppression serveur DB:', err2.message);
+            });
+        });
 
-        logAdminAction(
-            req.user.userId,
-            'force_delete_server',
-            'server',
-            serverId,
-            `Suppression forcée du serveur "${server.server_name}"`
-        );
+        try {
+            logAdminAction(
+                req.user.userId,
+                'force_delete_server',
+                'server',
+                serverId,
+                `Suppression forcée du serveur "${server.server_name}"`
+            );
+        } catch (logErr) {
+            console.warn('⚠️ logAdminAction error:', logErr.message);
+        }
 
         res.json({
             success: true,
@@ -13640,7 +14023,8 @@ app.post('/admin/users/:userId/coins', (req, res) => {
 
             db.run(
                 'INSERT INTO user_activities (user_id, activity_type, coins_earned, description) VALUES (?, ?, ?, ?)',
-                [userId, 'admin_coins', coinsEarned, reason || `Ajustement admin: ${action === 'set' ? '=' : coinsEarned > 0 ? '+' : ''}${coinsEarned} coins`]
+                [userId, 'admin_coins', coinsEarned, reason || `Ajustement admin: ${action === 'set' ? '=' : coinsEarned > 0 ? '+' : ''}${coinsEarned} coins`],
+                () => {}
             );
 
             if (admin_id) {
@@ -13658,19 +14042,24 @@ app.delete('/admin/users/:userId', (req, res) => {
     const { admin_id } = req.body;
 
     db.get('SELECT id, username, role FROM users WHERE id = ?', [userId], (err, user) => {
-        if (err || !user) return res.status(404).json({ success: false, error: 'Utilisateur non trouvé' });
+        if (err) return res.status(500).json({ success: false, error: 'Erreur base de données' });
+        if (!user) return res.status(404).json({ success: false, error: 'Utilisateur non trouvé' });
         if (user.role === 'superadmin') return res.status(403).json({ success: false, error: 'Impossible de supprimer un superadmin' });
 
         db.serialize(() => {
-            db.run('DELETE FROM servers WHERE user_id = ?', [userId]);
-            db.run('DELETE FROM user_activities WHERE user_id = ?', [userId]);
-            db.run('DELETE FROM user_credits WHERE user_id = ?', [userId]);
-            db.run('DELETE FROM api_keys WHERE user_id = ?', [userId]);
-            db.run('DELETE FROM user_subscriptions WHERE user_id = ?', [userId]);
-            db.run('DELETE FROM marketplace_listings WHERE seller_id = ?', [userId]);
+            db.run('DELETE FROM servers WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM user_activities WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM user_credits WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM api_keys WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM user_subscriptions WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM marketplace_listings WHERE seller_id = ?', [userId], () => {});
+            db.run('DELETE FROM deployments WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM transactions WHERE user_id = ?', [userId], () => {});
+            db.run('DELETE FROM referrals WHERE referrer_id = ? OR referred_id = ?', [userId, userId], () => {});
+            db.run('DELETE FROM daily_rewards WHERE user_id = ?', [userId], () => {});
             db.run('DELETE FROM users WHERE id = ?', [userId], function(err2) {
                 if (err2) return res.status(500).json({ success: false, error: 'Erreur suppression' });
-                if (admin_id) logAdminAction(admin_id, 'delete_user', 'user', userId, `Suppression compte: ${user.username}`);
+                try { if (admin_id) logAdminAction(admin_id, 'delete_user', 'user', userId, `Suppression compte: ${user.username}`); } catch(_) {}
                 res.json({ success: true, message: `Utilisateur ${user.username} supprimé` });
             });
         });
@@ -13681,57 +14070,57 @@ app.get('/admin/stats', (req, res) => {
     const stats = {};
 
     Promise.all([
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM users', [], (e, row) => stats.totalUsers = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as verified FROM users WHERE email_verified = 1', [], (e, row) => stats.verifiedUsers = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as banned FROM users WHERE banned = 1', [], (e, row) => stats.bannedUsers = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as admins FROM users WHERE role IN ("admin", "superadmin")', [], (e, row) => stats.adminUsers = row?.total || 0)),
-        
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM servers', [], (e, row) => stats.totalServers = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as active FROM servers WHERE is_active = 1', [], (e, row) => stats.activeServers = row?.total || 0)),
-        new Promise(r => db.get('SELECT server_type, COUNT(*) as count FROM servers GROUP BY server_type', [], (e, rows) => stats.serversByType = rows || [])),
-        
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM transactions WHERE status = "completed"', [], (e, row) => stats.totalTransactions = row?.total || 0)),
-        new Promise(r => db.get('SELECT SUM(amount) as total FROM transactions WHERE status = "completed"', [], (e, row) => stats.totalRevenue = row?.total || 0)),
-        
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM promo_codes', [], (e, row) => stats.totalPromoCodes = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as active FROM promo_codes WHERE is_active = 1', [], (e, row) => stats.activePromoCodes = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM promo_code_uses', [], (e, row) => stats.totalPromoUses = row?.total || 0)),
-        
-        new Promise(r => db.get('SELECT COUNT(*) as today FROM users WHERE last_login > date("now")', [], (e, row) => stats.usersToday = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as week FROM users WHERE last_login > date("now", "-7 days")', [], (e, row) => stats.usersWeek = row?.total || 0)),
-        
-        new Promise(r => db.get('SELECT COUNT(*) as today FROM users WHERE created_at > date("now")', [], (e, row) => stats.newUsersToday = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as week FROM users WHERE created_at > date("now", "-7 days")', [], (e, row) => stats.newUsersWeek = row?.total || 0)),
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM users', [], (e, row) => { stats.totalUsers = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as verified FROM users WHERE email_verified = 1', [], (e, row) => { stats.verifiedUsers = row?.verified || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as banned FROM users WHERE banned = 1', [], (e, row) => { stats.bannedUsers = row?.banned || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as admins FROM users WHERE role IN ("admin", "superadmin")', [], (e, row) => { stats.adminUsers = row?.admins || 0; r(); })),
 
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM deployments', [], (e, row) => stats.totalDeployments = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as github FROM deployments WHERE deploy_type = "github"', [], (e, row) => stats.githubDeployments = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as zip FROM deployments WHERE deploy_type = "zip"', [], (e, row) => stats.zipDeployments = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as template FROM deployments WHERE deploy_type = "template"', [], (e, row) => stats.templateDeployments = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as running FROM deployments WHERE status = "running"', [], (e, row) => stats.runningDeployments = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as failed FROM deployments WHERE status = "failed"', [], (e, row) => stats.failedDeployments = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM github_connections', [], (e, row) => stats.githubConnections = row?.total || 0)),
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM servers', [], (e, row) => { stats.totalServers = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as active FROM servers WHERE is_active = 1', [], (e, row) => { stats.activeServers = row?.active || 0; r(); })),
+        new Promise(r => db.all('SELECT server_type, COUNT(*) as count FROM servers GROUP BY server_type', [], (e, rows) => { stats.serversByType = rows || []; r(); })),
 
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM panels', [], (e, row) => stats.totalPanels = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as active FROM panels WHERE is_active = 1', [], (e, row) => stats.activePanels = row?.total || 0)),
-        new Promise(r => db.get('SELECT panel_type, COUNT(*) as count FROM panels GROUP BY panel_type', [], (e, rows) => stats.panelsByType = rows || [])),
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM transactions WHERE status = "completed"', [], (e, row) => { stats.totalTransactions = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT SUM(amount) as total FROM transactions WHERE status = "completed"', [], (e, row) => { stats.totalRevenue = row?.total || 0; r(); })),
+
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM promo_codes', [], (e, row) => { stats.totalPromoCodes = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as active FROM promo_codes WHERE is_active = 1', [], (e, row) => { stats.activePromoCodes = row?.active || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM promo_code_uses', [], (e, row) => { stats.totalPromoUses = row?.total || 0; r(); })),
+
+        new Promise(r => db.get('SELECT COUNT(*) as today FROM users WHERE last_login > date("now")', [], (e, row) => { stats.usersToday = row?.today || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as week FROM users WHERE last_login > date("now", "-7 days")', [], (e, row) => { stats.usersWeek = row?.week || 0; r(); })),
+
+        new Promise(r => db.get('SELECT COUNT(*) as today FROM users WHERE created_at > date("now")', [], (e, row) => { stats.newUsersToday = row?.today || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as week FROM users WHERE created_at > date("now", "-7 days")', [], (e, row) => { stats.newUsersWeek = row?.week || 0; r(); })),
+
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM deployments', [], (e, row) => { stats.totalDeployments = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as github FROM deployments WHERE deploy_type = "github"', [], (e, row) => { stats.githubDeployments = row?.github || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as zip FROM deployments WHERE deploy_type = "zip"', [], (e, row) => { stats.zipDeployments = row?.zip || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as template FROM deployments WHERE deploy_type = "template"', [], (e, row) => { stats.templateDeployments = row?.template || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as running FROM deployments WHERE status = "running"', [], (e, row) => { stats.runningDeployments = row?.running || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as failed FROM deployments WHERE status = "failed"', [], (e, row) => { stats.failedDeployments = row?.failed || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM github_connections', [], (e, row) => { stats.githubConnections = row?.total || 0; r(); })),
+
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM panels', [], (e, row) => { stats.totalPanels = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as active FROM panels WHERE is_active = 1', [], (e, row) => { stats.activePanels = row?.active || 0; r(); })),
+        new Promise(r => db.all('SELECT panel_type, COUNT(*) as count FROM panels GROUP BY panel_type', [], (e, rows) => { stats.panelsByType = rows || []; r(); })),
 
         // Stats revendeur
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM reseller_profiles WHERE active = 1', [], (e, row) => stats.activeResellers = row?.total || 0)),
-        new Promise(r => db.get('SELECT SUM(commission_balance) as total FROM reseller_profiles', [], (e, row) => stats.totalCommissionBalance = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as pending FROM withdrawal_requests WHERE status = "pending"', [], (e, row) => stats.pendingWithdrawals = row?.total || 0)),
-        new Promise(r => db.get('SELECT SUM(amount) as total FROM withdrawal_requests WHERE status = "pending"', [], (e, row) => stats.pendingWithdrawalAmount = row?.total || 0)),
-        new Promise(r => db.get('SELECT COUNT(*) as total FROM bulk_purchases', [], (e, row) => stats.totalBulkPurchases = row?.total || 0)),
-        new Promise(r => db.get('SELECT SUM(total_price) as total FROM bulk_purchases', [], (e, row) => stats.totalBulkRevenue = row?.total || 0))
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM reseller_profiles WHERE active = 1', [], (e, row) => { stats.activeResellers = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT SUM(commission_balance) as total FROM reseller_profiles', [], (e, row) => { stats.totalCommissionBalance = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as pending FROM withdrawal_requests WHERE status = "pending"', [], (e, row) => { stats.pendingWithdrawals = row?.pending || 0; r(); })),
+        new Promise(r => db.get('SELECT SUM(amount) as total FROM withdrawal_requests WHERE status = "pending"', [], (e, row) => { stats.pendingWithdrawalAmount = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT COUNT(*) as total FROM bulk_purchases', [], (e, row) => { stats.totalBulkPurchases = row?.total || 0; r(); })),
+        new Promise(r => db.get('SELECT SUM(total_price) as total FROM bulk_purchases', [], (e, row) => { stats.totalBulkRevenue = row?.total || 0; r(); }))
     ]).then(() => {
         stats.verificationRate = stats.totalUsers > 0 ? (stats.verifiedUsers / stats.totalUsers * 100).toFixed(2) : 0;
         stats.activeServerRate = stats.totalServers > 0 ? (stats.activeServers / stats.totalServers * 100).toFixed(2) : 0;
-        
+
         res.json({
             success: true,
             stats,
             timestamp: new Date().toISOString()
         });
-    });
+    }).catch(e => res.json({ success: false, error: e.message }));
 });
 
 app.get('/admin/admins/list', authenticateToken, requireSuperAdmin, (req, res) => {
@@ -13950,16 +14339,16 @@ app.get('/admin/resellers', (req, res) => {
 
 // POST /admin/resellers/:id/activate
 app.post('/admin/resellers/:id/activate', (req, res) => {
-    db.run(`UPDATE users SET role = 'admin' WHERE id = ?`, [req.params.id]);
+    db.run(`UPDATE users SET role = 'admin' WHERE id = ?`, [req.params.id], () => {});
     db.run(`UPDATE reseller_profiles SET active = 1 WHERE user_id = ?`, [req.params.id], function(err) {
         logAdminAction(req.body.admin_id || 1, 'activate_reseller', 'reseller', req.params.id, 'Activation revendeur');
         res.json({ success: true });
     });
 });
 
-// POST /admin/resellers/:id/deactivate  
+// POST /admin/resellers/:id/deactivate
 app.post('/admin/resellers/:id/deactivate', (req, res) => {
-    db.run(`UPDATE users SET role = 'user' WHERE id = ?`, [req.params.id]);
+    db.run(`UPDATE users SET role = 'user' WHERE id = ?`, [req.params.id], () => {});
     db.run(`UPDATE reseller_profiles SET active = 0 WHERE user_id = ?`, [req.params.id], function(err) {
         logAdminAction(req.body.admin_id || 1, 'deactivate_reseller', 'reseller', req.params.id, 'Désactivation revendeur');
         res.json({ success: true });
@@ -13984,12 +14373,12 @@ app.post('/admin/withdrawals/:id/process', async (req, res) => {
     if (!withdrawal) return res.status(404).json({ success: false, error: 'Non trouvé' });
     if (action === 'approved') {
         db.run(`UPDATE withdrawal_requests SET status='approved', processed_by=?, processed_at=CURRENT_TIMESTAMP, reference=?, admin_note=? WHERE id=?`,
-            [admin_id, reference, admin_note, req.params.id]);
-        db.run('UPDATE reseller_profiles SET total_withdrawn = total_withdrawn + ? WHERE user_id = ?', [withdrawal.amount, withdrawal.reseller_id]);
+            [admin_id, reference, admin_note, req.params.id], () => {});
+        db.run('UPDATE reseller_profiles SET total_withdrawn = total_withdrawn + ? WHERE user_id = ?', [withdrawal.amount, withdrawal.reseller_id], () => {});
     } else {
         db.run(`UPDATE withdrawal_requests SET status='rejected', processed_by=?, processed_at=CURRENT_TIMESTAMP, admin_note=? WHERE id=?`,
-            [admin_id, admin_note, req.params.id]);
-        db.run('UPDATE reseller_profiles SET commission_balance = commission_balance + ? WHERE user_id = ?', [withdrawal.amount, withdrawal.reseller_id]);
+            [admin_id, admin_note, req.params.id], () => {});
+        db.run('UPDATE reseller_profiles SET commission_balance = commission_balance + ? WHERE user_id = ?', [withdrawal.amount, withdrawal.reseller_id], () => {});
     }
     res.json({ success: true, action });
 });
@@ -14240,6 +14629,23 @@ app.get('/api/referral/info', authenticateToken, (req, res) => {
             }
         );
     });
+});
+
+// ---- LEADERBOARD REFERRAL ----
+app.get('/api/referral/leaderboard', authenticateToken, (req, res) => {
+    db.all(
+        `SELECT u.username, COUNT(r.id) as referral_count, SUM(r.coins_rewarded) as total_coins
+         FROM referrals r
+         JOIN users u ON r.referrer_id = u.id
+         GROUP BY r.referrer_id
+         ORDER BY referral_count DESC
+         LIMIT 20`,
+        [],
+        (err, rows) => {
+            if (err) return res.status(500).json({ success: false, error: 'Erreur base de données' });
+            res.json({ success: true, leaderboard: rows || [] });
+        }
+    );
 });
 
 // ─────────────────────────────────────────────
@@ -14916,6 +15322,30 @@ app.get('/referral', (req, res) => res.sendFile(path.join(__dirname, 'referral.h
 app.get('/reseller-contract', (req, res) => res.sendFile(path.join(__dirname, 'reseller-contract.html')));
 app.get('/status', (req, res) => res.sendFile(path.join(__dirname, 'status.html')));
 app.get('/history', (req, res) => res.sendFile(path.join(__dirname, 'history.html')));
+app.get('/daily-reward', (req, res) => res.sendFile(path.join(__dirname, 'daily-reward.html')));
+app.get('/onboarding', (req, res) => res.sendFile(path.join(__dirname, 'onboarding.html')));
+app.get('/docs', (req, res) => res.sendFile(path.join(__dirname, 'docs.html')));
+app.get('/documentation', (req, res) => res.redirect('/docs'));
+
+// ---- CHANGEMENT MOT DE PASSE ----
+app.post('/api/user/change-password', authenticateToken, async (req, res) => {
+    const { current_password, new_password } = req.body;
+    if (!current_password || !new_password) return res.status(400).json({ success: false, error: 'Champs requis' });
+    if (new_password.length < 6) return res.status(400).json({ success: false, error: 'Mot de passe trop court (min 6 caractères)' });
+    try {
+        const user = await new Promise((resolve, reject) => {
+            db.get('SELECT id, password FROM users WHERE id = ?', [req.user.userId], (err, row) => err ? reject(err) : resolve(row));
+        });
+        if (!user) return res.status(404).json({ success: false, error: 'Utilisateur introuvable' });
+        const valid = await bcrypt.compare(current_password, user.password);
+        if (!valid) return res.status(400).json({ success: false, error: 'Mot de passe actuel incorrect' });
+        const hashed = await bcrypt.hash(new_password, 12);
+        await new Promise((resolve, reject) => {
+            db.run('UPDATE users SET password = ? WHERE id = ?', [hashed, req.user.userId], err => err ? reject(err) : resolve());
+        });
+        res.json({ success: true, message: 'Mot de passe modifié avec succès' });
+    } catch(e) { res.status(500).json({ success: false, error: 'Erreur serveur' }); }
+});
 
 // =============================================
 // NOUVELLES ROUTES V2
@@ -15688,6 +16118,78 @@ app.delete('/api/marketplace/:id', authenticateToken, (req, res) => {
     });
 });
 
+// ---- MARKETPLACE PURCHASES & REVIEWS ----
+app.get('/api/marketplace/my-purchases', authenticateToken, (req, res) => {
+    db.all(`SELECT mp.*, ml.title, ml.description, ml.category FROM marketplace_purchases_v2 mp
+            JOIN marketplace_listings ml ON mp.listing_id = ml.id
+            WHERE mp.buyer_id = ? ORDER BY mp.created_at DESC`,
+        [req.user.userId], (err, rows) => {
+            res.json({ success: true, purchases: rows || [] });
+        });
+});
+
+app.post('/api/marketplace/:id/purchase', authenticateToken, async (req, res) => {
+    const { id } = req.params;
+    const buyerId = req.user.userId;
+
+    const listing = await new Promise(r => db.get('SELECT * FROM marketplace_listings WHERE id = ? AND active = 1', [id], (e, row) => r(row)));
+    if (!listing) return res.status(404).json({ success: false, error: 'Template introuvable' });
+    if (listing.is_free || listing.price_coins === 0) return res.status(400).json({ success: false, error: 'Ce template est gratuit' });
+    if (listing.seller_id === buyerId) return res.status(400).json({ success: false, error: 'Vous ne pouvez pas acheter votre propre template' });
+
+    // Check already purchased
+    const already = await new Promise(r => db.get('SELECT id FROM marketplace_purchases_v2 WHERE listing_id = ? AND buyer_id = ?', [id, buyerId], (e, row) => r(row)));
+    if (already) return res.status(400).json({ success: false, error: 'Vous avez déjà acheté ce template' });
+
+    const buyer = await new Promise(r => db.get('SELECT coins FROM users WHERE id = ?', [buyerId], (e, row) => r(row)));
+    if (!buyer || buyer.coins < listing.price_coins) return res.status(400).json({ success: false, error: 'Coins insuffisants' });
+
+    const commission = Math.floor(listing.price_coins * 0.10);
+    const sellerAmount = listing.price_coins - commission;
+
+    db.serialize(() => {
+        db.run('UPDATE users SET coins = coins - ? WHERE id = ?', [listing.price_coins, buyerId], () => {});
+        db.run('UPDATE users SET coins = coins + ? WHERE id = ?', [sellerAmount, listing.seller_id], () => {});
+        db.run('UPDATE marketplace_listings SET total_purchases = total_purchases + 1 WHERE id = ?', [id], () => {});
+        db.run('INSERT INTO marketplace_purchases_v2 (listing_id, buyer_id, seller_id, coins_paid, commission) VALUES (?,?,?,?,?)',
+            [id, buyerId, listing.seller_id, listing.price_coins, commission], function(err) {
+                if (err) return res.status(500).json({ success: false, error: 'Erreur achat' });
+                db.run('INSERT INTO user_activities (user_id, activity_type, coins_earned, description) VALUES (?,?,?,?)',
+                    [buyerId, 'marketplace_purchase', -listing.price_coins, `Achat template: ${listing.title}`], () => {});
+                res.json({ success: true, message: 'Template acheté avec succès !', coins_spent: listing.price_coins });
+            });
+    });
+});
+
+app.post('/api/marketplace/:id/review', authenticateToken, (req, res) => {
+    const { id } = req.params;
+    const userId = req.user.userId;
+    const { rating, comment } = req.body;
+    if (!rating || rating < 1 || rating > 5) return res.status(400).json({ success: false, error: 'Note entre 1 et 5 requise' });
+
+    db.run(`INSERT INTO marketplace_reviews (listing_id, user_id, rating, comment) VALUES (?,?,?,?)
+            ON CONFLICT(listing_id, user_id) DO UPDATE SET rating=excluded.rating, comment=excluded.comment`,
+        [id, userId, parseInt(rating), comment?.trim() || null],
+        (err) => {
+            if (err) return res.status(500).json({ success: false, error: err.message });
+            res.json({ success: true, message: 'Avis enregistré' });
+        });
+});
+
+app.get('/api/marketplace/:id/reviews', (req, res) => {
+    const { id } = req.params;
+    db.all(`SELECT mr.*, u.username FROM marketplace_reviews mr
+            JOIN users u ON mr.user_id = u.id
+            WHERE mr.listing_id = ? ORDER BY mr.created_at DESC LIMIT 20`,
+        [id], (err, rows) => {
+            if (err) return res.status(500).json({ success: false });
+            db.get('SELECT AVG(rating) as avg, COUNT(*) as total FROM marketplace_reviews WHERE listing_id = ?',
+                [id], (e, stats) => {
+                    res.json({ success: true, reviews: rows || [], avg_rating: stats?.avg ? parseFloat(stats.avg.toFixed(1)) : 0, total: stats?.total || 0 });
+                });
+        });
+});
+
 // ---- BOUTIQUE PERSONNELLE ----
 app.get('/api/shop/:slug', (req, res) => {
     const slug = req.params.slug.toLowerCase();
@@ -16316,11 +16818,17 @@ app.get('/api/servers/:serverId/logs/sse', (req, res) => {
                 const hb = setInterval(() => sseSend(res, { type: 'hb' }), 2000);
 
                 // Derniers logs du dernier déploiement
-                db.get('SELECT build_log FROM deployments WHERE server_id = ? ORDER BY created_at DESC LIMIT 1', [serverId], (e4, dep) => {
+                db.get('SELECT build_log, status FROM deployments WHERE server_id = ? ORDER BY created_at DESC LIMIT 1', [serverId], (e4, dep) => {
                     if (dep?.build_log) {
-                        dep.build_log.split('\n').slice(-50).forEach(line => {
+                        dep.build_log.split('\n').slice(-200).forEach(line => {
                             if (line.trim()) sseSend(res, { type: 'log', level: 'info', message: line });
                         });
+                    }
+                    // Si le dernier déploiement est déjà terminé, envoyer le statut final
+                    if (dep?.status === 'success') {
+                        sseSend(res, { type: 'deploy_status', status: 'success', message: 'Déploiement terminé !', timestamp: new Date().toISOString() });
+                    } else if (dep?.status === 'failed') {
+                        sseSend(res, { type: 'deploy_status', status: 'failed', message: 'Déploiement échoué', timestamp: new Date().toISOString() });
                     }
                 });
 

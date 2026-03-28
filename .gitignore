@@ -1,0 +1,16 @@
+# Secrets
+.env
+.jwt_secret
+
+# Base de données
+flyhost.db
+flyhost.db-shm
+flyhost.db-wal
+
+# Node
+node_modules/
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db

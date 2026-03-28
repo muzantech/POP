@@ -1,15 +1,16 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Gestion Serveur - FLYHOST</title>
     <meta name="description" content="Gérez votre serveur FLYHOST en temps réel">
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
     <style>
         /* ========== CSS ORIGINAL CONSERVÉ ========== */
@@ -20,41 +21,41 @@
         }
 
         :root {
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-dim: rgba(99, 102, 241, 0.1);
-            --bg: #eef0f7;
-            --surface: rgba(255, 255, 255, 0.75);
-            --surface-strong: rgba(255, 255, 255, 0.92);
-            --border: rgba(99, 102, 241, 0.18);
-            --border-strong: rgba(99, 102, 241, 0.35);
-            --text: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
+            --accent: #FACC15;
+            --accent-light: #FDE047;
+            --accent-dim: rgba(250, 204, 21, 0.10);
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
             --green: #10b981;
             --warning: #f59e0b;
             --error: #ef4444;
-            --radius: 18px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 8px 20px -8px rgba(99, 102, 241, 0.2);
-            --shadow-hover: 0 20px 30px -12px rgba(99, 102, 241, 0.3);
+            --radius: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-hover: 0 8px 32px rgba(250,204,21,0.20);
             --terminal-bg: #0a0f1f;
-            --file-hover: rgba(99, 102, 241, 0.05);
-            --file-selected: rgba(99, 102, 241, 0.1);
+            --file-hover: rgba(250, 204, 21, 0.05);
+            --file-selected: rgba(250, 204, 21, 0.1);
         }
 
         [data-theme="dark"] {
-            --bg: #0d1117;
-            --surface: rgba(22,27,34,0.85);
-            --surface-strong: rgba(30,37,48,0.95);
-            --border: rgba(99,102,241,0.25);
-            --border-strong: rgba(99,102,241,0.45);
-            --text: #f0f6fc;
-            --text-secondary: #c9d1d9;
-            --text-muted: #8b949e;
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
             --terminal-bg: #010409;
-            --file-hover: rgba(99,102,241,0.08);
-            --file-selected: rgba(99,102,241,0.15);
+            --file-hover: rgba(250,204,21,0.08);
+            --file-selected: rgba(250,204,21,0.15);
         }
 
         .theme-toggle-btn {
@@ -97,7 +98,7 @@
         .orb1 {
             width: 600px;
             height: 600px;
-            background: rgba(99, 102, 241, 0.6);
+            background: rgba(250, 204, 21, 0.6);
             top: -200px;
             left: -100px;
             animation-duration: 20s;
@@ -106,7 +107,7 @@
         .orb2 {
             width: 500px;
             height: 500px;
-            background: rgba(139, 92, 246, 0.5);
+            background: rgba(234, 88, 12, 0.5);
             bottom: -150px;
             right: -100px;
             animation-duration: 28s;
@@ -116,7 +117,7 @@
         .orb3 {
             width: 400px;
             height: 400px;
-            background: rgba(45, 212, 191, 0.5);
+            background: rgba(202, 138, 4, 0.35);
             top: 40%;
             left: 40%;
             animation-duration: 22s;
@@ -350,7 +351,7 @@
 
         .btn-primary:hover {
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.3);
             animation: glowPulse 1.5s infinite;
         }
 
@@ -359,7 +360,7 @@
         }
 
         .terminal:hover {
-            box-shadow: 0 0 30px rgba(99, 102, 241, 0.2);
+            box-shadow: 0 0 30px rgba(250, 204, 21, 0.2);
         }
 
         .log-line {
@@ -368,7 +369,7 @@
         }
 
         .log-line:hover {
-            background: rgba(99, 102, 241, 0.05);
+            background: rgba(250, 204, 21, 0.05);
         }
 
         .command-input {
@@ -377,7 +378,7 @@
 
         .command-input:focus {
             transform: scale(1.02);
-            box-shadow: 0 0 20px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 0 20px rgba(250, 204, 21, 0.3);
         }
 
         .command-send {
@@ -630,7 +631,7 @@
             top: 0;
             width: 100%;
             height: 64px;
-            background: #1e1e2e;
+            background: rgba(9,9,11,0.95);
             border-top: 3px solid var(--accent);
             z-index: 90;
             display: flex;
@@ -702,9 +703,10 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-weight: 800;
+            font-weight: 900;
             font-size: 16px;
-            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            color: #09090B;
+            box-shadow: 0 4px 12px rgba(250, 204, 21, 0.3);
             animation: glowPulse 3s infinite;
         }
         .logo-text {
@@ -739,13 +741,13 @@
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 16px;
-            color: white;
+            color: #09090B;
             cursor: pointer;
             border: 2px solid rgba(255,255,255,0.2);
         }
@@ -757,10 +759,10 @@
             left: 0;
             width: 300px;
             height: 100vh;
-            background: rgba(238, 240, 247, 0.97);
+            background: rgba(12,12,16,0.98);
             backdrop-filter: blur(24px);
             border-right: 1px solid var(--border);
-            box-shadow: 4px 0 40px rgba(99,102,241,0.15);
+            box-shadow: 4px 0 40px rgba(250,204,21,0.15);
             z-index: 200;
             transform: translateX(-100%);
             transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
@@ -826,13 +828,13 @@
             width: 56px;
             height: 56px;
             border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex;
             align-items: center;
             justify-content: center;
             font-weight: 700;
             font-size: 22px;
-            color: white;
+            color: #09090B;
         }
         .drawer-user-info {
             flex: 1;
@@ -847,7 +849,7 @@
             align-items: center;
             gap: 6px;
             font-size: 14px;
-            color: var(--warning);
+            color: var(--accent);
             font-weight: 600;
             margin: 4px 0;
         }
@@ -900,7 +902,7 @@
         }
         .nav-item.active {
             background: var(--accent);
-            color: white;
+            color: #09090B;
         }
         .nav-item.active i {
             color: white;
@@ -1153,7 +1155,7 @@
         }
         .tab.active {
             background: var(--accent);
-            color: white;
+            color: #09090B;
         }
 
         .tab-content {
@@ -1276,7 +1278,7 @@
 
         .bar-container {
             height: 8px;
-            background: rgba(99, 102, 241, 0.1);
+            background: rgba(250, 204, 21, 0.1);
             border-radius: 4px;
             overflow: hidden;
         }
@@ -1363,6 +1365,8 @@
             border-radius: var(--radius-lg);
             padding: 20px;
             margin: 16px 0;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
         }
 
         .terminal-header {
@@ -1393,6 +1397,8 @@
             padding: 16px;
             max-height: 500px;
             overflow-y: auto;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
             font-family: 'Monaco', 'Menlo', monospace;
             font-size: 13px;
             line-height: 1.6;
@@ -1435,7 +1441,7 @@
         .log-line.success { color: var(--green); }
         .log-line.error { color: var(--error); }
         .log-line.warning { color: var(--warning); }
-        .log-line.sys { color: #6366f1; font-style: italic; }
+        .log-line.sys { color: #FACC15; font-style: italic; }
         .log-line.cmd { color: #f59e0b; font-weight: 600; }
         .log-line.warn { color: var(--warning); }
 
@@ -1468,7 +1474,7 @@
             background: var(--accent);
             border: none;
             border-radius: 6px;
-            color: white;
+            color: #09090B;
             width: 40px;
             height: 40px;
             display: flex;
@@ -1969,13 +1975,13 @@
 
         .btn-primary {
             background: var(--accent);
-            color: white;
+            color: #09090B;
         }
 
         .btn-primary:hover:not(:disabled) {
-            background: #5254d4;
+            background: var(--accent-light);
             transform: translateY(-2px);
-            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 8px 20px rgba(250, 204, 21, 0.3);
         }
 
         .btn-success {
@@ -2051,7 +2057,7 @@
         }
 
         .alert-info {
-            background: rgba(99, 102, 241, 0.1);
+            background: rgba(250, 204, 21, 0.1);
             border: 1px solid var(--border-strong);
             color: var(--accent);
         }
@@ -2071,7 +2077,7 @@
             display: inline-block;
             width: 20px;
             height: 20px;
-            border: 3px solid rgba(99, 102, 241, 0.3);
+            border: 3px solid rgba(250, 204, 21, 0.3);
             border-radius: 50%;
             border-top-color: var(--accent);
             animation: spin 1s ease-in-out infinite;
@@ -2146,12 +2152,24 @@
             }
         }
         .toast-container{position:fixed;top:72px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
-        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:white;border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
-        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.info{border-left-color:#6366f1;}
-        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.info i{color:#6366f1;}
+        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
+        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.info{border-left-color:#FACC15;}
+        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.info i{color:#FACC15;}
         .toast.out{animation:toastOut .25s ease forwards;}
         @keyframes toastIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
         @keyframes toastOut{to{opacity:0;transform:translateX(100%);}}
+
+        /* ===== 360px ===== */
+        @media (max-width: 360px) {
+            .main-content { padding: 64px 8px 12px !important; }
+            .stats-grid { grid-template-columns: 1fr !important; gap: 8px !important; }
+            .power-controls { grid-template-columns: repeat(2, 1fr) !important; gap: 8px !important; }
+            .terminal { font-size: 11px !important; padding: 12px !important; }
+            .terminal-container { padding: 12px !important; }
+            .terminal-stats { flex-direction: column; gap: 6px; }
+            .log-timestamp { min-width: 60px; font-size: 10px; }
+            .stat-value { font-size: 24px; }
+        }
     </style>
 </head>
 <body>
@@ -2273,7 +2291,7 @@
     </aside>
 
     <!-- MAIN CONTENT -->
-    <main class="main-content" id="mainContent">
+    <main class="main-content page-enter" id="mainContent">
         <!-- Toast container -->
         <div class="toast-container" id="toastContainer"></div>
 
@@ -2292,9 +2310,19 @@
                     <span id="statusText">Chargement...</span>
                 </div>
             </div>
-            <div class="countdown" id="countdown">
-                <i class="fas fa-hourglass-half"></i>
-                <span id="countdownText">Chargement...</span>
+            <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <div class="countdown" id="countdown">
+                    <i class="fas fa-hourglass-half"></i>
+                    <span id="countdownText">Chargement...</span>
+                </div>
+                <button onclick="shareServerStatus()" title="Partager le statut du serveur"
+                    style="display:flex;align-items:center;gap:7px;padding:7px 14px;border-radius:20px;
+                    border:1px solid rgba(250,204,21,0.25);background:rgba(250,204,21,0.06);
+                    color:#A1A1AA;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+                    transition:.2s;" onmouseover="this.style.borderColor='rgba(250,204,21,0.5)';this.style.color='#FACC15'"
+                    onmouseout="this.style.borderColor='rgba(250,204,21,0.25)';this.style.color='#A1A1AA'">
+                    <i class="fas fa-share-nodes"></i> Partager
+                </button>
             </div>
         </div>
 
@@ -2411,7 +2439,7 @@
                             <div style="flex:1;min-width:0;">
                                 <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
                                     <code id="subdomainDisplay" style="font-size:12px;color:#a5b4fc;word-break:break-all;flex:1;min-width:0;"></code>
-                                    <button onclick="copySubdomain()" title="Copier" style="background:rgba(99,102,241,0.15);border:1px solid rgba(99,102,241,0.25);color:#a5b4fc;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;flex-shrink:0;"><i class="fas fa-copy"></i></button>
+                                    <button onclick="copySubdomain()" title="Copier" style="background:rgba(250,204,21,0.15);border:1px solid rgba(250,204,21,0.25);color:#a5b4fc;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;flex-shrink:0;"><i class="fas fa-copy"></i></button>
                                     <button onclick="openSubdomainModal()" title="Modifier" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.25);color:#f59e0b;border-radius:6px;padding:3px 8px;cursor:pointer;font-size:11px;flex-shrink:0;"><i class="fas fa-pen"></i></button>
                                 </div>
                             </div>
@@ -2429,11 +2457,11 @@
                                     <div style="font-size:12px;color:#94a3b8;margin-top:2px;">Hébergée sur l'infrastructure FLYHOST</div>
                                 </div>
                             </div>
-                            <div id="subdomainBlock" style="background:rgba(99,102,241,0.08);border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:12px 14px;">
+                            <div id="subdomainBlock" style="background:rgba(250,204,21,0.08);border:1px solid rgba(250,204,21,0.2);border-radius:10px;padding:12px 14px;">
                                 <div style="font-size:11px;color:#94a3b8;margin-bottom:6px;text-transform:uppercase;letter-spacing:0.5px;">Sous-domaine</div>
                                 <div style="display:flex;align-items:center;gap:8px;">
                                     <code id="subdomainValue" style="font-size:12px;color:#a5b4fc;word-break:break-all;flex:1;"></code>
-                                    <button onclick="copySubdomain()" style="background:rgba(99,102,241,0.2);border:1px solid rgba(99,102,241,0.3);color:#a5b4fc;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:11px;white-space:nowrap;" title="Copier"><i class="fas fa-copy"></i></button>
+                                    <button onclick="copySubdomain()" style="background:rgba(250,204,21,0.2);border:1px solid rgba(250,204,21,0.3);color:#a5b4fc;border-radius:6px;padding:4px 10px;cursor:pointer;font-size:11px;white-space:nowrap;" title="Copier"><i class="fas fa-copy"></i></button>
                                 </div>
                                 <div style="font-size:11px;color:#64748b;margin-top:6px;">Configurable via un enregistrement DNS CNAME</div>
                             </div>
@@ -2453,9 +2481,24 @@
                         </div>
                     </div>
                     <div class="terminal-container">
+                        <!-- Search & Filters bar -->
+                        <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+                            <div style="position:relative;flex:1;min-width:160px">
+                                <i class="fas fa-search" style="position:absolute;left:10px;top:50%;transform:translateY(-50%);color:#4b5563;font-size:12px;pointer-events:none"></i>
+                                <input type="text" id="logSearch" placeholder="Rechercher dans les logs..." oninput="filterLogs()" style="width:100%;background:#0a0f1f;border:1px solid #1e293b;border-radius:8px;padding:7px 10px 7px 32px;color:#94a3b8;font-size:12px;font-family:'Monaco','Menlo',monospace;outline:none;transition:border 0.2s" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='#1e293b'">
+                            </div>
+                            <div style="display:flex;gap:4px;flex-wrap:wrap">
+                                <button onclick="setLogFilter('all',this)" id="filterAll" style="padding:5px 10px;border-radius:6px;border:1px solid rgba(250,204,21,0.4);background:rgba(250,204,21,0.15);color:#FDE047;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s">TOUT</button>
+                                <button onclick="setLogFilter('error',this)" id="filterError" style="padding:5px 10px;border-radius:6px;border:1px solid rgba(239,68,68,0.3);background:transparent;color:#6b7280;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s">ERREUR</button>
+                                <button onclick="setLogFilter('warning',this)" id="filterWarn" style="padding:5px 10px;border-radius:6px;border:1px solid rgba(245,158,11,0.3);background:transparent;color:#6b7280;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s">AVERT.</button>
+                                <button onclick="setLogFilter('success',this)" id="filterSuccess" style="padding:5px 10px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);background:transparent;color:#6b7280;font-size:11px;font-weight:700;cursor:pointer;font-family:inherit;transition:all 0.2s">INFO</button>
+                            </div>
+                        </div>
                         <div class="terminal-header">
                             <div class="terminal-actions">
                                 <button class="btn btn-outline btn-sm" onclick="copyAllLogs()"><i class="fas fa-copy"></i> Copier</button>
+                                <button class="btn btn-outline btn-sm" onclick="exportLogs('txt')"><i class="fas fa-file-alt"></i> Export .txt</button>
+                                <button class="btn btn-outline btn-sm" onclick="exportLogs('csv')"><i class="fas fa-file-csv"></i> Export .csv</button>
                                 <button class="btn btn-outline btn-sm" onclick="clearLogs()"><i class="fas fa-trash"></i> Vider</button>
                                 <button class="btn btn-outline btn-sm" onclick="toggleAutoScroll()" id="autoScrollBtn"><i class="fas fa-pause"></i> Pause</button>
                                 <button class="btn btn-outline btn-sm" onclick="toggleFullscreenTerminal()"><i class="fas fa-expand"></i> Plein écran</button>
@@ -2465,11 +2508,11 @@
                         
                         <!-- Quick command buttons -->
                         <div style="display:flex;gap:6px;padding:8px 12px 0;flex-wrap:wrap">
-                            <button onclick="sendCommand('help')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(99,102,241,0.3);background:rgba(99,102,241,0.1);color:#818cf8;font-size:12px;cursor:pointer;font-family:inherit">help</button>
+                            <button onclick="sendCommand('help')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(250,204,21,0.3);background:rgba(250,204,21,0.1);color:#FDE047;font-size:12px;cursor:pointer;font-family:inherit">help</button>
                             <button onclick="sendCommand('restart')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(245,158,11,0.3);background:rgba(245,158,11,0.1);color:#f59e0b;font-size:12px;cursor:pointer;font-family:inherit">restart</button>
                             <button onclick="sendCommand('stop')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(239,68,68,0.3);background:rgba(239,68,68,0.1);color:#ef4444;font-size:12px;cursor:pointer;font-family:inherit">stop</button>
                             <button onclick="sendCommand('list')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(16,185,129,0.3);background:rgba(16,185,129,0.1);color:#10b981;font-size:12px;cursor:pointer;font-family:inherit">list</button>
-                            <button onclick="sendCommand('status')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(99,102,241,0.3);background:rgba(99,102,241,0.1);color:#818cf8;font-size:12px;cursor:pointer;font-family:inherit">status</button>
+                            <button onclick="sendCommand('status')" style="padding:4px 10px;border-radius:6px;border:1px solid rgba(250,204,21,0.3);background:rgba(250,204,21,0.1);color:#FDE047;font-size:12px;cursor:pointer;font-family:inherit">status</button>
                             <span style="margin-left:auto;font-size:11px;color:rgba(148,163,184,0.6);display:flex;align-items:center;gap:4px"><i class="fas fa-arrow-up" style="font-size:10px"></i><i class="fas fa-arrow-down" style="font-size:10px"></i> historique · Tab: autocomplétion</span>
                         </div>
                         <!-- Command input -->
@@ -2750,7 +2793,7 @@
                         </div>
                         <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:16px;padding:20px;text-align:center;">
                             <div style="font-size:13px;color:var(--text-muted);margin-bottom:8px;">Réseau</div>
-                            <div style="font-size:36px;font-weight:800;color:#6366f1;" id="monNet">–</div>
+                            <div style="font-size:36px;font-weight:800;color:#FACC15;" id="monNet">–</div>
                             <div style="font-size:12px;color:var(--text-muted);">KB/s</div>
                         </div>
                     </div>
@@ -2991,11 +3034,11 @@
             </div>
             <div class="modal-body">
                 <p style="font-size:13px;color:var(--text-secondary);margin-bottom:16px;">Choisissez un sous-domaine personnalisé pour votre application. Laissez vide pour utiliser l'identifiant par défaut.</p>
-                <div style="display:flex;align-items:center;gap:0;border:1px solid rgba(99,102,241,0.3);border-radius:10px;overflow:hidden;background:rgba(15,23,42,0.6);">
+                <div style="display:flex;align-items:center;gap:0;border:1px solid rgba(250,204,21,0.3);border-radius:10px;overflow:hidden;background:rgba(15,23,42,0.6);">
                     <input type="text" id="subdomainInput" placeholder="monapp" maxlength="32"
                         style="flex:1;background:transparent;border:none;padding:12px 14px;color:#e2e8f0;font-size:14px;outline:none;"
                         oninput="this.value=this.value.toLowerCase().replace(/[^a-z0-9-]/g,'')">
-                    <span style="padding:12px 14px;color:#64748b;font-size:13px;border-left:1px solid rgba(99,102,241,0.2);white-space:nowrap;">.flihost.site</span>
+                    <span style="padding:12px 14px;color:#64748b;font-size:13px;border-left:1px solid rgba(250,204,21,0.2);white-space:nowrap;">.flihost.site</span>
                 </div>
                 <div id="subdomainModalError" style="display:none;margin-top:10px;padding:8px 12px;background:rgba(239,68,68,0.1);border:1px solid rgba(239,68,68,0.3);border-radius:8px;font-size:12px;color:#ef4444;"></div>
                 <div style="font-size:11px;color:#64748b;margin-top:8px;">Lettres minuscules, chiffres et tirets uniquement (3-32 caractères)</div>
@@ -3124,7 +3167,7 @@
                 '<h3>❌ Erreur JavaScript</h3>' +
                 '<p>' + msg + '</p>' +
                 '<p>Ligne: ' + line + '</p>' +
-                '<button onclick="location.reload()" style="margin-top: 10px; padding: 8px 20px; background: white; color: #ef4444; border: none; border-radius: 5px; cursor: pointer;">Recharger</button>' +
+                '<button onclick="location.reload()" style="margin-top: 10px; padding: 8px 20px; background: rgba(255,255,255,0.06); color: #ef4444; border: none; border-radius: 5px; cursor: pointer;">Recharger</button>' +
                 '</div>' + document.body.innerHTML;
             return false;
         };
@@ -3462,7 +3505,7 @@
                 const techMap = {
                     nodejs: { icon: 'fab fa-node-js',  color: '#68a063', label: 'Node.js' },
                     python: { icon: 'fab fa-python',   color: '#3b82f6', label: 'Python' },
-                    php:    { icon: 'fab fa-php',      color: '#8b5cf6', label: 'PHP' },
+                    php:    { icon: 'fab fa-php',      color: '#CA8A04', label: 'PHP' },
                     java:   { icon: 'fab fa-java',     color: '#f59e0b', label: 'Java' },
                     static: { icon: 'fas fa-code',     color: '#10b981', label: 'Static' }
                 };
@@ -3771,13 +3814,85 @@
             });
         }
         
-        function clearLogs() { 
+        function exportLogs(format) {
             const terminal = document.getElementById('terminal');
-            if (terminal) terminal.innerHTML = ''; 
-            logs = []; 
+            if (!terminal) return;
+            const lines = terminal.querySelectorAll('.log-line');
+            const now = new Date();
+            const ts = now.toISOString().replace(/[:.]/g, '-').slice(0, 19);
+            const srvId = new URLSearchParams(window.location.search).get('id') || 'server';
+            let content, mime, ext;
+            if (format === 'csv') {
+                const rows = [['timestamp', 'level', 'message']];
+                lines.forEach(l => {
+                    const level = l.classList.contains('error') ? 'ERROR' : l.classList.contains('warning') || l.classList.contains('warn') ? 'WARN' : l.classList.contains('success') ? 'INFO' : 'LOG';
+                    const text = l.textContent.replace(/"/g, '""');
+                    rows.push([ts, level, `"${text}"`]);
+                });
+                content = rows.map(r => r.join(',')).join('\n');
+                mime = 'text/csv'; ext = 'csv';
+            } else {
+                content = `FLYHOST — Logs du serveur ${srvId}\nExporté le ${now.toLocaleString('fr-FR')}\n${'─'.repeat(60)}\n\n`;
+                lines.forEach(l => { content += l.textContent + '\n'; });
+                mime = 'text/plain'; ext = 'txt';
+            }
+            const blob = new Blob([content], { type: mime });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = `flyhost-logs-${srvId}-${ts}.${ext}`;
+            a.click();
+            URL.revokeObjectURL(a.href);
+            showSuccess(`Logs exportés en .${ext}`);
+        }
+
+        function clearLogs() {
+            const terminal = document.getElementById('terminal');
+            if (terminal) terminal.innerHTML = '';
+            logs = [];
             const logCount = document.getElementById('logCount');
-            if (logCount) logCount.textContent = '0'; 
+            if (logCount) logCount.textContent = '0';
             showInfo('Logs effacés');
+        }
+
+        // ========== LOG FILTER & SEARCH ==========
+        let activeLogFilter = 'all';
+
+        function setLogFilter(type, btn) {
+            activeLogFilter = type;
+            // Reset all buttons
+            const colors = { all: '#FDE047', error: '#ef4444', warning: '#f59e0b', success: '#10b981' };
+            const bgs = { all: 'rgba(250,204,21,0.15)', error: 'rgba(239,68,68,0.15)', warning: 'rgba(245,158,11,0.15)', success: 'rgba(16,185,129,0.15)' };
+            const borders = { all: 'rgba(250,204,21,0.4)', error: 'rgba(239,68,68,0.3)', warning: 'rgba(245,158,11,0.3)', success: 'rgba(16,185,129,0.3)' };
+            ['filterAll','filterError','filterWarn','filterSuccess'].forEach(id => {
+                const b = document.getElementById(id);
+                if (b) { b.style.background = 'transparent'; b.style.color = '#6b7280'; }
+            });
+            btn.style.background = bgs[type];
+            btn.style.color = colors[type];
+            btn.style.borderColor = borders[type];
+            filterLogs();
+        }
+
+        function filterLogs() {
+            const query = (document.getElementById('logSearch')?.value || '').toLowerCase();
+            const terminal = document.getElementById('terminal');
+            if (!terminal) return;
+            const lines = terminal.querySelectorAll('.log-line');
+            let visible = 0;
+            lines.forEach(line => {
+                const text = line.textContent.toLowerCase();
+                const classes = line.className;
+                const matchesFilter = activeLogFilter === 'all' ||
+                    (activeLogFilter === 'error' && classes.includes('error')) ||
+                    (activeLogFilter === 'warning' && (classes.includes('warning') || classes.includes('warn'))) ||
+                    (activeLogFilter === 'success' && (classes.includes('success') || classes.includes('info')));
+                const matchesSearch = !query || text.includes(query);
+                const show = matchesFilter && matchesSearch;
+                line.style.display = show ? '' : 'none';
+                if (show) visible++;
+            });
+            const logCount = document.getElementById('logCount');
+            if (logCount) logCount.textContent = visible;
         }
         
         function toggleAutoScroll() { 
@@ -4647,26 +4762,54 @@
         }
 
         function confirmDeleteServer() {
-            showConfirm('Êtes-vous sûr de vouloir supprimer définitivement ce serveur ? Cette action est irréversible.', async () => {
-                try {
-                    const r = await fetch(`/api/servers/${currentServerId}`, {
-                        method: 'DELETE',
-                        headers: { 'Authorization': `Bearer ${authToken}` }
-                    });
-                    
-                    const d = await r.json();
-                    
-                    if (d.success) {
-                        showSuccess('Serveur supprimé');
-                        setTimeout(() => window.location.href = '/dashboard', 2000);
-                    } else {
-                        showError('Erreur suppression');
-                    }
-                } catch (e) {
-                    console.error('Erreur suppression:', e);
+            const serverName = document.getElementById('serverName')?.textContent?.trim() || 'ce serveur';
+            const modal = document.createElement('div');
+            modal.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.7);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;';
+            modal.innerHTML = `
+                <div style="background:#161b22;border:1px solid #ef4444;border-radius:14px;padding:28px;max-width:420px;width:100%;">
+                    <h3 style="margin:0 0 8px;color:#ef4444;font-size:18px;"><i class="fas fa-triangle-exclamation"></i> Supprimer le serveur</h3>
+                    <p style="color:#94a3b8;font-size:14px;margin:0 0 16px;">Cette action est <strong style="color:#fff;">irréversible</strong>. Le serveur et toutes ses données seront définitivement supprimés.</p>
+                    <p style="color:#94a3b8;font-size:13px;margin:0 0 8px;">Tapez <strong style="color:#fff;">${serverName}</strong> pour confirmer :</p>
+                    <input id="delete-confirm-input" type="text" placeholder="${serverName}" style="width:100%;box-sizing:border-box;background:#0d1117;border:1px solid #30363d;color:#fff;padding:10px 12px;border-radius:8px;font-size:14px;margin-bottom:16px;outline:none;">
+                    <div style="display:flex;gap:10px;justify-content:flex-end;">
+                        <button onclick="this.closest('[style*=fixed]').remove()" style="background:#21262d;color:#94a3b8;border:1px solid #30363d;padding:9px 18px;border-radius:8px;cursor:pointer;font-size:14px;">Annuler</button>
+                        <button id="delete-confirm-btn" onclick="doDeleteServer('${serverName}',this)" style="background:#ef4444;color:#fff;border:none;padding:9px 18px;border-radius:8px;cursor:pointer;font-size:14px;font-weight:700;">Supprimer définitivement</button>
+                    </div>
+                </div>`;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', (e) => { if (e.target === modal) modal.remove(); });
+        }
+
+        async function doDeleteServer(expectedName, btn) {
+            const input = document.getElementById('delete-confirm-input');
+            if (!input || input.value.trim() !== expectedName) {
+                input.style.borderColor = '#ef4444';
+                input.focus();
+                return;
+            }
+            btn.disabled = true;
+            btn.textContent = 'Suppression…';
+            try {
+                const r = await fetch(`/api/servers/${currentServerId}`, {
+                    method: 'DELETE',
+                    headers: { 'Authorization': `Bearer ${authToken}` }
+                });
+                const d = await r.json();
+                if (d.success) {
+                    document.querySelector('[style*=fixed]')?.remove();
+                    showSuccess('Serveur supprimé');
+                    setTimeout(() => window.location.href = '/dashboard', 2000);
+                } else {
                     showError('Erreur suppression');
+                    btn.disabled = false;
+                    btn.textContent = 'Supprimer définitivement';
                 }
-            });
+            } catch (e) {
+                console.error('Erreur suppression:', e);
+                showError('Erreur suppression');
+                btn.disabled = false;
+                btn.textContent = 'Supprimer définitivement';
+            }
         }
 
         // ========== BASES DE DONNÉES ==========
@@ -5420,7 +5563,7 @@
             const chartDefaults = { responsive: true, maintainAspectRatio: false, plugins: { legend: { labels: { color: '#94a3b8', font: { size: 12, family: 'Plus Jakarta Sans' } } }, tooltip: { mode: 'index', intersect: false } }, scales: { x: { ticks: { color: '#94a3b8', maxTicksLimit: 10, font: { size: 11 } }, grid: { color: '#1e293b' } }, y: { ticks: { color: '#94a3b8', font: { size: 11 } }, grid: { color: '#1e293b' } } } };
             const cpuCtx = document.getElementById('cpuChart');
             if (cpuChartInst) cpuChartInst.destroy();
-            if (cpuCtx) cpuChartInst = new Chart(cpuCtx, { type: 'line', data: { labels, datasets: [{ label: 'CPU (%)', data: cpuData, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.12)', fill: true, tension: 0.35, pointRadius: 2, borderWidth: 2 }] }, options: { ...chartDefaults, scales: { ...chartDefaults.scales, y: { ...chartDefaults.scales.y, min: 0, max: 100, ticks: { ...chartDefaults.scales.y.ticks, callback: v => v + '%' } } } } });
+            if (cpuCtx) cpuChartInst = new Chart(cpuCtx, { type: 'line', data: { labels, datasets: [{ label: 'CPU (%)', data: cpuData, borderColor: '#FACC15', backgroundColor: 'rgba(250,204,21,0.12)', fill: true, tension: 0.35, pointRadius: 2, borderWidth: 2 }] }, options: { ...chartDefaults, scales: { ...chartDefaults.scales, y: { ...chartDefaults.scales.y, min: 0, max: 100, ticks: { ...chartDefaults.scales.y.ticks, callback: v => v + '%' } } } } });
             const ramCtx = document.getElementById('ramChart');
             if (ramChartInst) ramChartInst.destroy();
             if (ramCtx) ramChartInst = new Chart(ramCtx, { type: 'line', data: { labels, datasets: [{ label: 'RAM (MB)', data: ramData, borderColor: '#10b981', backgroundColor: 'rgba(16,185,129,0.12)', fill: true, tension: 0.35, pointRadius: 2, borderWidth: 2 }] }, options: chartDefaults });
@@ -5597,7 +5740,7 @@
             return `<div style="margin-bottom:13px;">
                 <p style="margin:0 0 5px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:#94a3b8;">${label}</p>
                 <div style="display:flex;align-items:center;gap:8px;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:10px 14px;">
-                    <i class="fas ${iconMap[icon]||'fa-key'}" style="color:#6366f1;flex-shrink:0;font-size:13px;"></i>
+                    <i class="fas ${iconMap[icon]||'fa-key'}" style="color:#FACC15;flex-shrink:0;font-size:13px;"></i>
                     <span id="${uid}" style="flex:1;font-family:monospace;font-size:13px;color:#e2e8f0;word-break:break-all;">${isPassword ? '••••••••••••' : value}</span>
                     ${eyeBtn}
                     <button onclick="navigator.clipboard.writeText('${value}');showSuccess('Copié !');" style="background:none;border:none;color:#94a3b8;cursor:pointer;padding:4px 8px;font-size:13px;" title="Copier"><i class="fas fa-copy"></i></button>
@@ -5607,6 +5750,24 @@
         window.showPanelCredentials = showPanelCredentials;
 
         // ===== T001 : DARK MODE =====
+        function shareServerStatus() {
+            const name = document.getElementById('serverName')?.textContent || 'Serveur';
+            const status = document.getElementById('statusText')?.textContent || '?';
+            const url = window.location.href;
+            const text = `🖥️ ${name} — ${status} | FLYHOST`;
+            if (navigator.share) {
+                navigator.share({ title: text, url }).catch(() => copyToClipboard(url));
+            } else {
+                copyToClipboard(url);
+            }
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text)
+                .then(() => toast('Lien copié dans le presse-papiers !', 'success'))
+                .catch(() => toast('Impossible de copier le lien.', 'error'));
+        }
+
         function toggleTheme() {
             const cur = document.documentElement.getAttribute('data-theme') || 'light';
             const next = cur === 'dark' ? 'light' : 'dark';
@@ -5646,7 +5807,7 @@
             c.innerHTML = data.reviews.map(r => `
                 <div style="background:var(--bg-secondary);border:1px solid var(--border);border-radius:14px;padding:18px;margin-bottom:12px;">
                     <div style="display:flex;align-items:center;gap:10px;margin-bottom:10px;">
-                        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#8b5cf6);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">${(r.username||'?').charAt(0).toUpperCase()}</div>
+                        <div style="width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--accent),#CA8A04);display:flex;align-items:center;justify-content:center;color:white;font-weight:700;font-size:14px;flex-shrink:0;">${(r.username||'?').charAt(0).toUpperCase()}</div>
                         <div>
                             <div style="font-weight:700;font-size:14px;">${r.username || 'Anonyme'}</div>
                             <div style="font-size:13px;color:#f59e0b;letter-spacing:1px;">${stars(r.rating)}</div>
@@ -5681,5 +5842,7 @@
             navigator.serviceWorker.register('/sw.js').catch(() => {});
         }
     </script>
+    <script src="/utils.js"></script>
+    <script src="/notifications.js"></script>
 </body>
 </html>

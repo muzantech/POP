@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
 
         * {
@@ -17,24 +18,24 @@
         }
 
         :root {
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-dim: rgba(99, 102, 241, 0.1);
-            --bg: #eef0f7;
-            --surface: rgba(255, 255, 255, 0.75);
-            --surface-strong: rgba(255, 255, 255, 0.92);
-            --border: rgba(99, 102, 241, 0.18);
-            --border-strong: rgba(99, 102, 241, 0.35);
-            --text: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
+            --accent: #FACC15;
+            --accent-light: #FDE047;
+            --accent-dim: rgba(250, 204, 21, 0.10);
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
             --green: #10b981;
             --warning: #f59e0b;
             --error: #ef4444;
-            --radius: 18px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 8px 20px -8px rgba(99, 102, 241, 0.2);
-            --shadow-hover: 0 20px 30px -12px rgba(99, 102, 241, 0.3);
+            --radius: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-hover: 0 8px 32px rgba(250,204,21,0.20);
         }
 
         body {
@@ -61,9 +62,9 @@
             opacity: 0.35;
             animation: float 25s infinite alternate ease-in-out;
         }
-        .orb1 { width: 600px; height: 600px; background: rgba(99,102,241,0.6); top: -200px; left: -100px; animation-duration: 20s; }
-        .orb2 { width: 500px; height: 500px; background: rgba(139,92,246,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
-        .orb3 { width: 400px; height: 400px; background: rgba(45,212,191,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
+        .orb1 { width: 600px; height: 600px; background: rgba(250,204,21,0.55); top: -200px; left: -100px; animation-duration: 20s; }
+        .orb2 { width: 500px; height: 500px; background: rgba(234,88,12,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
+        .orb3 { width: 400px; height: 400px; background: rgba(202,138,4,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
 
         /* ========== ANIMATIONS ========== */
         @keyframes float { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(80px,-60px) scale(1.3);} }
@@ -86,7 +87,7 @@
         .topbar {
             position: fixed;
             top: 0; width: 100%; height: 64px;
-            background: #1e1e2e;
+            background: rgba(9,9,11,0.95);
             border-top: 3px solid var(--accent);
             z-index: 90;
             display: flex; align-items: center;
@@ -123,7 +124,8 @@
             background: var(--accent);
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px;
-            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+            color: #09090B;
+            box-shadow: 0 4px 12px rgba(250,204,21,0.25);
             animation: glowPulse 3s infinite;
             flex-shrink: 0;
         }
@@ -131,9 +133,9 @@
         .topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .avatar-circle {
             width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: var(--accent);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 15px; color: white;
+            font-weight: 800; font-size: 15px; color: #09090B;
             cursor: pointer; border: 2px solid rgba(255,255,255,0.2);
             transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             flex-shrink: 0;
@@ -144,10 +146,10 @@
         .drawer {
             position: fixed; top: 0; left: 0;
             width: 300px; height: 100vh;
-            background: rgba(238,240,247,0.97);
+            background: rgba(12,12,16,0.98);
             backdrop-filter: blur(24px);
             border-right: 1px solid var(--border);
-            box-shadow: 4px 0 40px rgba(99,102,241,0.15);
+            box-shadow: 4px 0 40px rgba(250,204,21,0.15);
             z-index: 200;
             transform: translateX(-100%);
             transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
@@ -179,9 +181,9 @@
         }
         .drawer-avatar {
             width: 56px; height: 56px; border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 22px; color: white;
+            font-weight: 700; font-size: 22px; color: #09090B;
             flex-shrink: 0;
         }
         .drawer-user-info { flex: 1; min-width: 0; }
@@ -215,7 +217,7 @@
         .nav-item i { width: 20px; font-size: 16px; color: var(--accent); transition: all 0.3s ease; }
         .nav-item:hover i { transform: scale(1.2); }
         .nav-item:hover { background: var(--accent-dim); color: var(--accent); }
-        .nav-item.active { background: var(--accent); color: white; }
+        .nav-item.active { background: var(--accent); color: #09090B; }
         .nav-item.active i { color: white; }
 
         .drawer-footer { padding: 20px; border-top: 1px solid var(--border); }
@@ -464,25 +466,25 @@
             font-family: inherit;
             text-decoration: none;
         }
-        .btn-login:hover { background: white; color: var(--text); }
+        .btn-login:hover { background: var(--surface-strong); color: var(--text); }
         .btn-cta {
             padding: 8px 18px;
             border-radius: 9px;
             font-size: 14px;
             font-weight: 700;
-            color: white;
+            color: #09090B;
             background: var(--accent);
             border: none;
             cursor: pointer;
             font-family: inherit;
-            box-shadow: 0 3px 12px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 3px 12px rgba(250, 204, 21, 0.3);
             transition: all 0.2s;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .btn-cta:hover { background: #5254d4; transform: translateY(-2px); }
+        .btn-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
 
         /* Page container */
         .page {
@@ -557,10 +559,10 @@
         .admin-avatar-wrap { position: relative; flex-shrink: 0; }
         .admin-avatar {
             width: 64px; height: 64px; border-radius: 16px;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex; align-items: center; justify-content: center;
-            font-size: 26px; color: white;
-            box-shadow: 0 6px 20px rgba(99,102,241,0.3);
+            font-size: 26px; color: #09090B;
+            box-shadow: 0 6px 20px rgba(250,204,21,0.3);
         }
         .admin-online-dot {
             position: absolute; bottom: 2px; right: 2px;
@@ -586,7 +588,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 12px 14px;
-            background: white;
+            background: rgba(255,255,255,0.06);
             border-radius: 12px;
             border: 1px solid var(--border);
             transition: all 0.2s;
@@ -647,7 +649,7 @@
             padding: 10px 16px;
             border-radius: 8px;
             background: var(--accent);
-            color: white;
+            color: #09090B;
             text-decoration: none;
             font-size: 13px;
             font-weight: 600;
@@ -668,13 +670,13 @@
             padding: 14px;
             border-radius: 12px;
             border: 1px solid var(--border);
-            background: white;
+            background: rgba(255,255,255,0.06);
             font-family: inherit;
             font-size: 14px;
             margin: 15px 0;
             resize: vertical;
         }
-        .ticket-form .btn { background: var(--accent); color: white; padding: 12px 24px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
+        .ticket-form .btn { background: var(--accent); color: #09090B; padding: 12px 24px; border: none; border-radius: 10px; font-weight: 600; cursor: pointer; }
         .ticket-list {
             margin-top: 25px;
             display: flex;
@@ -707,7 +709,7 @@
         .ticket-response {
             font-size: 13px;
             padding: 10px;
-            background: white;
+            background: rgba(255,255,255,0.06);
             border-radius: 8px;
             border-left: 3px solid var(--accent);
         }
@@ -730,7 +732,7 @@
             width: 34px; height: 34px; border-radius: 8px; background: var(--surface-strong); border: 1px solid var(--border);
             display: flex; align-items: center; justify-content: center; color: var(--text-secondary); font-size: 13px; text-decoration: none; transition: all 0.2s;
         }
-        .footer-socials a:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-3px); }
+        .footer-socials a:hover { background: var(--accent); color: #09090B; border-color: var(--accent); transform: translateY(-3px); }
         .footer-col h4 { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 1.8px; color: var(--text-muted); margin-bottom: 15px; }
         .footer-col ul { list-style: none; }
         .footer-col li { margin-bottom: 10px; }
@@ -747,9 +749,9 @@
             .footer-bottom { flex-direction: column; gap: 8px; }
         }
         .toast-container{position:fixed;top:72px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
-        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:white;border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
-        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.warn{border-left-color:#f59e0b;}.toast.info{border-left-color:#6366f1;}
-        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.warn i{color:#f59e0b;}.toast.info i{color:#6366f1;}
+        .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:rgba(255,255,255,0.06);border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.1);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
+        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.warn{border-left-color:#f59e0b;}.toast.info{border-left-color:#FACC15;}
+        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.warn i{color:#f59e0b;}.toast.info i{color:#FACC15;}
         .toast.out{animation:toastOut .25s ease forwards;}
         @keyframes toastIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
         @keyframes toastOut{to{opacity:0;transform:translateX(100%);}}
@@ -927,7 +929,7 @@
                 <div class="admin-card">
                     <div class="admin-header">
                         <div class="admin-avatar-wrap">
-                            <div class="admin-avatar" style="background:linear-gradient(135deg,#8b5cf6,#ec4899);"><i class="fas fa-code"></i></div>
+                            <div class="admin-avatar" style="background:linear-gradient(135deg,#CA8A04,#ec4899);"><i class="fas fa-code"></i></div>
                             <div class="admin-online-dot"></div>
                         </div>
                         <div class="admin-info">
@@ -996,13 +998,13 @@
             <div class="ticket-form" id="ticketForm" style="display: none;">
                 <div style="position:relative;margin-bottom:12px;">
                     <label style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;"><i class="fas fa-tag" style="margin-right:5px;color:var(--accent);"></i>Titre du ticket</label>
-                    <input type="text" id="ticketTitle" placeholder="ex: Serveur inaccessible depuis ce matin" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:white;font-size:14px;color:var(--text);box-sizing:border-box;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
+                    <input type="text" id="ticketTitle" placeholder="ex: Serveur inaccessible depuis ce matin" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.06);font-size:14px;color:var(--text);box-sizing:border-box;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'">
                 </div>
                 <div style="margin-bottom:16px;">
                     <label style="display:block;font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;text-transform:uppercase;letter-spacing:.5px;"><i class="fas fa-align-left" style="margin-right:5px;color:var(--accent);"></i>Description</label>
-                    <textarea id="ticketDesc" placeholder="Décrivez votre problème avec autant de détails que possible : quand a-t-il commencé, que se passe-t-il exactement ?" rows="4" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:white;font-size:14px;color:var(--text);resize:vertical;font-family:inherit;box-sizing:border-box;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
+                    <textarea id="ticketDesc" placeholder="Décrivez votre problème avec autant de détails que possible : quand a-t-il commencé, que se passe-t-il exactement ?" rows="4" style="width:100%;padding:12px 14px;border-radius:10px;border:1px solid var(--border);background:rgba(255,255,255,0.06);font-size:14px;color:var(--text);resize:vertical;font-family:inherit;box-sizing:border-box;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--accent)'" onblur="this.style.borderColor='var(--border)'"></textarea>
                 </div>
-                <button class="btn" onclick="createTicket()" style="display:flex;align-items:center;gap:8px;padding:12px 24px;font-size:14px;font-weight:700;background:var(--accent);color:white;border:none;border-radius:10px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='#5254d4'" onmouseout="this.style.background='var(--accent)'"><i class="fas fa-paper-plane"></i> Envoyer le ticket</button>
+                <button class="btn" onclick="createTicket()" style="display:flex;align-items:center;gap:8px;padding:12px 24px;font-size:14px;font-weight:700;background:var(--accent);color:#09090B;border:none;border-radius:10px;cursor:pointer;transition:all .2s;" onmouseover="this.style.background='var(--accent-dark)'" onmouseout="this.style.background='var(--accent)'"><i class="fas fa-paper-plane"></i> Envoyer le ticket</button>
             </div>
 
             <!-- Liste des tickets existants -->
@@ -1180,5 +1182,6 @@
             }
         }
 </script>
+<script src="/notifications.js"></script>
 </body>
 </html>

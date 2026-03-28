@@ -7,23 +7,24 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
 <style>
 *{margin:0;padding:0;box-sizing:border-box;}
 :root{
-    --accent:#6366f1;--accent-light:#818cf8;--accent-dim:rgba(99,102,241,0.1);
+    --accent:#FACC15;--accent-light:#FDE047;--accent-dim:rgba(250,204,21,0.1);
     --bg:#f1f3fa;--surface:#fff;--surface2:rgba(255,255,255,0.8);
-    --border:rgba(99,102,241,0.14);--border2:rgba(99,102,241,0.28);
+    --border:rgba(250,204,21,0.14);--border2:rgba(250,204,21,0.28);
     --text:#0f172a;--text2:#334155;--text3:#64748b;
     --green:#10b981;--green-dim:rgba(16,185,129,0.1);
     --orange:#f59e0b;--orange-dim:rgba(245,158,11,0.1);
     --red:#ef4444;--red-dim:rgba(239,68,68,0.1);
     --blue:#3b82f6;--blue-dim:rgba(59,130,246,0.1);
-    --purple:#8b5cf6;--purple-dim:rgba(139,92,246,0.1);
+    --purple:#CA8A04;--purple-dim:rgba(234,88,12,0.1);
     --sidebar-w:260px;
     --topbar-h:60px;
     --radius:14px;--radius-lg:20px;
-    --shadow:0 4px 20px -4px rgba(99,102,241,0.15);
-    --shadow-lg:0 12px 40px -8px rgba(99,102,241,0.22);
+    --shadow:0 4px 20px -4px rgba(250,204,21,0.15);
+    --shadow-lg:0 12px 40px -8px rgba(250,204,21,0.22);
 }
 
 body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;line-height:1.5;overflow-x:hidden;}
@@ -31,15 +32,15 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 /* ——— ANIMATED BG ——— */
 .bg-orbs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none;}
 .orb{position:absolute;border-radius:50%;filter:blur(80px);opacity:0.25;animation:orb-float 20s infinite alternate ease-in-out;}
-.orb1{width:500px;height:500px;background:#6366f1;top:-180px;left:-100px;animation-duration:22s;}
-.orb2{width:420px;height:420px;background:#8b5cf6;bottom:-140px;right:-80px;animation-duration:26s;animation-delay:-6s;}
+.orb1{width:500px;height:500px;background:#FACC15;top:-180px;left:-100px;animation-duration:22s;}
+.orb2{width:420px;height:420px;background:#CA8A04;bottom:-140px;right:-80px;animation-duration:26s;animation-delay:-6s;}
 .orb3{width:350px;height:350px;background:#2dd4bf;top:45%;left:38%;animation-duration:18s;animation-delay:-3s;}
 @keyframes orb-float{0%{transform:translate(0,0) scale(1);}100%{transform:translate(60px,-50px) scale(1.25);}}
 
 /* ——— SCROLLBAR ——— */
 ::-webkit-scrollbar{width:6px;height:6px;}
 ::-webkit-scrollbar-track{background:transparent;}
-::-webkit-scrollbar-thumb{background:rgba(99,102,241,0.3);border-radius:3px;}
+::-webkit-scrollbar-thumb{background:rgba(250,204,21,0.3);border-radius:3px;}
 ::-webkit-scrollbar-thumb:hover{background:var(--accent);}
 
 /* ——— TOPBAR ——— */
@@ -57,10 +58,10 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0);}
 .hamburger.open span:nth-child(3){transform:translateY(-7px) rotate(-45deg);}
 .topbar-logo{display:flex;align-items:center;gap:10px;flex:1;}
-.logo-badge{width:36px;height:36px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0;box-shadow:0 0 16px rgba(99,102,241,0.45);}
+.logo-badge{width:36px;height:36px;background:var(--accent);border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff;flex-shrink:0;box-shadow:0 0 16px rgba(250,204,21,0.45);}
 .logo-name{font-weight:800;font-size:17px;color:#fff;letter-spacing:0.02em;}
 .topbar-right{display:flex;align-items:center;gap:10px;}
-.topbar-badge{padding:4px 12px;border-radius:20px;background:rgba(99,102,241,0.25);border:1px solid rgba(99,102,241,0.4);color:var(--accent-light);font-size:12px;font-weight:700;letter-spacing:0.04em;}
+.topbar-badge{padding:4px 12px;border-radius:20px;background:rgba(250,204,21,0.25);border:1px solid rgba(250,204,21,0.4);color:var(--accent-light);font-size:12px;font-weight:700;letter-spacing:0.04em;}
 .topbar-avatar{width:36px;height:36px;background:linear-gradient(135deg,var(--accent),var(--purple));border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#fff;cursor:pointer;border:2px solid rgba(255,255,255,0.15);transition:all 0.2s;flex-shrink:0;}
 .topbar-avatar:hover{transform:scale(1.1);box-shadow:0 0 16px var(--accent);}
 
@@ -72,7 +73,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
     display:flex;flex-direction:column;
     z-index:150;overflow-y:auto;overflow-x:hidden;
     transition:transform 0.3s cubic-bezier(0.4,0,0.2,1);
-    box-shadow:4px 0 24px rgba(99,102,241,0.06);
+    box-shadow:4px 0 24px rgba(250,204,21,0.06);
 }
 .sidebar-top{padding:20px 16px 12px;}
 .sidebar-user{display:flex;align-items:center;gap:12px;padding:14px;background:var(--accent-dim);border-radius:12px;border:1px solid var(--border2);}
@@ -92,7 +93,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .nav-item i{width:18px;font-size:15px;color:var(--text3);transition:all 0.2s;text-align:center;}
 .nav-item:hover{background:var(--accent-dim);color:var(--accent);border-color:var(--border);}
 .nav-item:hover i{color:var(--accent);}
-.nav-item.active{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(99,102,241,0.35);}
+.nav-item.active{background:var(--accent);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(250,204,21,0.35);}
 .nav-item.active i{color:#fff;}
 .nav-pill{margin-left:auto;background:rgba(255,255,255,0.25);color:#fff;font-size:10px;font-weight:700;padding:2px 7px;border-radius:20px;}
 .nav-item:not(.active) .nav-pill{background:var(--accent-dim);color:var(--accent);}
@@ -164,7 +165,7 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 .tab-btn{display:flex;align-items:center;gap:8px;padding:10px 18px;border-radius:10px;border:none;background:none;color:var(--text3);font-family:inherit;font-size:14px;font-weight:600;cursor:pointer;transition:all 0.2s;white-space:nowrap;flex-shrink:0;}
 .tab-btn i{font-size:13px;}
 .tab-btn:hover{background:var(--accent-dim);color:var(--accent);}
-.tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(99,102,241,0.3);}
+.tab-btn.active{background:var(--accent);color:#fff;box-shadow:0 4px 12px rgba(250,204,21,0.28);}
 
 /* ——— TAB PANES ——— */
 .tab-pane{display:none;animation:fadeUp 0.3s ease-out;}
@@ -181,10 +182,11 @@ body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(-
 
 /* ——— TABLE ——— */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:10px;border:1px solid var(--border);}
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;}
 table{width:100%;border-collapse:collapse;min-width:500px;}
 thead tr{background:var(--bg);}
 th{padding:10px 14px;text-align:left;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.05em;color:var(--text3);border-bottom:1px solid var(--border);white-space:nowrap;}
-td{padding:11px 14px;font-size:13px;color:var(--text2);border-bottom:1px solid rgba(99,102,241,0.06);}
+td{padding:11px 14px;font-size:13px;color:var(--text2);border-bottom:1px solid rgba(250,204,21,0.06);}
 tr:last-child td{border-bottom:none;}
 tbody tr{transition:background 0.15s;}
 tbody tr:hover{background:var(--accent-dim);}
@@ -211,7 +213,7 @@ select.form-control{cursor:pointer;}
 textarea.form-control{resize:vertical;min-height:80px;}
 
 /* ——— PRICING BOX ——— */
-.pricing-box{background:linear-gradient(135deg,var(--accent-dim),rgba(139,92,246,0.08));border:1px solid var(--border2);border-radius:12px;padding:16px 18px;margin:12px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
+.pricing-box{background:linear-gradient(135deg,var(--accent-dim),rgba(234,88,12,0.08));border:1px solid var(--border2);border-radius:12px;padding:16px 18px;margin:12px 0;display:flex;flex-wrap:wrap;gap:12px;align-items:center;}
 .pricing-item{display:flex;flex-direction:column;align-items:center;flex:1;min-width:80px;}
 .pricing-item .pi-val{font-size:20px;font-weight:800;color:var(--accent);}
 .pricing-item .pi-lbl{font-size:11px;color:var(--text3);margin-top:2px;}
@@ -219,8 +221,8 @@ textarea.form-control{resize:vertical;min-height:80px;}
 
 /* ——— BUTTONS ——— */
 .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 20px;border-radius:10px;border:none;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer;transition:all 0.2s;text-decoration:none;}
-.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(99,102,241,0.35);}
-.btn-primary:hover{background:#5254d4;transform:translateY(-1px);box-shadow:0 6px 20px rgba(99,102,241,0.45);}
+.btn-primary{background:var(--accent);color:#fff;box-shadow:0 4px 14px rgba(250,204,21,0.35);}
+.btn-primary:hover{background:var(--accent-light);transform:translateY(-1px);box-shadow:0 6px 20px rgba(250,204,21,0.45);}
 .btn-outline{background:transparent;color:var(--accent);border:1px solid var(--border2);}
 .btn-outline:hover{background:var(--accent-dim);}
 .btn-danger{background:var(--red-dim);color:var(--red);border:1px solid rgba(239,68,68,0.25);}
@@ -231,7 +233,7 @@ textarea.form-control{resize:vertical;min-height:80px;}
 
 /* ——— AFFILIATE BOX ——— */
 .aff-box{background:linear-gradient(135deg,#0f172a,#1e1b4b);border-radius:14px;padding:24px;text-align:center;color:#fff;position:relative;overflow:hidden;}
-.aff-box::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:rgba(99,102,241,0.2);border-radius:50%;}
+.aff-box::before{content:'';position:absolute;top:-40px;right:-40px;width:150px;height:150px;background:rgba(250,204,21,0.2);border-radius:50%;}
 .aff-code{font-family:monospace;font-size:20px;font-weight:800;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);border-radius:10px;padding:12px 20px;display:inline-block;cursor:pointer;transition:all 0.2s;letter-spacing:0.08em;color:#c7d2fe;margin:12px 0;}
 .aff-code:hover{background:rgba(255,255,255,0.18);}
 .aff-url{font-size:12px;color:rgba(165,180,252,0.7);word-break:break-all;margin:6px 0 16px;}
@@ -246,7 +248,7 @@ textarea.form-control{resize:vertical;min-height:80px;}
 .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:var(--surface);border:1px solid var(--border);box-shadow:var(--shadow-lg);min-width:280px;max-width:380px;pointer-events:all;animation:toast-in 0.35s cubic-bezier(0.34,1.56,0.64,1);font-size:14px;font-weight:600;}
 .toast.success{border-color:rgba(16,185,129,0.3);background:rgba(16,185,129,0.05);}
 .toast.error{border-color:rgba(239,68,68,0.3);background:rgba(239,68,68,0.05);}
-.toast.info{border-color:rgba(99,102,241,0.3);background:var(--accent-dim);}
+.toast.info{border-color:rgba(250,204,21,0.3);background:var(--accent-dim);}
 .toast i{font-size:16px;flex-shrink:0;}
 .toast.success i{color:var(--green);}
 .toast.error i{color:var(--red);}
@@ -303,7 +305,7 @@ textarea.form-control{resize:vertical;min-height:80px;}
 @media(max-width:500px){.plan-cards{grid-template-columns:repeat(2,1fr);}}
 .plan-card{padding:14px;border-radius:11px;border:2px solid var(--border);background:var(--bg);cursor:pointer;transition:all 0.2s;text-align:center;}
 .plan-card:hover{border-color:var(--accent-light);background:var(--accent-dim);}
-.plan-card.selected{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 0 3px rgba(99,102,241,0.15);}
+.plan-card.selected{border-color:var(--accent);background:var(--accent-dim);box-shadow:0 0 0 3px rgba(250,204,21,0.15);}
 .plan-card .pn{font-size:13px;font-weight:800;color:var(--text);margin-bottom:4px;}
 .plan-card .pp{font-size:11px;color:var(--text3);}
 
@@ -312,6 +314,41 @@ textarea.form-control{resize:vertical;min-height:80px;}
 .qty-btn{width:38px;height:38px;border:none;background:var(--bg);cursor:pointer;font-size:18px;color:var(--accent);display:flex;align-items:center;justify-content:center;transition:background 0.2s;}
 .qty-btn:hover{background:var(--accent-dim);}
 .qty-input{width:70px;height:38px;border:none;border-left:1px solid var(--border2);border-right:1px solid var(--border2);text-align:center;font-family:inherit;font-size:15px;font-weight:700;color:var(--text);background:var(--surface);outline:none;}
+
+/* ——— RESPONSIVE ADDITIONS ——— */
+/* Corrige sidebar width sur mobile (768px) */
+@media(max-width:768px){
+    .sidebar{width:min(260px,82vw);}
+}
+
+/* Stats en 1 colonne + padding réduit (480px) */
+@media(max-width:480px){
+    .stats-row{grid-template-columns:1fr !important;}
+    .stats-grid,[class*="stats"]{grid-template-columns:1fr !important;}
+    .main{padding:calc(var(--topbar-h) + 12px) 12px 20px;}
+    .hero{padding:14px 12px;}
+    .hero-stats{grid-template-columns:1fr !important;}
+    .grid2,.grid3{grid-template-columns:1fr !important;}
+    .stat-card{padding:14px 12px;}
+    .card{padding:14px 12px;}
+    .hero-name{font-size:18px;}
+    .section-hd h2{font-size:14px;}
+}
+
+/* Micro breakpoint 360px */
+@media(max-width:360px){
+    .topbar{padding:0 10px;gap:8px;}
+    .logo-name{font-size:14px;}
+    .topbar-avatar{width:30px;height:30px;font-size:12px;}
+    .main{padding:calc(var(--topbar-h) + 8px) 8px 16px;}
+    .hero-name{font-size:16px;}
+    .hero-sub{font-size:12px;}
+    .stat-value{font-size:18px;}
+    .btn{padding:8px 12px;font-size:12px;}
+    .ob-step-label{font-size:9px;}
+    .card{padding:10px 8px;}
+    .plan-cards{grid-template-columns:1fr 1fr;}
+}
 </style>
 </head>
 <body>
@@ -461,7 +498,7 @@ textarea.form-control{resize:vertical;min-height:80px;}
             <div class="stat-label">Clients actifs</div>
             <div class="stat-value" id="sc-active">0</div>
         </div>
-        <div class="stat-card" style="--c:#8b5cf6;--ic:rgba(139,92,246,0.1)">
+        <div class="stat-card" style="--c:#CA8A04;--ic:rgba(234,88,12,0.1)">
             <div class="stat-icon"><i class="fas fa-server"></i></div>
             <div class="stat-label">Serveurs gérés</div>
             <div class="stat-value" id="sc-servers">0</div>
@@ -489,6 +526,43 @@ textarea.form-control{resize:vertical;min-height:80px;}
 
     <!-- ===== DASHBOARD ===== -->
     <div class="tab-pane active" id="pane-dashboard">
+
+        <!-- GRAPHIQUE REVENUS MENSUEL -->
+        <div class="card" style="margin-bottom:18px;">
+            <div class="card-hd">
+                <h3><i class="fas fa-chart-area"></i> Évolution des revenus (6 mois)</h3>
+                <div style="display:flex;gap:6px;">
+                    <div style="font-size:12px;color:var(--text3);display:flex;align-items:center;gap:6px;">
+                        <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--accent);"></span> Commissions
+                    </div>
+                </div>
+            </div>
+            <canvas id="revenueChart" height="100"></canvas>
+        </div>
+
+        <!-- RÉSUMÉ COMMISSIONS -->
+        <div class="card" style="margin-bottom:18px;">
+            <div class="card-hd"><h3><i class="fas fa-calculator"></i> Résumé commissions</h3></div>
+            <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;" id="commSummary">
+                <div style="background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--border);text-align:center;">
+                    <div style="font-size:22px;font-weight:800;color:var(--green);" id="commToday">—</div>
+                    <div style="font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;font-weight:700;">Aujourd'hui</div>
+                </div>
+                <div style="background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--border);text-align:center;">
+                    <div style="font-size:22px;font-weight:800;color:var(--accent);" id="commWeek">—</div>
+                    <div style="font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;font-weight:700;">Cette semaine</div>
+                </div>
+                <div style="background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--border);text-align:center;">
+                    <div style="font-size:22px;font-weight:800;color:var(--orange);" id="commMonth">—</div>
+                    <div style="font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;font-weight:700;">Ce mois</div>
+                </div>
+                <div style="background:var(--bg);border-radius:12px;padding:16px;border:1px solid var(--border);text-align:center;">
+                    <div style="font-size:22px;font-weight:800;color:var(--blue);" id="commTotal2">—</div>
+                    <div style="font-size:11px;color:var(--text3);margin-top:4px;text-transform:uppercase;font-weight:700;">Total</div>
+                </div>
+            </div>
+        </div>
+
         <div class="grid2">
             <div class="card">
                 <div class="card-hd"><h3><i class="fas fa-bolt"></i> Dernières commissions</h3></div>
@@ -698,7 +772,7 @@ textarea.form-control{resize:vertical;min-height:80px;}
 
     <!-- ===== AFFILIATION ===== -->
     <div class="tab-pane" id="pane-affiliate">
-        <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(99,102,241,0.12),rgba(139,92,246,0.08));border:1px solid var(--accent-dim);">
+        <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(250,204,21,0.12),rgba(234,88,12,0.08));border:1px solid var(--accent-dim);">
             <div class="card-hd" style="margin-bottom:16px;"><h3><i class="fas fa-store" style="color:var(--accent)"></i> Ma boutique Marketplace</h3></div>
             <p style="font-size:14px;color:var(--text3);margin-bottom:16px;">Partagez ce lien avec vos clients. Ils pourront voir et acheter vos produits sans compte, et devront s'inscrire pour finaliser l'achat.</p>
             <div style="display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.2);border:1px solid var(--accent-dim);border-radius:12px;padding:12px 16px;margin-bottom:16px;flex-wrap:wrap;">
@@ -819,10 +893,21 @@ textarea.form-control{resize:vertical;min-height:80px;}
             </div>
             <canvas id="resellerRevenueChart" height="90"></canvas>
         </div>
-        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;">
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px;margin-bottom:16px;">
             <div class="card" style="text-align:center;padding:14px;"><div style="font-size:24px;font-weight:800;color:var(--accent);" id="rc-stat-total">—</div><div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;">Total XOF</div></div>
             <div class="card" style="text-align:center;padding:14px;"><div style="font-size:24px;font-weight:800;color:var(--green);" id="rc-stat-count">—</div><div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;">Transactions</div></div>
             <div class="card" style="text-align:center;padding:14px;"><div style="font-size:24px;font-weight:800;color:var(--orange);" id="rc-stat-avg">—</div><div style="font-size:11px;color:rgba(255,255,255,.5);margin-top:4px;">Moy/jour</div></div>
+        </div>
+        <!-- Extra charts row -->
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+            <div class="card" style="padding:16px;">
+                <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px;"><i class="fas fa-users"></i> Évolution clients (30j)</div>
+                <canvas id="clientGrowthChart" height="120"></canvas>
+            </div>
+            <div class="card" style="padding:16px;">
+                <div style="font-size:13px;font-weight:700;color:rgba(255,255,255,.6);margin-bottom:12px;"><i class="fas fa-pie-chart"></i> Répartition plans</div>
+                <canvas id="planDonutChart" height="120"></canvas>
+            </div>
         </div>
     </div>
 
@@ -949,7 +1034,7 @@ function switchTab(name) {
     if (nav) nav.classList.add('active');
     if (window.innerWidth <= 768) closeSidebar();
     if (name === 'tickets') loadTickets();
-    else if (name === 'revenue') loadResellerChart(30);
+    else if (name === 'revenue') { loadResellerChart(30); buildSecondaryCharts(); }
     else if (name === 'templates') loadTemplates();
 }
 
@@ -963,6 +1048,73 @@ function loadAllTabs() {
     loadPromoCodes();
     loadWithdrawals();
     loadAffiliateInfo();
+    buildDashboardChart();
+    buildCommSummary();
+}
+
+/* ——— GRAPHIQUE REVENUS DASHBOARD ——— */
+let _dashChartInst = null;
+async function buildDashboardChart() {
+    try {
+        const res = await fetch('/api/reseller/revenue-chart?days=180', { headers:{Authorization:`Bearer ${token}`} });
+        const data = await res.json();
+        if (!data.success) return;
+        // Regrouper par mois
+        const byMonth = {};
+        (data.data || []).forEach(row => {
+            const m = (row.date || '').slice(0, 7);
+            byMonth[m] = (byMonth[m] || 0) + (row.revenue || row.amount || 0);
+        });
+        const labels = Object.keys(byMonth).sort().slice(-6).map(m => {
+            const [y, mo] = m.split('-');
+            return new Date(y, parseInt(mo)-1, 1).toLocaleDateString('fr-FR', { month:'short', year:'2-digit' });
+        });
+        const values = Object.keys(byMonth).sort().slice(-6).map(m => byMonth[m]);
+        const ctx = document.getElementById('revenueChart');
+        if (!ctx) return;
+        if (_dashChartInst) _dashChartInst.destroy();
+        _dashChartInst = new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels,
+                datasets: [{
+                    label: 'Commissions (XOF)',
+                    data: values,
+                    backgroundColor: 'rgba(250,204,21,0.25)',
+                    borderColor: '#FACC15',
+                    borderWidth: 2,
+                    borderRadius: 8,
+                    borderSkipped: false
+                }]
+            },
+            options: {
+                responsive: true,
+                plugins: { legend: { display: false } },
+                scales: {
+                    x: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#52525B' } },
+                    y: { grid: { color: 'rgba(255,255,255,0.04)' }, ticks: { color: '#52525B' } }
+                }
+            }
+        });
+    } catch(_) {}
+}
+
+/* ——— RÉSUMÉ COMMISSIONS ——— */
+function buildCommSummary() {
+    const p = resellerProfile;
+    const comms = p?.recent_commissions || [];
+    const now = new Date();
+    const todayStr = now.toISOString().slice(0,10);
+    const weekAgo = new Date(now - 7*24*3600*1000).toISOString().slice(0,10);
+    const monthAgo = new Date(now.getFullYear(), now.getMonth(), 1).toISOString().slice(0,10);
+    const today = comms.filter(c => (c.created_at||'').slice(0,10) === todayStr).reduce((s,c) => s+(c.amount||0), 0);
+    const week = comms.filter(c => (c.created_at||'').slice(0,10) >= weekAgo).reduce((s,c) => s+(c.amount||0), 0);
+    const month = comms.filter(c => (c.created_at||'').slice(0,10) >= monthAgo).reduce((s,c) => s+(c.amount||0), 0);
+    const total = p?.total_earned || 0;
+    document.getElementById('commToday').textContent = today.toFixed(2) + ' XOF';
+    document.getElementById('commWeek').textContent = week.toFixed(2) + ' XOF';
+    document.getElementById('commMonth').textContent = month.toFixed(2) + ' XOF';
+    document.getElementById('commTotal2').textContent = parseFloat(total).toFixed(2) + ' XOF';
 }
 
 /* ——— DASHBOARD ——— */
@@ -1400,7 +1552,7 @@ async function loadTicketThread(id) {
         thread.innerHTML = (d.replies || []).map(rep => `
             <div style="display:flex;gap:10px;${rep.is_admin?'flex-direction:row-reverse;':''}">
                 <div style="width:34px;height:34px;border-radius:50%;background:${rep.is_admin?'var(--accent)':'rgba(255,255,255,.1)'};display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700;flex-shrink:0;">${rep.is_admin?'A':'U'}</div>
-                <div style="max-width:70%;background:${rep.is_admin?'rgba(99,102,241,.15)':'rgba(255,255,255,.06)'};border-radius:10px;padding:10px 14px;">
+                <div style="max-width:70%;background:${rep.is_admin?'rgba(250,204,21,.15)':'rgba(255,255,255,.06)'};border-radius:10px;padding:10px 14px;">
                     <div style="font-size:11px;color:rgba(255,255,255,.4);margin-bottom:4px;">${rep.sender_name||'Utilisateur'} · ${timeAgo(rep.created_at)}</div>
                     <div style="font-size:13px;">${rep.message}</div>
                 </div>
@@ -1449,10 +1601,66 @@ async function loadResellerChart(days) {
         if (resellerChartInstance) resellerChartInstance.destroy();
         resellerChartInstance = new Chart(ctx, {
             type: 'bar',
-            data: { labels: d.chart.map(c=>c.day), datasets: [{ label:'Revenus (XOF)', data: d.chart.map(c=>c.revenue||0), backgroundColor:'rgba(99,102,241,0.5)', borderColor:'#6366f1', borderWidth:2, borderRadius:4 }] },
+            data: { labels: d.chart.map(c=>c.day), datasets: [{ label:'Revenus (XOF)', data: d.chart.map(c=>c.revenue||0), backgroundColor:'rgba(250,204,21,0.5)', borderColor:'#FACC15', borderWidth:2, borderRadius:4 }] },
             options: { responsive:true, plugins:{legend:{display:false}}, scales:{ x:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#94a3b8',maxTicksLimit:10}}, y:{grid:{color:'rgba(255,255,255,0.05)'},ticks:{color:'#94a3b8'}} } }
         });
     } catch(e) { toast('Erreur réseau','error'); }
+}
+
+/* ——— SECONDARY CHARTS ——— */
+let clientChartInstance = null, planChartInstance = null;
+async function buildSecondaryCharts() {
+    try {
+        // Client growth — use clients list, count by join date
+        const r = await fetch('/api/reseller/clients?limit=200', { headers: { Authorization: `Bearer ${token}` } });
+        const d = await r.json();
+        const clients = d.clients || d.data || [];
+        // Build last 30 days daily count
+        const dayCounts = {};
+        const today = new Date(); today.setHours(0,0,0,0);
+        for (let i = 29; i >= 0; i--) {
+            const dd = new Date(today); dd.setDate(dd.getDate() - i);
+            dayCounts[dd.toISOString().slice(0,10)] = 0;
+        }
+        clients.forEach(c => {
+            const k = (c.created_at || c.joined_at || '').slice(0,10);
+            if (k in dayCounts) dayCounts[k]++;
+        });
+        const keys = Object.keys(dayCounts);
+        const vals = keys.map(k => dayCounts[k]);
+        // Cumulative
+        let cum = 0;
+        const cumVals = vals.map(v => { cum += v; return cum; });
+
+        const ctx1 = document.getElementById('clientGrowthChart');
+        if (ctx1) {
+            if (clientChartInstance) clientChartInstance.destroy();
+            clientChartInstance = new Chart(ctx1, {
+                type: 'line',
+                data: { labels: keys.map(k => k.slice(5)), datasets: [{ label:'Clients cumulés', data: cumVals, borderColor:'#FACC15', backgroundColor:'rgba(250,204,21,0.1)', fill:true, tension:0.4, pointRadius:0, borderWidth:2 }] },
+                options: { responsive:true, plugins:{legend:{display:false}}, scales:{ x:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',maxTicksLimit:6,font:{size:10}}}, y:{grid:{color:'rgba(255,255,255,.04)'},ticks:{color:'#64748b',font:{size:10}}} } }
+            });
+        }
+
+        // Plan donut from clients list
+        const planCounts = { '1gb':0,'2gb':0,'4gb':0,'8gb':0,'unlimited':0,'autre':0 };
+        clients.forEach(c => {
+            const p = (c.plan || c.server_plan || '').toLowerCase().replace(/[^a-z0-9]/g,'');
+            if (planCounts[p] !== undefined) planCounts[p]++;
+            else planCounts['autre']++;
+        });
+        const planLabels = ['1GB','2GB','4GB','8GB','Unlimited','Autre'];
+        const planData = [planCounts['1gb'],planCounts['2gb'],planCounts['4gb'],planCounts['8gb'],planCounts['unlimited'],planCounts['autre']];
+        const ctx2 = document.getElementById('planDonutChart');
+        if (ctx2) {
+            if (planChartInstance) planChartInstance.destroy();
+            planChartInstance = new Chart(ctx2, {
+                type: 'doughnut',
+                data: { labels: planLabels, datasets: [{ data: planData, backgroundColor:['#FACC15','#f59e0b','#10b981','#3b82f6','#8b5cf6','#64748b'], borderWidth:0, hoverOffset:4 }] },
+                options: { responsive:true, cutout:'65%', plugins:{ legend:{ position:'right', labels:{ color:'#94a3b8', font:{size:11}, boxWidth:10, padding:8 } } } }
+            });
+        }
+    } catch(e) { /* charts non critiques */ }
 }
 
 /* ——— CUSTOM TEMPLATES ——— */
@@ -1464,7 +1672,7 @@ async function loadTemplates() {
         if (!d.templates?.length) { el.innerHTML = '<div style="text-align:center;color:rgba(255,255,255,.3);padding:24px;">Aucun template créé</div>'; return; }
         el.innerHTML = `<div style="display:grid;gap:10px;">${d.templates.map(t => `
             <div style="display:flex;align-items:center;gap:14px;padding:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:10px;">
-                <div style="width:38px;height:38px;background:rgba(99,102,241,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:16px;flex-shrink:0;"><i class="fas fa-gamepad"></i></div>
+                <div style="width:38px;height:38px;background:rgba(250,204,21,.15);border-radius:9px;display:flex;align-items:center;justify-content:center;color:var(--accent);font-size:16px;flex-shrink:0;"><i class="fas fa-gamepad"></i></div>
                 <div style="flex:1;">
                     <div style="font-weight:700;font-size:14px;">${t.name}</div>
                     <div style="font-size:12px;color:rgba(255,255,255,.4);margin-top:2px;">${t.game} · ${t.ram_mb}MB RAM · ${t.disk_mb}MB Disque${t.description ? ' · ' + t.description : ''}</div>
@@ -1502,6 +1710,8 @@ async function deleteTemplate(id) {
 }
 
 </script>
+<script src="/utils.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/notifications.js"></script>
 </body>
 </html>

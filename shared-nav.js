@@ -189,6 +189,13 @@ async function loadUser(){
         const d=await r.json();
         if(!d.success){ window.location.href='/login'; return; }
         userData=d.user;
+        // Sync thème depuis le compte (priorité sur localStorage)
+        if(userData.theme && userData.theme !== (localStorage.getItem('fh_theme')||'dark')){
+            localStorage.setItem('fh_theme', userData.theme);
+            document.documentElement.setAttribute('data-theme', userData.theme);
+            const icon=document.getElementById('fhThemeIcon');
+            if(icon) icon.className=userData.theme==='dark'?'fas fa-sun':'fas fa-moon';
+        }
         updateUserUI();
         updateRoleNav(userData.role);
         checkLowCoins(userData.coins||0);
@@ -297,8 +304,16 @@ async function refreshNotifCount(){
 function updateNotifBadge(n){
     const b=document.getElementById('fhNotifBadge');
     if(!b) return;
-    if(n>0){ b.style.display='flex'; b.textContent=n>9?'9+':n; }
-    else { b.style.display='none'; }
+    const prev = parseInt(b.dataset.prev||'0');
+    if(n>0){
+        b.style.display='flex'; b.textContent=n>9?'9+':n;
+        // Shake la cloche si nouvelles notifs
+        if(n > prev){
+            const btn=document.getElementById('fhNotifBtn');
+            if(btn){ btn.classList.remove('bell-shake'); void btn.offsetWidth; btn.classList.add('bell-shake'); }
+        }
+    } else { b.style.display='none'; }
+    b.dataset.prev = n;
 }
 
 /* ---- Search ---- */
@@ -358,12 +373,15 @@ window.FHNav={
         if(notifOpen) loadNotifs();
     },
     toggleTheme(){
-        const cur=document.documentElement.getAttribute('data-theme')||'light';
+        const cur=document.documentElement.getAttribute('data-theme')||'dark';
         const nxt=cur==='dark'?'light':'dark';
         document.documentElement.setAttribute('data-theme',nxt);
         localStorage.setItem('fh_theme',nxt);
         const icon=document.getElementById('fhThemeIcon');
         if(icon) icon.className=nxt==='dark'?'fas fa-sun':'fas fa-moon';
+        // Sync avec le compte
+        const token=getToken();
+        if(token) fetch('/api/user/theme',{method:'PUT',headers:{'Authorization':'Bearer '+token,'Content-Type':'application/json'},body:JSON.stringify({theme:nxt})}).catch(()=>{});
     },
     markAllRead: async function(){
         const token=getToken();

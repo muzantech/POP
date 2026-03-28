@@ -8,6 +8,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
     <style>
 
@@ -18,24 +19,24 @@
         }
 
         :root {
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-dim: rgba(99, 102, 241, 0.1);
-            --bg: #eef0f7;
-            --surface: rgba(255, 255, 255, 0.75);
-            --surface-strong: rgba(255, 255, 255, 0.92);
-            --border: rgba(99, 102, 241, 0.18);
-            --border-strong: rgba(99, 102, 241, 0.35);
-            --text: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
+            --accent: #FACC15;
+            --accent-light: #FDE047;
+            --accent-dim: rgba(250, 204, 21, 0.10);
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
             --green: #10b981;
             --warning: #f59e0b;
             --error: #ef4444;
-            --radius: 18px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 8px 20px -8px rgba(99, 102, 241, 0.2);
-            --shadow-hover: 0 20px 30px -12px rgba(99, 102, 241, 0.3);
+            --radius: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-hover: 0 8px 32px rgba(250,204,21,0.20);
         }
 
         body {
@@ -62,9 +63,9 @@
             opacity: 0.35;
             animation: float 25s infinite alternate ease-in-out;
         }
-        .orb1 { width: 600px; height: 600px; background: rgba(99,102,241,0.6); top: -200px; left: -100px; animation-duration: 20s; }
-        .orb2 { width: 500px; height: 500px; background: rgba(139,92,246,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
-        .orb3 { width: 400px; height: 400px; background: rgba(45,212,191,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
+        .orb1 { width: 600px; height: 600px; background: rgba(250,204,21,0.55); top: -200px; left: -100px; animation-duration: 20s; }
+        .orb2 { width: 500px; height: 500px; background: rgba(234,88,12,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
+        .orb3 { width: 400px; height: 400px; background: rgba(202,138,4,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
 
         /* ========== ANIMATIONS ========== */
         @keyframes float { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(80px,-60px) scale(1.3);} }
@@ -87,7 +88,7 @@
         .topbar {
             position: fixed;
             top: 0; width: 100%; height: 64px;
-            background: #1e1e2e;
+            background: rgba(9,9,11,0.95);
             border-top: 3px solid var(--accent);
             z-index: 90;
             display: flex; align-items: center;
@@ -124,7 +125,8 @@
             background: var(--accent);
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px;
-            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+            color: #09090B;
+            box-shadow: 0 4px 12px rgba(250,204,21,0.25);
             animation: glowPulse 3s infinite;
             flex-shrink: 0;
         }
@@ -132,9 +134,9 @@
         .topbar-right { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
         .avatar-circle {
             width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: var(--accent);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 15px; color: white;
+            font-weight: 800; font-size: 15px; color: #09090B;
             cursor: pointer; border: 2px solid rgba(255,255,255,0.2);
             transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             flex-shrink: 0;
@@ -145,10 +147,10 @@
         .drawer {
             position: fixed; top: 0; left: 0;
             width: 300px; height: 100vh;
-            background: rgba(238,240,247,0.97);
+            background: rgba(12,12,16,0.98);
             backdrop-filter: blur(24px);
             border-right: 1px solid var(--border);
-            box-shadow: 4px 0 40px rgba(99,102,241,0.15);
+            box-shadow: 4px 0 40px rgba(250,204,21,0.15);
             z-index: 200;
             transform: translateX(-100%);
             transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
@@ -180,9 +182,9 @@
         }
         .drawer-avatar {
             width: 56px; height: 56px; border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 22px; color: white;
+            font-weight: 700; font-size: 22px; color: #09090B;
             flex-shrink: 0;
         }
         .drawer-user-info { flex: 1; min-width: 0; }
@@ -216,7 +218,7 @@
         .nav-item i { width: 20px; font-size: 16px; color: var(--accent); transition: all 0.3s ease; }
         .nav-item:hover i { transform: scale(1.2); }
         .nav-item:hover { background: var(--accent-dim); color: var(--accent); }
-        .nav-item.active { background: var(--accent); color: white; }
+        .nav-item.active { background: var(--accent); color: #09090B; }
         .nav-item.active i { color: white; }
 
         .drawer-footer { padding: 20px; border-top: 1px solid var(--border); }
@@ -465,25 +467,25 @@
             font-family: inherit;
             text-decoration: none;
         }
-        .btn-login:hover { background: white; color: var(--text); }
+        .btn-login:hover { background: var(--surface-strong); color: var(--text); }
         .btn-cta {
             padding: 8px 18px;
             border-radius: 9px;
             font-size: 14px;
             font-weight: 700;
-            color: white;
+            color: #09090B;
             background: var(--accent);
             border: none;
             cursor: pointer;
             font-family: inherit;
-            box-shadow: 0 3px 12px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 3px 12px rgba(250, 204, 21, 0.3);
             transition: all 0.2s;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .btn-cta:hover { background: #5254d4; transform: translateY(-2px); }
+        .btn-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
 
         /* Page container */
         .page {
@@ -593,8 +595,8 @@
 
         /* API Key Display */
         .api-key-container {
-            background: #1e1e2e;
-            border: 1px solid rgba(99,102,241,0.3);
+            background: rgba(9,9,11,0.95);
+            border: 1px solid rgba(250,204,21,0.3);
             border-radius: var(--radius);
             padding: 20px 22px;
             margin: 16px 0;
@@ -686,12 +688,12 @@
         }
         .btn-primary {
             background: var(--accent);
-            color: white;
-            box-shadow: 0 3px 12px rgba(99, 102, 241, 0.3);
+            color: #09090B;
+            box-shadow: 0 3px 12px rgba(250, 204, 21, 0.3);
         }
-        .btn-primary:hover { background: #5254d4; transform: translateY(-2px); }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-2px); }
         .btn-outline {
-            background: white;
+            background: rgba(255,255,255,0.06);
             border: 1px solid var(--border-strong);
             color: var(--text-secondary);
         }
@@ -749,7 +751,7 @@
             margin: 16px 0 24px;
         }
         .endpoint {
-            background: white;
+            background: rgba(255,255,255,0.06);
             border: 1px solid var(--border);
             border-radius: var(--radius);
             padding: 20px;
@@ -802,7 +804,7 @@
         }
 
         .code-block {
-            background: #1e1e2f;
+            background: rgba(9,9,11,0.95);
             border-radius: 12px;
             padding: 16px;
             margin: 16px 0;
@@ -830,7 +832,7 @@
             cursor: pointer;
             transition: all 0.2s;
         }
-        .copy-code-btn:hover { background: var(--accent); color: white; }
+        .copy-code-btn:hover { background: var(--accent); color: #09090B; }
 
         .lang-tabs {
             display: flex;
@@ -850,14 +852,14 @@
         }
         .lang-tab.active {
             background: var(--accent);
-            color: white;
+            color: #09090B;
             border-color: var(--accent);
         }
         .lang-content { display: none; }
         .lang-content.active { display: block; }
 
         .info-box {
-            background: rgba(99, 102, 241, 0.05);
+            background: rgba(250, 204, 21, 0.05);
             border: 1px solid var(--border);
             border-radius: 12px;
             padding: 16px 20px;
@@ -1219,7 +1221,7 @@ r = requests.get('https://flihost.site/api/v1/me', headers=headers)</code></pre>
                     <div style="font-family:'Courier New',monospace;font-size:12px;font-weight:700;color:#fbbf24;margin-bottom:4px;">DAILY_LIMIT_REACHED</div>
                     <div style="font-size:13px;color:var(--text-secondary);">Limite de taux journalière atteinte</div>
                 </div>
-                <div style="padding:14px 16px;background:rgba(99,102,241,0.07);border:1px solid rgba(99,102,241,0.15);border-radius:12px;">
+                <div style="padding:14px 16px;background:rgba(250,204,21,0.07);border:1px solid rgba(250,204,21,0.15);border-radius:12px;">
                     <div style="font-family:'Courier New',monospace;font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">Format réponse</div>
                     <div style="font-size:13px;color:var(--text-secondary);font-family:'Courier New',monospace;">{"success": false, "error": "CODE"}</div>
                 </div>
@@ -1232,6 +1234,7 @@ r = requests.get('https://flihost.site/api/v1/me', headers=headers)</code></pre>
         (function() {
             // ---------- ÉTAT ----------
             const token = localStorage.getItem('flyhost_token');
+            if (!token) { window.location.href = '/login'; }
             let currentUser = null;
             let fullApiKey = '';
             let masked = true;
@@ -1466,5 +1469,6 @@ r = requests.get('https://flihost.site/api/v1/me', headers=headers)</code></pre>
             }
         }
 </script>
+<script src="/notifications.js"></script>
 </body>
 </html>

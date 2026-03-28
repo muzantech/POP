@@ -1,11 +1,11 @@
 {
   "name": "FLYHOST",
   "short_name": "FlyHost",
-  "description": "Hébergez vos serveurs gratuitement avec des coins",
+  "description": "H\u00c3\u00a9bergez vos serveurs gratuitement avec des coins",
   "start_url": "/dashboard",
   "display": "standalone",
-  "background_color": "#eef0f7",
-  "theme_color": "#6366f1",
+  "background_color": "#09090B",
+  "theme_color": "#FACC15",
   "orientation": "any",
   "icons": [
     {
@@ -22,8 +22,35 @@
     }
   ],
   "shortcuts": [
-    { "name": "Dashboard", "url": "/dashboard", "icons": [{ "src": "/manifest.json", "sizes": "96x96" }] },
-    { "name": "Déployer", "url": "/deploy", "icons": [{ "src": "/manifest.json", "sizes": "96x96" }] },
-    { "name": "Forum", "url": "/forum", "icons": [{ "src": "/manifest.json", "sizes": "96x96" }] }
+    {
+      "name": "Dashboard",
+      "url": "/dashboard",
+      "icons": [
+        {
+          "src": "/manifest.json",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "D\u00c3\u00a9ployer",
+      "url": "/deploy",
+      "icons": [
+        {
+          "src": "/manifest.json",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "Forum",
+      "url": "/forum",
+      "icons": [
+        {
+          "src": "/manifest.json",
+          "sizes": "96x96"
+        }
+      ]
+    }
   ]
 }

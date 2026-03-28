@@ -1,32 +1,33 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="dark">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLYHOST — Panel Super Admin</title>
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
         *{margin:0;padding:0;box-sizing:border-box;}
         :root{
-            --accent:#6366f1;--accent-light:#818cf8;--accent-dim:rgba(99,102,241,0.1);
+            --accent:#FACC15;--accent-light:#FDE047;--accent-dim:rgba(250,204,21,0.1);
             --bg:#eef0f7;--surface:rgba(255,255,255,0.85);--surface-strong:rgba(255,255,255,0.95);
-            --border:rgba(99,102,241,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;
+            --border:rgba(250,204,21,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;
             --green:#10b981;--warning:#f59e0b;--error:#ef4444;--radius:16px;
-            --shadow:0 4px 20px rgba(99,102,241,0.12);
+            --shadow:0 4px 20px rgba(250,204,21,0.12);
         }
-        [data-theme="light"]{--bg:#eef0f7;--surface:rgba(255,255,255,0.85);--surface-strong:rgba(255,255,255,0.95);--border:rgba(99,102,241,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;}
-        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.9);--surface-strong:rgba(30,37,48,0.95);--border:rgba(99,102,241,0.25);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e;}
+        [data-theme="light"]{--bg:#eef0f7;--surface:rgba(255,255,255,0.85);--surface-strong:rgba(255,255,255,0.95);--border:rgba(250,204,21,0.18);--text:#0f172a;--text-secondary:#334155;--text-muted:#64748b;}
+        [data-theme="dark"]{--bg:#0d1117;--surface:rgba(22,27,34,0.9);--surface-strong:rgba(30,37,48,0.95);--border:rgba(250,204,21,0.25);--text:#f0f6fc;--text-secondary:#c9d1d9;--text-muted:#8b949e;}
         body{font-family:'Plus Jakarta Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;transition:background 0.3s,color 0.3s;}
         ::-webkit-scrollbar{width:6px;height:6px;}
         ::-webkit-scrollbar-track{background:var(--accent-dim);}
         ::-webkit-scrollbar-thumb{background:var(--accent);border-radius:4px;}
 
         /* TOPBAR */
-        .topbar{position:fixed;top:0;width:100%;height:60px;background:#1e1e2e;border-bottom:2px solid var(--accent);z-index:100;display:flex;align-items:center;padding:0 20px;gap:14px;}
+        .topbar{position:fixed;top:0;width:100%;height:60px;background:rgba(9,9,11,0.95);border-bottom:2px solid var(--accent);z-index:100;display:flex;align-items:center;padding:0 20px;gap:14px;}
         .logo-mark{width:36px;height:36px;border-radius:9px;background:var(--accent);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:white;flex-shrink:0;}
         .logo-text{font-weight:800;font-size:16px;color:white;}
         .topbar-badge{background:rgba(239,68,68,0.2);border:1px solid rgba(239,68,68,0.4);color:#ef4444;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;margin-left:4px;}
@@ -43,7 +44,7 @@
         .sidebar-section{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--text-muted);margin:16px 0 6px 8px;}
         .sidebar-item{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:var(--text-secondary);font-size:13px;font-weight:600;cursor:pointer;margin-bottom:2px;transition:all 0.2s;border:none;background:none;width:100%;text-align:left;font-family:inherit;}
         .sidebar-item i{width:16px;text-align:center;color:var(--accent);font-size:14px;}
-        .sidebar-item:hover,.sidebar-item.active{background:var(--accent);color:white;}
+        .sidebar-item:hover,.sidebar-item.active{background:var(--accent);color:#09090B;}
         .sidebar-item.active i,.sidebar-item:hover i{color:white;}
 
         /* MAIN */
@@ -84,8 +85,8 @@
 
         /* BUTTONS */
         .btn{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:inherit;transition:all 0.2s;white-space:nowrap;}
-        .btn-primary{background:var(--accent);color:white;}
-        .btn-primary:hover{background:#5254d4;}
+        .btn-primary{background:var(--accent);color:#09090B;}
+        .btn-primary:hover{background:var(--accent-light);}
         .btn-success{background:rgba(16,185,129,0.1);color:var(--green);border:1px solid rgba(16,185,129,0.3);}
         .btn-success:hover{background:rgba(16,185,129,0.2);}
         .btn-danger{background:rgba(239,68,68,0.1);color:var(--error);border:1px solid rgba(239,68,68,0.3);}
@@ -157,11 +158,56 @@
         }
         .toast-container{position:fixed;top:72px;right:20px;z-index:9999;display:flex;flex-direction:column;gap:8px;pointer-events:none;}
         .toast{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:12px;background:white;border:1px solid #e5e7eb;border-left:4px solid;box-shadow:0 8px 30px rgba(0,0,0,0.12);min-width:280px;max-width:380px;pointer-events:all;animation:toastIn .35s cubic-bezier(.34,1.56,.64,1);font-size:14px;font-weight:600;}
-        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.warn{border-left-color:#f59e0b;}.toast.info{border-left-color:#6366f1;}
-        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.warn i{color:#f59e0b;}.toast.info i{color:#6366f1;}
+        .toast.success{border-left-color:#10b981;}.toast.error{border-left-color:#ef4444;}.toast.warn{border-left-color:#f59e0b;}.toast.info{border-left-color:#FACC15;}
+        .toast i{font-size:16px;flex-shrink:0;}.toast.success i{color:#10b981;}.toast.error i{color:#ef4444;}.toast.warn i{color:#f59e0b;}.toast.info i{color:#FACC15;}
         .toast.out{animation:toastOut .25s ease forwards;}
         @keyframes toastIn{from{opacity:0;transform:translateX(100%);}to{opacity:1;transform:translateX(0);}}
         @keyframes toastOut{to{opacity:0;transform:translateX(100%);}}
+
+        /* ——— RESPONSIVE ADDITIONS ——— */
+        /* Sidebar width corrigée avec min() sur mobile */
+        @media(max-width:768px){
+            .sidebar{width:min(260px,82vw);}
+        }
+
+        /* Grilles en 1 colonne à 600px */
+        @media(max-width:600px){
+            .stats-grid,[class*="stats"]{grid-template-columns:1fr !important;}
+            .main{padding:14px 10px;}
+            div[style*="grid-template-columns:1fr 1fr"]{
+                display:flex !important;
+                flex-direction:column !important;
+            }
+        }
+
+        /* Assure overflow-x:auto sur tous les wrappers de table */
+        .table-wrap{overflow-x:auto !important;-webkit-overflow-scrolling:touch;}
+
+        /* Stats en 1 colonne + ajustements 480px */
+        @media(max-width:480px){
+            .stats-grid,[class*="stats"]{grid-template-columns:1fr !important;}
+            .main{padding:10px 8px;}
+            .card{padding:14px 12px;}
+            .page-title{font-size:18px;}
+            .topbar{padding:0 10px;gap:8px;}
+            table{min-width:360px;}
+            .search-row .input{max-width:100%;}
+        }
+
+        /* Micro breakpoint 360px */
+        @media(max-width:360px){
+            .topbar{padding:0 8px;gap:6px;}
+            .logo-text{font-size:13px;}
+            .main{padding:8px 6px;}
+            .card{padding:10px 8px;}
+            .card-title{font-size:12px;}
+            .page-title{font-size:16px;}
+            .page-subtitle{font-size:12px;}
+            .btn{padding:5px 8px;font-size:11px;}
+            .stats-grid,[class*="stats"]{grid-template-columns:1fr !important;gap:8px;}
+            table{min-width:300px;}
+            th,td{padding:8px 8px;font-size:11px;}
+        }
     </style>
 </head>
 <body>
@@ -200,6 +246,7 @@
         <div class="sidebar-section">Communication</div>
         <button class="sidebar-item" onclick="showTab('announcements')"><i class="fas fa-bullhorn"></i> Annonces</button>
         <button class="sidebar-item" onclick="showTab('promotions')"><i class="fas fa-tags"></i> Promotions</button>
+        <button class="sidebar-item" onclick="showTab('promo-codes')"><i class="fas fa-ticket-alt"></i> Codes Promo</button>
         <button class="sidebar-item" onclick="showTab('revenue')"><i class="fas fa-chart-area"></i> Graphiques revenus</button>
 
         <div class="sidebar-section">Analytics</div>
@@ -400,6 +447,93 @@
 
             <!-- Annonce in-app -->
             <div id="bc-announce">
+
+                <!-- 6 Templates prêts à l'emploi -->
+                <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(250,204,21,0.06),rgba(234,88,12,0.04));border:1px solid rgba(250,204,21,0.2);">
+                    <div class="card-title" style="margin-bottom:14px;"><i class="fas fa-layer-group" style="color:var(--accent)"></i> Templates prêts à publier <span style="font-size:11px;font-weight:400;color:var(--text-muted);margin-left:6px;">Cliquez pour remplir le formulaire automatiquement</span></div>
+                    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;">
+
+                        <!-- Template 1 : Flash Sale -->
+                        <div onclick="applyAnnTemplate('flash')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid rgba(239,68,68,0.3);transition:all 0.2s;background:rgba(239,68,68,0.04);" onmouseover="this.style.borderColor='#ef4444';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(239,68,68,0.3)';this.style.transform=''">
+                            <div style="background:linear-gradient(135deg,#ef4444,#dc2626);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:28px;">🔥</span>
+                                <div>
+                                    <div style="font-weight:900;font-size:15px;color:#fff;letter-spacing:-0.3px;">FLASH SALE</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:1px;">Réduction limitée dans le temps</div>
+                                </div>
+                                <div style="margin-left:auto;background:rgba(255,255,255,0.2);border-radius:8px;padding:6px 12px;font-size:22px;font-weight:900;color:#fff;">-50%</div>
+                            </div>
+                            <div style="padding:12px 18px;font-size:12px;color:var(--text-secondary);">Offre choc ce week-end • Serveurs 2GB à moitié prix • Compte à rebours actif</div>
+                        </div>
+
+                        <!-- Template 2 : Challenge mensuel -->
+                        <div onclick="applyAnnTemplate('challenge')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid rgba(250,204,21,0.3);transition:all 0.2s;background:rgba(250,204,21,0.03);" onmouseover="this.style.borderColor='#FACC15';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(250,204,21,0.3)';this.style.transform=''">
+                            <div style="background:linear-gradient(135deg,#FACC15,#f59e0b);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:28px;">🏆</span>
+                                <div>
+                                    <div style="font-weight:900;font-size:15px;color:#09090B;letter-spacing:-0.3px;">CHALLENGE DU MOIS</div>
+                                    <div style="font-size:11px;color:rgba(0,0,0,0.6);margin-top:1px;">Compétition communautaire</div>
+                                </div>
+                                <div style="margin-left:auto;background:rgba(0,0,0,0.15);border-radius:8px;padding:6px 12px;font-size:13px;font-weight:900;color:#09090B;">+500 coins</div>
+                            </div>
+                            <div style="padding:12px 18px;font-size:12px;color:var(--text-secondary);">Déployez le plus de serveurs ce mois • Top 3 récompensés • Classement en direct</div>
+                        </div>
+
+                        <!-- Template 3 : Nouveau plan -->
+                        <div onclick="applyAnnTemplate('newplan')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid rgba(139,92,246,0.3);transition:all 0.2s;background:rgba(139,92,246,0.04);" onmouseover="this.style.borderColor='#8b5cf6';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(139,92,246,0.3)';this.style.transform=''">
+                            <div style="background:linear-gradient(135deg,#8b5cf6,#7c3aed);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:28px;">🚀</span>
+                                <div>
+                                    <div style="font-weight:900;font-size:15px;color:#fff;letter-spacing:-0.3px;">NOUVEAU PLAN DISPONIBLE</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:1px;">Annonce de lancement</div>
+                                </div>
+                                <div style="margin-left:auto;background:rgba(255,255,255,0.2);border-radius:8px;padding:6px 12px;font-size:12px;font-weight:900;color:#fff;">NEW</div>
+                            </div>
+                            <div style="padding:12px 18px;font-size:12px;color:var(--text-secondary);">Plan 8GB maintenant disponible • Performances boostées • Tarif de lancement</div>
+                        </div>
+
+                        <!-- Template 4 : Maintenance planifiée -->
+                        <div onclick="applyAnnTemplate('maintenance')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid rgba(245,158,11,0.3);transition:all 0.2s;background:rgba(245,158,11,0.04);" onmouseover="this.style.borderColor='#f59e0b';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(245,158,11,0.3)';this.style.transform=''">
+                            <div style="background:linear-gradient(135deg,#f59e0b,#d97706);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:28px;">🔧</span>
+                                <div>
+                                    <div style="font-weight:900;font-size:15px;color:#fff;letter-spacing:-0.3px;">MAINTENANCE PLANIFIÉE</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:1px;">Information importante</div>
+                                </div>
+                                <div style="margin-left:auto;background:rgba(255,255,255,0.2);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:900;color:#fff;">INFO</div>
+                            </div>
+                            <div style="padding:12px 18px;font-size:12px;color:var(--text-secondary);">Maintenance ce dimanche de 02h à 04h • Serveurs temporairement indisponibles • Compensations prévues</div>
+                        </div>
+
+                        <!-- Template 5 : Code promo exclusif -->
+                        <div onclick="applyAnnTemplate('promocode')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid rgba(16,185,129,0.3);transition:all 0.2s;background:rgba(16,185,129,0.04);" onmouseover="this.style.borderColor='#10b981';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.3)';this.style.transform=''">
+                            <div style="background:linear-gradient(135deg,#10b981,#059669);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:28px;">🎁</span>
+                                <div>
+                                    <div style="font-weight:900;font-size:15px;color:#fff;letter-spacing:-0.3px;">CODE PROMO EXCLUSIF</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:1px;">Récompense communauté</div>
+                                </div>
+                                <div style="margin-left:auto;background:rgba(255,255,255,0.2);border-radius:8px;padding:6px 10px;font-size:11px;font-weight:900;color:#fff;letter-spacing:1px;">GIFT</div>
+                            </div>
+                            <div style="padding:12px 18px;font-size:12px;color:var(--text-secondary);">Code gratuit offert à la communauté • Serveur gratuit 30 jours • Quantité limitée</div>
+                        </div>
+
+                        <!-- Template 6 : Mise à jour importante -->
+                        <div onclick="applyAnnTemplate('update')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1px solid rgba(59,130,246,0.3);transition:all 0.2s;background:rgba(59,130,246,0.04);" onmouseover="this.style.borderColor='#3b82f6';this.style.transform='translateY(-2px)'" onmouseout="this.style.borderColor='rgba(59,130,246,0.3)';this.style.transform=''">
+                            <div style="background:linear-gradient(135deg,#3b82f6,#2563eb);padding:16px 18px;display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:28px;">✨</span>
+                                <div>
+                                    <div style="font-weight:900;font-size:15px;color:#fff;letter-spacing:-0.3px;">MISE À JOUR MAJEURE</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.8);margin-top:1px;">Nouvelles fonctionnalités</div>
+                                </div>
+                                <div style="margin-left:auto;background:rgba(255,255,255,0.2);border-radius:8px;padding:6px 10px;font-size:12px;font-weight:900;color:#fff;">v2.0</div>
+                            </div>
+                            <div style="padding:12px 18px;font-size:12px;color:var(--text-secondary);">Nouveau dashboard • Deploy Wizard amélioré • Performances x3 • Découvrez les nouveautés</div>
+                        </div>
+
+                    </div>
+                </div>
+
                 <div class="card" style="margin-bottom:20px;">
                     <div class="card-title"><i class="fas fa-plus"></i> Nouvelle annonce (bandeau dans le dashboard)</div>
                     <div style="display:grid;gap:12px;">
@@ -481,7 +615,7 @@
                             <button class="btn btn-primary" onclick="sendBroadcastEmail()"><i class="fas fa-paper-plane"></i> Envoyer l'email groupé</button>
                             <div id="em-status" style="font-size:13px;color:var(--text-secondary);"></div>
                         </div>
-                        <div style="padding:12px 16px;background:rgba(99,102,241,0.1);border-radius:10px;font-size:13px;color:var(--text-secondary);">
+                        <div style="padding:12px 16px;background:rgba(250,204,21,0.1);border-radius:10px;font-size:13px;color:var(--text-secondary);">
                             <i class="fas fa-info-circle" style="color:var(--accent);margin-right:6px;"></i>
                             L'envoi se fait progressivement pour éviter le blocage par les serveurs mail. Un rapport final s'affiche à la fin.
                         </div>
@@ -552,6 +686,152 @@
             <div id="promo-preview-wrap" style="margin-bottom:20px;display:none;">
                 <div class="card-title" style="margin-bottom:10px;font-size:13px;color:var(--text-muted);"><i class="fas fa-eye"></i> Aperçu en direct</div>
                 <div id="promo-preview-container" style="border-radius:18px;overflow:hidden;box-shadow:0 8px 32px rgba(0,0,0,.2);"></div>
+            </div>
+
+            <!-- 6 Templates Promotion -->
+            <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(250,204,21,0.06),rgba(234,88,12,0.04));border:1px solid rgba(250,204,21,0.2);">
+                <div class="card-title" style="margin-bottom:14px;"><i class="fas fa-layer-group" style="color:var(--accent)"></i> Templates prêts à publier <span style="font-size:11px;font-weight:400;color:var(--text-muted);margin-left:6px;">Cliquez pour remplir le formulaire automatiquement</span></div>
+                <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:12px;">
+
+                    <!-- T1: Flash Sale Week-end -->
+                    <div onclick="applyPromoTemplate('flash')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid rgba(239,68,68,0.35);transition:all 0.2s;" onmouseover="this.style.borderColor='#ef4444';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(239,68,68,0.2)'" onmouseout="this.style.borderColor='rgba(239,68,68,0.35)';this.style.transform='';this.style.boxShadow=''">
+                        <div style="background:linear-gradient(135deg,#ef4444 0%,#dc2626 60%,#b91c1c 100%);padding:18px 20px;position:relative;overflow:hidden;">
+                            <div style="position:absolute;right:-20px;top:-20px;width:90px;height:90px;background:rgba(255,255,255,0.08);border-radius:50%;"></div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:30px;">🔥</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:900;font-size:16px;color:#fff;letter-spacing:-0.5px;line-height:1.2;">FLASH SALE</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.75);margin-top:2px;">Week-end seulement • Compte à rebours</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.18);border-radius:10px;padding:8px 14px;text-align:center;">
+                                    <div style="font-size:24px;font-weight:900;color:#fff;line-height:1;">-50%</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px;font-weight:700;">RÉDUC</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.85);">200 coins → <strong>100 coins</strong> · Plan 2GB</div>
+                        </div>
+                        <div style="padding:10px 16px;background:rgba(239,68,68,0.06);display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:var(--text-secondary);">🖼️ Bannière · badge FLASH SALE · rouge</span>
+                            <span style="font-size:11px;font-weight:700;color:#ef4444;">Appliquer →</span>
+                        </div>
+                    </div>
+
+                    <!-- T2: Offre Black Friday -->
+                    <div onclick="applyPromoTemplate('blackfriday')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid rgba(250,204,21,0.35);transition:all 0.2s;" onmouseover="this.style.borderColor='#FACC15';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(250,204,21,0.15)'" onmouseout="this.style.borderColor='rgba(250,204,21,0.35)';this.style.transform='';this.style.boxShadow=''">
+                        <div style="background:linear-gradient(135deg,#1a1a1a 0%,#0f0f0f 100%);padding:18px 20px;position:relative;overflow:hidden;border-bottom:2px solid #FACC15;">
+                            <div style="position:absolute;right:-10px;top:-10px;width:70px;height:70px;background:rgba(250,204,21,0.1);border-radius:50%;"></div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:30px;">🖤</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:900;font-size:16px;color:#FACC15;letter-spacing:-0.5px;line-height:1.2;">BLACK FRIDAY</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;">Offre annuelle · 48h seulement</div>
+                                </div>
+                                <div style="background:rgba(250,204,21,0.2);border:1.5px solid rgba(250,204,21,0.5);border-radius:10px;padding:8px 14px;text-align:center;">
+                                    <div style="font-size:24px;font-weight:900;color:#FACC15;line-height:1;">-70%</div>
+                                    <div style="font-size:9px;color:rgba(250,204,21,0.8);margin-top:1px;font-weight:700;">MEGA</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.6);">500 coins → <strong style="color:#FACC15;">150 coins</strong> · Tous plans</div>
+                        </div>
+                        <div style="padding:10px 16px;background:rgba(250,204,21,0.05);display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:var(--text-secondary);">🖼️ Bannière · badge BLACK FRIDAY · or</span>
+                            <span style="font-size:11px;font-weight:700;color:#FACC15;">Appliquer →</span>
+                        </div>
+                    </div>
+
+                    <!-- T3: Promo Plan Premium -->
+                    <div onclick="applyPromoTemplate('premium')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid rgba(139,92,246,0.35);transition:all 0.2s;" onmouseover="this.style.borderColor='#8b5cf6';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(139,92,246,0.2)'" onmouseout="this.style.borderColor='rgba(139,92,246,0.35)';this.style.transform='';this.style.boxShadow=''">
+                        <div style="background:linear-gradient(135deg,#7c3aed 0%,#6d28d9 60%,#5b21b6 100%);padding:18px 20px;position:relative;overflow:hidden;">
+                            <div style="position:absolute;right:-15px;top:-15px;width:80px;height:80px;background:rgba(255,255,255,0.06);border-radius:50%;"></div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:30px;">👑</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:900;font-size:16px;color:#fff;letter-spacing:-0.5px;line-height:1.2;">PLAN PREMIUM</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:2px;">Passez au 4GB · Tarif privilège</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:8px 14px;text-align:center;">
+                                    <div style="font-size:24px;font-weight:900;color:#fff;line-height:1;">-30%</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px;font-weight:700;">UPGRADE</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.8);">350 coins → <strong>245 coins</strong> · Plan 4GB uniquement</div>
+                        </div>
+                        <div style="padding:10px 16px;background:rgba(139,92,246,0.06);display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:var(--text-secondary);">🖼️ Bannière · badge UPGRADE · violet</span>
+                            <span style="font-size:11px;font-weight:700;color:#8b5cf6;">Appliquer →</span>
+                        </div>
+                    </div>
+
+                    <!-- T4: Offre Fidélité -->
+                    <div onclick="applyPromoTemplate('loyalty')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid rgba(16,185,129,0.35);transition:all 0.2s;" onmouseover="this.style.borderColor='#10b981';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(16,185,129,0.15)'" onmouseout="this.style.borderColor='rgba(16,185,129,0.35)';this.style.transform='';this.style.boxShadow=''">
+                        <div style="background:linear-gradient(135deg,#059669 0%,#047857 60%,#065f46 100%);padding:18px 20px;position:relative;overflow:hidden;">
+                            <div style="position:absolute;right:-20px;top:-20px;width:90px;height:90px;background:rgba(255,255,255,0.07);border-radius:50%;"></div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:30px;">🎁</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:900;font-size:16px;color:#fff;letter-spacing:-0.5px;line-height:1.2;">OFFRE FIDÉLITÉ</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:2px;">Récompense membres actifs</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:8px 14px;text-align:center;">
+                                    <div style="font-size:24px;font-weight:900;color:#fff;line-height:1;">-25%</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px;font-weight:700;">MERCI</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.8);">Gratuit pour les membres de longue date · Plan 1GB</div>
+                        </div>
+                        <div style="padding:10px 16px;background:rgba(16,185,129,0.06);display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:var(--text-secondary);">📢 Ticker · badge MERCI · vert</span>
+                            <span style="font-size:11px;font-weight:700;color:#10b981;">Appliquer →</span>
+                        </div>
+                    </div>
+
+                    <!-- T5: Offre Éclair 24h -->
+                    <div onclick="applyPromoTemplate('eclair')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid rgba(245,158,11,0.35);transition:all 0.2s;" onmouseover="this.style.borderColor='#f59e0b';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(245,158,11,0.2)'" onmouseout="this.style.borderColor='rgba(245,158,11,0.35)';this.style.transform='';this.style.boxShadow=''">
+                        <div style="background:linear-gradient(135deg,#d97706 0%,#b45309 60%,#92400e 100%);padding:18px 20px;position:relative;overflow:hidden;">
+                            <div style="position:absolute;right:-20px;top:-20px;width:90px;height:90px;background:rgba(255,255,255,0.07);border-radius:50%;"></div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:30px;">⚡</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:900;font-size:16px;color:#fff;letter-spacing:-0.5px;line-height:1.2;">OFFRE ÉCLAIR</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:2px;">24h chrono · Places limitées</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:8px 14px;text-align:center;">
+                                    <div style="font-size:24px;font-weight:900;color:#fff;line-height:1;">-40%</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px;font-weight:700;">24H</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.8);">300 coins → <strong>180 coins</strong> · Plan 2GB · 50 places</div>
+                        </div>
+                        <div style="padding:10px 16px;background:rgba(245,158,11,0.06);display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:var(--text-secondary);">💬 Popup · badge URGENT · orange</span>
+                            <span style="font-size:11px;font-weight:700;color:#f59e0b;">Appliquer →</span>
+                        </div>
+                    </div>
+
+                    <!-- T6: Lancement Nouveau Plan -->
+                    <div onclick="applyPromoTemplate('launch')" style="cursor:pointer;border-radius:14px;overflow:hidden;border:1.5px solid rgba(59,130,246,0.35);transition:all 0.2s;" onmouseover="this.style.borderColor='#3b82f6';this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 24px rgba(59,130,246,0.2)'" onmouseout="this.style.borderColor='rgba(59,130,246,0.35)';this.style.transform='';this.style.boxShadow=''">
+                        <div style="background:linear-gradient(135deg,#2563eb 0%,#1d4ed8 60%,#1e40af 100%);padding:18px 20px;position:relative;overflow:hidden;">
+                            <div style="position:absolute;right:-20px;top:-20px;width:90px;height:90px;background:rgba(255,255,255,0.07);border-radius:50%;"></div>
+                            <div style="display:flex;align-items:center;gap:12px;">
+                                <span style="font-size:30px;">🚀</span>
+                                <div style="flex:1;">
+                                    <div style="font-weight:900;font-size:16px;color:#fff;letter-spacing:-0.5px;line-height:1.2;">LANCEMENT 8GB</div>
+                                    <div style="font-size:11px;color:rgba(255,255,255,0.7);margin-top:2px;">Tarif de lancement exclusif</div>
+                                </div>
+                                <div style="background:rgba(255,255,255,0.15);border-radius:10px;padding:8px 14px;text-align:center;">
+                                    <div style="font-size:24px;font-weight:900;color:#fff;line-height:1;">-20%</div>
+                                    <div style="font-size:9px;color:rgba(255,255,255,0.8);margin-top:1px;font-weight:700;">NEW</div>
+                                </div>
+                            </div>
+                            <div style="margin-top:10px;font-size:12px;color:rgba(255,255,255,0.8);">600 coins → <strong>480 coins</strong> · Plan 8GB · 7 jours</div>
+                        </div>
+                        <div style="padding:10px 16px;background:rgba(59,130,246,0.06);display:flex;align-items:center;justify-content:space-between;">
+                            <span style="font-size:11px;color:var(--text-secondary);">🖼️ Bannière · badge NEW · bleu</span>
+                            <span style="font-size:11px;font-weight:700;color:#3b82f6;">Appliquer →</span>
+                        </div>
+                    </div>
+
+                </div>
             </div>
 
             <!-- Formulaire création -->
@@ -660,6 +940,73 @@
             </div>
         </div>
 
+        <!-- PROMO CODES TAB -->
+        <div id="tab-promo-codes" class="tab-pane">
+            <div class="page-title"><i class="fas fa-ticket-alt" style="color:var(--accent)"></i> Codes Promo</div>
+            <div class="page-subtitle">Créez des codes de réduction que vos utilisateurs peuvent saisir lors de l'achat d'un serveur</div>
+
+            <!-- Formulaire création -->
+            <div class="card" style="margin-bottom:20px;">
+                <div class="card-title"><i class="fas fa-plus-circle"></i> Nouveau code promo</div>
+                <div style="display:grid;gap:14px;">
+                    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Type de serveur *</label>
+                            <select class="input" id="pc-server-type">
+                                <option value="free">🆓 Starter (Gratuit)</option>
+                                <option value="1gb">📦 1 GB Plan</option>
+                                <option value="2gb" selected>💼 2 GB Plan</option>
+                                <option value="4gb">🚀 4 GB Plan</option>
+                                <option value="8gb">⚡ 8 GB Plan</option>
+                                <option value="unlimited">♾️ Unlimited</option>
+                                <option value="admin">👑 Admin Plan</option>
+                            </select>
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Durée (heures) *</label>
+                            <input type="number" class="input" id="pc-duration" value="720" min="1" max="8760" placeholder="720 = 30 jours">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Utilisations max *</label>
+                            <input type="number" class="input" id="pc-max-uses" value="100" min="1" placeholder="Ex: 100">
+                        </div>
+                    </div>
+                    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Code personnalisé <span style="color:var(--text-muted);font-weight:400;">(laissez vide = auto-généré)</span></label>
+                            <input type="text" class="input" id="pc-custom-code" placeholder="Ex: SUMMER2026" style="text-transform:uppercase;" oninput="this.value=this.value.toUpperCase()">
+                        </div>
+                        <div class="form-group" style="margin-bottom:0;">
+                            <label>Date d'expiration <span style="color:var(--text-muted);font-weight:400;">(optionnel)</span></label>
+                            <input type="datetime-local" class="input" id="pc-expires-at">
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom:0;">
+                        <label>Description interne</label>
+                        <input type="text" class="input" id="pc-description" placeholder="Ex: Code promo campagne Instagram Août 2026">
+                    </div>
+                    <button class="btn btn-primary" onclick="createPromoCode()" id="pc-create-btn">
+                        <i class="fas fa-magic"></i> Générer le code promo
+                    </button>
+                    <div id="pc-result" style="display:none;padding:14px 18px;border-radius:12px;font-size:14px;font-weight:600;border:1px solid;margin-top:0;"></div>
+                </div>
+            </div>
+
+            <!-- Liste des codes -->
+            <div class="card">
+                <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:8px;">
+                    <div class="card-title" style="margin:0;"><i class="fas fa-list"></i> Codes existants</div>
+                    <button onclick="loadPromoCodes()" style="background:rgba(250,204,21,0.12);border:1px solid var(--border);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fas fa-sync"></i> Actualiser</button>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr><th>Code</th><th>Type</th><th>Durée</th><th>Utilisations</th><th>Expire le</th><th>Statut</th><th>Actions</th></tr></thead>
+                        <tbody id="pc-tbody"><tr><td colspan="7" class="loading">Chargement...</td></tr></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
         <!-- REVENUE CHART TAB -->
         <div id="tab-revenue" class="tab-pane">
             <div class="page-title"><i class="fas fa-chart-area" style="color:var(--accent)"></i> Graphiques de revenus</div>
@@ -739,10 +1086,10 @@
             <div class="page-title"><i class="fas fa-store" style="color:var(--accent)"></i> Ma boutique Marketplace</div>
             <div class="page-subtitle">Gérez vos articles en vente et partagez votre boutique.</div>
 
-            <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(99,102,241,0.15),rgba(139,92,246,0.08));border:1px solid rgba(99,102,241,0.3);">
+            <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(250,204,21,0.15),rgba(234,88,12,0.08));border:1px solid rgba(250,204,21,0.3);">
                 <div class="card-title"><i class="fas fa-link"></i> Lien de votre boutique</div>
                 <p style="font-size:13px;color:var(--text-secondary);margin-bottom:14px;">Partagez ce lien avec vos clients. Ils peuvent parcourir et acheter vos articles directement.</p>
-                <div style="display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.25);border:1px solid rgba(99,102,241,0.3);border-radius:12px;padding:12px 16px;margin-bottom:14px;flex-wrap:wrap;">
+                <div style="display:flex;align-items:center;gap:10px;background:rgba(0,0,0,0.25);border:1px solid rgba(250,204,21,0.3);border-radius:12px;padding:12px 16px;margin-bottom:14px;flex-wrap:wrap;">
                     <i class="fas fa-store" style="color:var(--accent);flex-shrink:0;"></i>
                     <span id="sa-shop-url" style="font-family:monospace;font-size:13px;color:#e0e7ff;flex:1;word-break:break-all;">Chargement...</span>
                     <button onclick="copySAShopLink()" style="background:var(--accent);border:none;color:#fff;padding:7px 14px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fas fa-copy"></i> Copier</button>
@@ -756,7 +1103,7 @@
             <div class="card" style="padding:0;overflow:hidden;">
                 <div style="display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--border);">
                     <div class="card-title" style="margin:0;"><i class="fas fa-tag"></i> Mes articles publiés</div>
-                    <button onclick="loadSAListings()" style="background:rgba(99,102,241,0.12);border:1px solid var(--border);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fas fa-sync"></i> Actualiser</button>
+                    <button onclick="loadSAListings()" style="background:rgba(250,204,21,0.12);border:1px solid var(--border);color:var(--accent);padding:6px 12px;border-radius:8px;font-size:12px;font-weight:700;cursor:pointer;"><i class="fas fa-sync"></i> Actualiser</button>
                 </div>
                 <div id="sa-listings-wrap" style="padding:20px;">
                     <p style="color:var(--text-secondary);font-size:13px;">Cliquez sur "Ma boutique" pour charger vos articles.</p>
@@ -769,7 +1116,7 @@
             <div class="page-title"><i class="fas fa-egg" style="color:var(--accent)"></i> Configuration Eggs Pterodactyl</div>
             <div class="page-subtitle">Associez chaque technologie à un egg installé sur votre panel Pterodactyl</div>
 
-            <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(99,102,241,0.1),rgba(139,92,246,0.05));border:1px solid rgba(99,102,241,0.25);">
+            <div class="card" style="margin-bottom:20px;background:linear-gradient(135deg,rgba(250,204,21,0.1),rgba(234,88,12,0.05));border:1px solid rgba(250,204,21,0.25);">
                 <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
                     <div style="flex:1;min-width:200px;">
                         <div style="font-size:14px;font-weight:700;color:var(--text);margin-bottom:4px;"><i class="fas fa-info-circle" style="color:var(--accent)"></i> Comment ça marche ?</div>
@@ -861,7 +1208,7 @@
     <div class="modal" style="max-width:520px;padding:0;border-radius:16px;overflow:hidden;">
 
         <!-- Header -->
-        <div id="wd-modal-header" style="padding:20px 24px 18px;border-bottom:1px solid rgba(99,102,241,0.15);">
+        <div id="wd-modal-header" style="padding:20px 24px 18px;border-bottom:1px solid rgba(250,204,21,0.15);">
             <div style="display:flex;align-items:center;justify-content:space-between;">
                 <h3 style="font-size:16px;font-weight:800;display:flex;align-items:center;gap:8px;">
                     <i class="fas fa-money-bill-transfer" style="color:var(--accent)"></i>
@@ -872,7 +1219,7 @@
         </div>
 
         <!-- Infos retrait -->
-        <div style="padding:18px 24px;background:rgba(99,102,241,0.04);border-bottom:1px solid rgba(99,102,241,0.12);">
+        <div style="padding:18px 24px;background:rgba(250,204,21,0.04);border-bottom:1px solid rgba(250,204,21,0.12);">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
                 <div>
                     <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:3px;">Revendeur</div>
@@ -886,7 +1233,7 @@
             </div>
             <div style="margin-top:12px;">
                 <div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.04em;color:var(--text-muted);margin-bottom:6px;">Méthode &amp; Informations de paiement</div>
-                <div style="background:white;border:1px solid rgba(99,102,241,0.2);border-radius:10px;padding:12px;">
+                <div style="background:white;border:1px solid rgba(250,204,21,0.2);border-radius:10px;padding:12px;">
                     <div style="font-size:13px;font-weight:700;color:var(--accent);margin-bottom:4px;" id="wd-method">—</div>
                     <div style="font-size:13px;color:var(--text);white-space:pre-wrap;" id="wd-details">—</div>
                 </div>
@@ -1005,6 +1352,7 @@ function showTab(name) {
     else if (name === 'audit') loadAuditLogs();
     else if (name === 'geomap') loadGeoMap();
     else if (name === 'challenges') loadChallengesAdmin();
+    else if (name === 'promo-codes') loadPromoCodes();
     else if (name === 'my-marketplace') loadSAMarketplace();
 }
 
@@ -1482,8 +1830,8 @@ async function submitWithdrawalAction(action) {
 
     const infoEl = document.getElementById('wd-processed-info');
     infoEl.style.display = 'block';
-    infoEl.style.background = 'rgba(99,102,241,0.08)';
-    infoEl.style.border = '1px solid rgba(99,102,241,0.2)';
+    infoEl.style.background = 'rgba(250,204,21,0.08)';
+    infoEl.style.border = '1px solid rgba(250,204,21,0.2)';
     infoEl.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Traitement en cours…';
     document.getElementById('wd-action-btns').style.display = 'none';
     document.getElementById('wd-confirm-reject-btns').style.display = 'none';
@@ -1799,7 +2147,7 @@ async function loadRevenueChart(days) {
         if (revenueChartInstance) revenueChartInstance.destroy();
         revenueChartInstance = new Chart(ctx, {
             type: 'line',
-            data: { labels, datasets: [{ label: 'Revenus (XOF)', data: values, borderColor: '#6366f1', backgroundColor: 'rgba(99,102,241,0.1)', borderWidth: 2, fill: true, tension: 0.4, pointRadius: 3 }] },
+            data: { labels, datasets: [{ label: 'Revenus (XOF)', data: values, borderColor: '#FACC15', backgroundColor: 'rgba(250,204,21,0.1)', borderWidth: 2, fill: true, tension: 0.4, pointRadius: 3 }] },
             options: { responsive: true, plugins: { legend: { display: false } }, scales: { x: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8', maxTicksLimit: 10 } }, y: { grid: { color: 'rgba(255,255,255,0.05)' }, ticks: { color: '#94a3b8' } } } }
         });
     } catch(e) { toast('Erreur réseau','error'); }
@@ -1828,7 +2176,7 @@ async function loadAuditLogs() {
         <tbody>${data.logs.map(l => `<tr style="border-bottom:1px solid #1e293b;">
             <td style="padding:10px 12px;font-size:12px;color:#64748b;">${new Date(l.created_at).toLocaleString('fr-FR')}</td>
             <td style="padding:10px 12px;font-size:13px;font-weight:600;">${l.admin_name || '–'}</td>
-            <td style="padding:10px 12px;"><span style="background:#6366f120;color:#6366f1;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;">${l.action}</span></td>
+            <td style="padding:10px 12px;"><span style="background:#FACC1520;color:#FACC15;border-radius:6px;padding:2px 8px;font-size:12px;font-weight:700;">${l.action}</span></td>
             <td style="padding:10px 12px;font-size:12px;color:#94a3b8;">${l.target_type || '–'} ${l.target_id ? '#'+l.target_id : ''}</td>
             <td style="padding:10px 12px;font-size:12px;color:#64748b;">${l.ip || '–'}</td>
         </tr>`).join('')}</tbody>
@@ -1858,7 +2206,7 @@ async function loadGeoMap() {
                 <td style="padding:10px 12px;">
                     <div style="display:flex;align-items:center;gap:8px;">
                         <div style="flex:1;height:6px;background:#1e293b;border-radius:10px;">
-                            <div style="width:${Math.round((ip.count/total)*100)}%;height:100%;background:#6366f1;border-radius:10px;"></div>
+                            <div style="width:${Math.round((ip.count/total)*100)}%;height:100%;background:#FACC15;border-radius:10px;"></div>
                         </div>
                         <span style="font-size:12px;color:#94a3b8;">${Math.round((ip.count/total)*100)}%</span>
                     </div>
@@ -1886,7 +2234,7 @@ async function loadChallengesAdmin() {
         <tbody>${data.challenges.map(ch => `<tr style="border-bottom:1px solid #1e293b;">
             <td style="padding:10px 12px;font-weight:600;">${ch.name}</td>
             <td style="padding:10px 12px;font-size:13px;color:#94a3b8;">${ch.type}</td>
-            <td style="padding:10px 12px;color:#6366f1;font-weight:700;">+${ch.reward_coins} coins</td>
+            <td style="padding:10px 12px;color:#FACC15;font-weight:700;">+${ch.reward_coins} coins</td>
             <td style="padding:10px 12px;font-size:13px;">${ch.month || 'Permanent'}</td>
             <td style="padding:10px 12px;"><span style="background:${ch.active?'#10b98120':'#ef444420'};color:${ch.active?'#10b981':'#ef4444'};border-radius:6px;padding:2px 8px;font-size:12px;">${ch.active?'Actif':'Inactif'}</span></td>
         </tr>`).join('')}</tbody>
@@ -2099,14 +2447,14 @@ function copyToClipboard(text) {
 
 // ===== PROMOTIONS =====
 const PROMO_PALETTES = {
-    purple: 'linear-gradient(135deg,#6366f1 0%,#7c3aed 100%)',
+    purple: 'linear-gradient(135deg,#FACC15 0%,#7c3aed 100%)',
     orange: 'linear-gradient(135deg,#f97316 0%,#ef4444 100%)',
     green:  'linear-gradient(135deg,#10b981 0%,#06b6d4 100%)',
     red:    'linear-gradient(135deg,#ef4444 0%,#dc2626 100%)',
     blue:   'linear-gradient(135deg,#3b82f6 0%,#2563eb 100%)',
     gold:   'linear-gradient(135deg,#f59e0b 0%,#d97706 100%)',
 };
-const PROMO_TEXT_COLORS = { purple:'#6366f1', orange:'#f97316', green:'#10b981', red:'#ef4444', blue:'#3b82f6', gold:'#f59e0b' };
+const PROMO_TEXT_COLORS = { purple:'#FACC15', orange:'#f97316', green:'#10b981', red:'#ef4444', blue:'#3b82f6', gold:'#f59e0b' };
 
 function updatePromoPreview() {
     const title = document.getElementById('promo-title')?.value.trim();
@@ -2125,7 +2473,7 @@ function updatePromoPreview() {
     const color = document.getElementById('promo-color')?.value || 'purple';
     const ctaText = document.getElementById('promo-cta-text')?.value || 'En profiter';
     const bg = PROMO_PALETTES[color] || PROMO_PALETTES.purple;
-    const tc = PROMO_TEXT_COLORS[color] || '#6366f1';
+    const tc = PROMO_TEXT_COLORS[color] || '#FACC15';
 
     container.innerHTML = `
     <div style="background:${bg};border-radius:18px;position:relative;overflow:hidden;min-height:120px;display:flex;align-items:center;">
@@ -2251,11 +2599,270 @@ function toggleThemeSA() {
     }
 })();
 
+// ===== PROMO CODES =====
+const PC_PLAN_LABELS = { free:'Starter', '1gb':'1 GB', '2gb':'2 GB', '4gb':'4 GB', '8gb':'8 GB', unlimited:'Unlimited', admin:'Admin' };
+
+async function loadPromoCodes() {
+    const tbody = document.getElementById('pc-tbody');
+    if (!tbody) return;
+    tbody.innerHTML = '<tr><td colspan="7" class="loading"><i class="fas fa-spinner fa-spin"></i> Chargement...</td></tr>';
+    try {
+        const r = await fetch('/admin/promo-codes', { headers: h });
+        const d = await r.json();
+        if (!d.success || !d.codes?.length) {
+            tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;padding:24px;color:var(--text-muted)"><i class="fas fa-ticket-alt" style="font-size:24px;display:block;margin-bottom:8px;opacity:0.3"></i>Aucun code promo créé</td></tr>';
+            return;
+        }
+        tbody.innerHTML = d.codes.map(c => {
+            const usedPct = c.max_uses > 0 ? Math.round((c.uses / c.max_uses) * 100) : 0;
+            const expiredAt = c.expires_at ? new Date(c.expires_at) : null;
+            const isExpired = expiredAt && expiredAt < new Date();
+            const statusBg = !c.is_active ? 'rgba(239,68,68,0.12)' : isExpired ? 'rgba(245,158,11,0.12)' : 'rgba(16,185,129,0.12)';
+            const statusColor = !c.is_active ? '#ef4444' : isExpired ? '#f59e0b' : '#10b981';
+            const statusText = !c.is_active ? 'Désactivé' : isExpired ? 'Expiré' : 'Actif';
+            return `<tr>
+                <td>
+                    <span style="font-family:monospace;font-weight:800;font-size:13px;color:var(--accent);background:rgba(250,204,21,0.1);border:1px solid rgba(250,204,21,0.25);padding:4px 10px;border-radius:8px;letter-spacing:1px;">${c.code}</span>
+                    ${c.description ? `<div style="font-size:11px;color:var(--text-muted);margin-top:4px;">${c.description}</div>` : ''}
+                </td>
+                <td><span style="font-weight:700;color:var(--text-secondary)">${PC_PLAN_LABELS[c.server_type] || c.server_type}</span></td>
+                <td style="font-size:12px;">${c.duration_hours >= 720 ? Math.round(c.duration_hours/720) + ' mois' : c.duration_hours >= 24 ? Math.round(c.duration_hours/24) + ' jours' : c.duration_hours + 'h'}</td>
+                <td>
+                    <div style="font-weight:700;font-size:13px;">${c.uses} / ${c.max_uses}</div>
+                    <div style="height:4px;background:rgba(255,255,255,0.1);border-radius:4px;margin-top:4px;width:80px;overflow:hidden;">
+                        <div style="height:100%;width:${usedPct}%;background:${usedPct>=100?'#ef4444':'#FACC15'};border-radius:4px;"></div>
+                    </div>
+                </td>
+                <td style="font-size:12px;color:var(--text-muted);">${expiredAt ? expiredAt.toLocaleDateString('fr-FR') : '—'}</td>
+                <td><span style="background:${statusBg};color:${statusColor};padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700;">${statusText}</span></td>
+                <td style="display:flex;gap:6px;flex-wrap:wrap;align-items:center;">
+                    <button onclick="copyPromoCode('${c.code}')" title="Copier" style="background:rgba(250,204,21,0.12);border:1px solid rgba(250,204,21,0.25);color:var(--accent);border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px;"><i class="fas fa-copy"></i></button>
+                    <button onclick="togglePromoCode(${c.id},${c.is_active?1:0})" style="background:rgba(${c.is_active?'239,68,68':'16,185,129'},0.1);border:1px solid rgba(${c.is_active?'239,68,68':'16,185,129'},0.25);color:${c.is_active?'#ef4444':'#10b981'};border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px;" title="${c.is_active?'Désactiver':'Réactiver'}"><i class="fas fa-${c.is_active?'ban':'check'}"></i></button>
+                    <button onclick="deletePromoCode(${c.id})" style="background:rgba(239,68,68,0.08);border:1px solid rgba(239,68,68,0.2);color:#ef4444;border-radius:8px;padding:5px 9px;cursor:pointer;font-size:12px;" title="Supprimer"><i class="fas fa-trash"></i></button>
+                </td>
+            </tr>`;
+        }).join('');
+    } catch(e) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;color:#ef4444;padding:20px;">Erreur de chargement</td></tr>`;
+    }
+}
+
+function copyPromoCode(code) {
+    navigator.clipboard.writeText(code).then(() => toast('Code copié : ' + code, 'success'));
+}
+
+async function createPromoCode() {
+    const btn = document.getElementById('pc-create-btn');
+    const result = document.getElementById('pc-result');
+    const serverType = document.getElementById('pc-server-type').value;
+    const durationHours = parseInt(document.getElementById('pc-duration').value);
+    const maxUses = parseInt(document.getElementById('pc-max-uses').value);
+    const customCode = document.getElementById('pc-custom-code').value.trim();
+    const expiresAt = document.getElementById('pc-expires-at').value;
+    const description = document.getElementById('pc-description').value.trim();
+    if (!durationHours || durationHours < 1) { toast('Durée invalide', 'warn'); return; }
+    if (!maxUses || maxUses < 1) { toast('Utilisations max invalide', 'warn'); return; }
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Création...';
+    try {
+        // On récupère l'ID admin depuis le token courant
+        const me = await fetch('/api/user/profile', { headers: h });
+        const meData = await me.json();
+        const adminId = meData.user?.id;
+        const payload = { server_type: serverType, duration_hours: durationHours, max_uses: maxUses, admin_id: adminId };
+        if (customCode) payload.custom_code = customCode;
+        if (expiresAt) payload.expires_at = new Date(expiresAt).toISOString();
+        if (description) payload.description = description;
+        const r = await fetch('/admin/promo-codes/create', { method: 'POST', headers: h, body: JSON.stringify(payload) });
+        const d = await r.json();
+        result.style.display = 'block';
+        if (d.success) {
+            result.style.background = 'rgba(16,185,129,0.1)';
+            result.style.borderColor = '#10b981';
+            result.style.color = '#10b981';
+            result.innerHTML = `<i class="fas fa-check-circle"></i> Code créé : <strong style="font-family:monospace;font-size:16px;letter-spacing:2px;background:rgba(16,185,129,0.15);padding:4px 12px;border-radius:8px;margin-left:8px;">${d.code?.code || '—'}</strong> <button onclick="copyPromoCode('${d.code?.code||''}')" style="margin-left:10px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;border-radius:8px;padding:4px 10px;cursor:pointer;font-size:12px;font-weight:700;"><i class="fas fa-copy"></i> Copier</button>`;
+            loadPromoCodes();
+            document.getElementById('pc-custom-code').value = '';
+            document.getElementById('pc-description').value = '';
+        } else {
+            result.style.background = 'rgba(239,68,68,0.1)';
+            result.style.borderColor = '#ef4444';
+            result.style.color = '#ef4444';
+            result.innerHTML = '<i class="fas fa-exclamation-circle"></i> ' + (d.error || 'Erreur inconnue');
+        }
+    } catch(e) {
+        result.style.display = 'block';
+        result.style.background = 'rgba(239,68,68,0.1)';
+        result.style.borderColor = '#ef4444';
+        result.style.color = '#ef4444';
+        result.innerHTML = '<i class="fas fa-exclamation-circle"></i> Erreur réseau';
+    }
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fas fa-magic"></i> Générer le code promo';
+}
+
+async function togglePromoCode(id, currentActive) {
+    try {
+        const r = await fetch(`/admin/promo-codes/${id}`, {
+            method: 'PUT', headers: h,
+            body: JSON.stringify({ is_active: currentActive ? 0 : 1 })
+        });
+        const d = await r.json();
+        if (d.success) { toast(currentActive ? 'Code désactivé' : 'Code réactivé', 'success'); loadPromoCodes(); }
+        else toast(d.error || 'Erreur', 'error');
+    } catch(e) { toast('Erreur réseau', 'error'); }
+}
+
+async function deletePromoCode(id) {
+    if (!confirm('Supprimer ce code promo définitivement ?')) return;
+    try {
+        const r = await fetch(`/admin/promo-codes/${id}`, { method: 'DELETE', headers: h });
+        const d = await r.json();
+        if (d.success) { toast('Code supprimé', 'success'); loadPromoCodes(); }
+        else toast(d.error || 'Erreur', 'error');
+    } catch(e) { toast('Erreur réseau', 'error'); }
+}
+
+// ===== TEMPLATES ANNONCES =====
+const ANN_TEMPLATES = {
+    flash: {
+        title: '🔥 FLASH SALE — -50% ce week-end !',
+        message: 'Profitez d\'une réduction exceptionnelle de 50% sur tous nos serveurs 2GB ce week-end seulement ! Offre valable jusqu\'au dimanche minuit. Ne ratez pas cette opportunité unique — les places sont limitées !',
+        type: 'success'
+    },
+    challenge: {
+        title: '🏆 Challenge du mois — Gagnez 500 coins !',
+        message: 'Le challenge mensuel est lancé ! Déployez le maximum de serveurs ce mois et remportez jusqu\'à 500 coins. Les 3 premiers du classement seront récompensés. Consultez le classement pour suivre votre progression !',
+        type: 'info'
+    },
+    newplan: {
+        title: '🚀 Nouveau Plan 8GB disponible !',
+        message: 'Nous lançons officiellement notre Plan 8GB ultra-performant ! Double les ressources, triple les performances. Profitez du tarif de lancement exclusif réservé aux membres actuels pendant 7 jours seulement.',
+        type: 'success'
+    },
+    maintenance: {
+        title: '🔧 Maintenance planifiée — Dimanche 02h-04h',
+        message: 'Une maintenance technique est planifiée ce dimanche de 02h00 à 04h00 (heure de Paris). Vos serveurs seront temporairement indisponibles. Toutes les instances seront automatiquement redémarrées à l\'issue de la maintenance. Des compensations en coins seront créditées.',
+        type: 'maintenance'
+    },
+    promocode: {
+        title: '🎁 Code promo offert à la communauté !',
+        message: 'Pour remercier notre formidable communauté, nous offrons un code promo exclusif ! Utilisez-le pour obtenir un serveur gratuit pendant 30 jours. Quantité limitée — premier arrivé, premier servi. Rendez-vous dans Déploiement pour l\'utiliser.',
+        type: 'success'
+    },
+    update: {
+        title: '✨ Mise à jour v2.0 — Nouvelles fonctionnalités !',
+        message: 'La version 2.0 de FLYHOST est en ligne ! Au programme : nouveau Deploy Wizard, tableau de bord redesigné, système de récompenses quotidiennes, chat communautaire amélioré, et bien plus. Découvrez toutes les nouveautés dès maintenant !',
+        type: 'info'
+    }
+};
+
+function applyAnnTemplate(key) {
+    const t = ANN_TEMPLATES[key];
+    if (!t) return;
+    // S'assurer que l'onglet annonce in-app est actif
+    showBroadcastTab('announce');
+    const titleEl = document.getElementById('ann-title');
+    const msgEl = document.getElementById('ann-message');
+    const typeEl = document.getElementById('ann-type');
+    if (titleEl) titleEl.value = t.title;
+    if (msgEl) msgEl.value = t.message;
+    if (typeEl) typeEl.value = t.type;
+    // Scroll vers le formulaire
+    setTimeout(() => {
+        const card = document.querySelector('#bc-announce .card');
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+    toast('Template appliqué ! Modifiez les détails puis publiez.', 'success');
+}
+
+// ===== TEMPLATES PROMOTIONS =====
+const PROMO_TEMPLATES = {
+    flash: {
+        title: '🔥 FLASH SALE — -50% ce week-end !',
+        subtitle: 'Offre valable jusqu\'au dimanche minuit seulement',
+        discount: 50, orig_price: 200, price: 100,
+        server_type: '2gb', badge: 'FLASH SALE', color: 'red',
+        cta_text: 'En profiter maintenant', cta_url: '/pricing',
+        display_type: 'banner', countdown: true, pinned: true
+    },
+    blackfriday: {
+        title: '🖤 BLACK FRIDAY — -70% sur tout !',
+        subtitle: '48h seulement · L\'offre de l\'année ne se rate pas',
+        discount: 70, orig_price: 500, price: 150,
+        server_type: '', badge: 'BLACK FRIDAY', color: 'gold',
+        cta_text: 'Saisir l\'offre', cta_url: '/pricing',
+        display_type: 'banner', countdown: true, pinned: true
+    },
+    premium: {
+        title: '👑 Passez au Plan 4GB — -30% aujourd\'hui !',
+        subtitle: 'Doublez vos ressources à prix privilège · Offre limitée',
+        discount: 30, orig_price: 350, price: 245,
+        server_type: '4gb', badge: 'UPGRADE', color: 'purple',
+        cta_text: 'Passer au Premium', cta_url: '/pricing',
+        display_type: 'banner', countdown: false, pinned: false
+    },
+    loyalty: {
+        title: '🎁 Offre fidélité — Merci pour votre confiance !',
+        subtitle: 'Réduction exclusive réservée à nos membres actifs',
+        discount: 25, orig_price: 0, price: 0,
+        server_type: '1gb', badge: 'MERCI', color: 'green',
+        cta_text: 'Profiter de l\'offre', cta_url: '/pricing',
+        display_type: 'ticker', countdown: false, pinned: false
+    },
+    eclair: {
+        title: '⚡ Offre Éclair 24h — -40% · Places limitées !',
+        subtitle: '50 places seulement · Compte à rebours lancé',
+        discount: 40, orig_price: 300, price: 180,
+        server_type: '2gb', badge: 'URGENT', color: 'orange',
+        cta_text: 'Réserver ma place', cta_url: '/pricing',
+        display_type: 'popup', countdown: true, pinned: true
+    },
+    launch: {
+        title: '🚀 Nouveau Plan 8GB — Tarif de lancement -20% !',
+        subtitle: 'Disponible 7 jours seulement · Performances maximales',
+        discount: 20, orig_price: 600, price: 480,
+        server_type: '8gb', badge: 'NEW', color: 'blue',
+        cta_text: 'Découvrir le plan', cta_url: '/pricing',
+        display_type: 'banner', countdown: true, pinned: false
+    }
+};
+
+function applyPromoTemplate(key) {
+    const t = PROMO_TEMPLATES[key];
+    if (!t) return;
+    const set = (id, val) => { const el = document.getElementById(id); if (el) { el.value = val; } };
+    const setChk = (id, val) => { const el = document.getElementById(id); if (el) el.checked = val; };
+    set('promo-title', t.title);
+    set('promo-subtitle', t.subtitle);
+    set('promo-discount', t.discount);
+    set('promo-orig-price', t.orig_price || '');
+    set('promo-price', t.price || '');
+    set('promo-server-type', t.server_type);
+    set('promo-badge', t.badge);
+    set('promo-color', t.color);
+    set('promo-cta-text', t.cta_text);
+    set('promo-cta-url', t.cta_url);
+    set('promo-display-type', t.display_type);
+    setChk('promo-countdown', t.countdown);
+    setChk('promo-pinned', t.pinned);
+    // Déclenche l'aperçu live
+    if (typeof updatePromoPreview === 'function') updatePromoPreview();
+    // Scroll vers le formulaire
+    setTimeout(() => {
+        const form = document.querySelector('#tab-promotions .card:last-of-type') ||
+                     document.querySelector('#tab-promotions .card');
+        if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 100);
+    toast('Template appliqué ! Personnalisez puis publiez.', 'success');
+}
+
 // ===== T002 : SERVICE WORKER =====
 if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('/sw.js').catch(() => {});
 }
 </script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/notifications.js"></script>
 </body>
 </html>

@@ -7,7 +7,7 @@
     'use strict';
 
     const PALETTES = {
-        purple:  { bg: 'linear-gradient(135deg,#6366f1 0%,#7c3aed 100%)', badge: '#fff', badgeBg: 'rgba(255,255,255,.22)', ticker: '#6366f1', glow: 'rgba(99,102,241,.45)' },
+        purple:  { bg: 'linear-gradient(135deg,#FACC15 0%,#7c3aed 100%)', badge: '#fff', badgeBg: 'rgba(255,255,255,.22)', ticker: '#FACC15', glow: 'rgba(250,204,21,.45)' },
         orange:  { bg: 'linear-gradient(135deg,#f97316 0%,#ef4444 100%)', badge: '#fff', badgeBg: 'rgba(255,255,255,.22)', ticker: '#f97316', glow: 'rgba(249,115,22,.45)' },
         green:   { bg: 'linear-gradient(135deg,#10b981 0%,#06b6d4 100%)', badge: '#fff', badgeBg: 'rgba(255,255,255,.22)', ticker: '#10b981', glow: 'rgba(16,185,129,.45)' },
         red:     { bg: 'linear-gradient(135deg,#ef4444 0%,#dc2626 100%)', badge: '#fff', badgeBg: 'rgba(255,255,255,.22)', ticker: '#ef4444', glow: 'rgba(239,68,68,.45)' },
@@ -23,7 +23,7 @@
     #fh-ticker-bar {
         position: fixed; top: 0; left: 0; right: 0; z-index: 99999;
         height: 36px; display: flex; align-items: center; overflow: hidden;
-        box-shadow: 0 2px 16px var(--promo-glow,rgba(99,102,241,.4));
+        box-shadow: 0 2px 16px var(--promo-glow,rgba(250,204,21,.4));
         transition: top .3s;
     }
     #fh-ticker-bar .fh-ticker-close {
@@ -46,7 +46,7 @@
         border-radius: 20px; padding: 1px 10px; margin-right: 10px; font-size: 11px;
     }
     .fh-ticker-pct {
-        display: inline-block; background: #fff; color: var(--promo-ticker, #6366f1);
+        display: inline-block; background: #fff; color: var(--promo-ticker, #FACC15);
         border-radius: 20px; padding: 0px 9px; font-size: 12px; font-weight: 900;
         margin: 0 6px;
     }
@@ -59,7 +59,7 @@
     }
     .fh-promo-card {
         border-radius: 18px; overflow: hidden; position: relative;
-        box-shadow: 0 8px 32px var(--promo-glow,rgba(99,102,241,.3));
+        box-shadow: 0 8px 32px var(--promo-glow,rgba(250,204,21,.3));
         display: flex; min-height: 120px;
     }
     .fh-promo-bg {
@@ -99,7 +99,7 @@
         display: inline-flex; align-items: center; gap: 7px;
         background: #fff; border-radius: 10px; padding: 10px 20px;
         font-size: 13px; font-weight: 800; text-decoration: none; cursor: pointer; border: none;
-        color: var(--promo-ticker, #6366f1); font-family: inherit;
+        color: var(--promo-ticker, #FACC15); font-family: inherit;
         box-shadow: 0 4px 16px rgba(0,0,0,.2); transition: transform .2s, box-shadow .2s;
         white-space: nowrap;
     }
@@ -138,7 +138,7 @@
     .fh-popup-body { background: #fff; padding: 24px 28px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
     .fh-popup-pricing { display: flex; align-items: baseline; gap: 10px; justify-content: center; }
     .fh-popup-orig { font-size: 16px; text-decoration: line-through; color: #94a3b8; font-weight: 600; }
-    .fh-popup-new { font-size: 36px; font-weight: 900; color: var(--promo-ticker,#6366f1); }
+    .fh-popup-new { font-size: 36px; font-weight: 900; color: var(--promo-ticker,#FACC15); }
     .fh-popup-unit { font-size: 13px; color: #94a3b8; font-weight: 600; }
     .fh-popup-cta {
         display: inline-flex; align-items: center; justify-content: center; gap: 8px;

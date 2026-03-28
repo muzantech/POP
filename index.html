@@ -1,16 +1,17 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>FLYHOST — Hébergement Gaming & Applications</title>
     <meta name="description" content="FLYHOST - Hébergement gratuit de serveurs Minecraft, bots Discord, applications et sites web. Déploiement instantané, système de coins.">
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
     <!-- Fonts & Icons -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
 
         * {
@@ -20,35 +21,35 @@
         }
 
         :root {
-            --accent: #6366f1;
-            --accent-light: #818cf8;
-            --accent-dim: rgba(99, 102, 241, 0.1);
-            --bg: #eef0f7;
-            --surface: rgba(255, 255, 255, 0.75);
-            --surface-strong: rgba(255, 255, 255, 0.92);
-            --border: rgba(99, 102, 241, 0.18);
-            --border-strong: rgba(99, 102, 241, 0.35);
-            --text: #0f172a;
-            --text-secondary: #334155;
-            --text-muted: #64748b;
+            --accent: #FACC15;
+            --accent-light: #FDE047;
+            --accent-dim: rgba(250, 204, 21, 0.10);
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
             --green: #10b981;
             --warning: #f59e0b;
             --error: #ef4444;
-            --radius: 18px;
-            --radius-lg: 24px;
-            --shadow-sm: 0 8px 20px -8px rgba(99, 102, 241, 0.2);
-            --shadow-hover: 0 20px 30px -12px rgba(99, 102, 241, 0.3);
+            --radius: 14px;
+            --radius-lg: 20px;
+            --shadow-sm: 0 4px 20px rgba(0,0,0,0.4);
+            --shadow-hover: 0 8px 32px rgba(250,204,21,0.20);
         }
 
         [data-theme="dark"] {
-            --bg: #0d1117;
-            --surface: rgba(22,27,34,0.85);
-            --surface-strong: rgba(30,37,48,0.95);
-            --border: rgba(99,102,241,0.25);
-            --border-strong: rgba(99,102,241,0.45);
-            --text: #f0f6fc;
-            --text-secondary: #c9d1d9;
-            --text-muted: #8b949e;
+            --bg: #09090B;
+            --surface: rgba(18,18,22,0.90);
+            --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14);
+            --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA;
+            --text-secondary: #A1A1AA;
+            --text-muted: #52525B;
         }
 
         .theme-toggle-btn {
@@ -84,9 +85,9 @@
             opacity: 0.35;
             animation: float 25s infinite alternate ease-in-out;
         }
-        .orb1 { width: 600px; height: 600px; background: rgba(99,102,241,0.6); top: -200px; left: -100px; animation-duration: 20s; }
-        .orb2 { width: 500px; height: 500px; background: rgba(139,92,246,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
-        .orb3 { width: 400px; height: 400px; background: rgba(45,212,191,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
+        .orb1 { width: 600px; height: 600px; background: rgba(250,204,21,0.55); top: -200px; left: -100px; animation-duration: 20s; }
+        .orb2 { width: 500px; height: 500px; background: rgba(234,88,12,0.5); bottom: -150px; right: -100px; animation-duration: 28s; animation-delay: -5s; }
+        .orb3 { width: 400px; height: 400px; background: rgba(202,138,4,0.5); top: 40%; left: 40%; animation-duration: 22s; animation-delay: -2s; }
 
         /* ========== ANIMATIONS ========== */
         @keyframes float { 0%{transform:translate(0,0) scale(1);} 100%{transform:translate(80px,-60px) scale(1.3);} }
@@ -109,7 +110,7 @@
         .topbar {
             position: fixed;
             top: 0; width: 100%; height: 64px;
-            background: #1e1e2e;
+            background: rgba(9,9,11,0.95);
             border-top: 3px solid var(--accent);
             z-index: 90;
             display: flex; align-items: center;
@@ -146,7 +147,8 @@
             background: var(--accent);
             display: flex; align-items: center; justify-content: center;
             font-weight: 800; font-size: 16px;
-            box-shadow: 0 4px 12px rgba(99,102,241,0.3);
+            color: #09090B;
+            box-shadow: 0 4px 12px rgba(250,204,21,0.25);
             animation: glowPulse 3s infinite;
             flex-shrink: 0;
         }
@@ -158,13 +160,13 @@
         .topbar-auth-btns { display: flex; align-items: center; gap: 8px; }
         .tb-btn-ghost { color: rgba(255,255,255,0.85); text-decoration: none; font-size: 13px; font-weight: 600; padding: 7px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.2); transition: all 0.2s; }
         .tb-btn-ghost:hover { background: rgba(255,255,255,0.1); color: white; border-color: rgba(255,255,255,0.4); }
-        .tb-btn-accent { background: var(--accent); color: white; text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 8px; transition: all 0.2s; }
+        .tb-btn-accent { background: var(--accent); color: #09090B; text-decoration: none; font-size: 13px; font-weight: 700; padding: 7px 16px; border-radius: 8px; transition: all 0.2s; }
         .tb-btn-accent:hover { background: var(--accent-light); transform: translateY(-1px); }
         .avatar-circle {
             width: 38px; height: 38px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: var(--accent);
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 15px; color: white;
+            font-weight: 800; font-size: 15px; color: #09090B;
             cursor: pointer; border: 2px solid rgba(255,255,255,0.2);
             transition: all 0.3s cubic-bezier(0.4,0,0.2,1);
             flex-shrink: 0;
@@ -175,10 +177,10 @@
         .drawer {
             position: fixed; top: 0; left: 0;
             width: 300px; height: 100vh;
-            background: rgba(238,240,247,0.97);
+            background: rgba(12,12,16,0.98);
             backdrop-filter: blur(24px);
             border-right: 1px solid var(--border);
-            box-shadow: 4px 0 40px rgba(99,102,241,0.15);
+            box-shadow: 4px 0 40px rgba(250,204,21,0.15);
             z-index: 200;
             transform: translateX(-100%);
             transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
@@ -210,9 +212,9 @@
         }
         .drawer-avatar {
             width: 56px; height: 56px; border-radius: 14px;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
             display: flex; align-items: center; justify-content: center;
-            font-weight: 700; font-size: 22px; color: white;
+            font-weight: 700; font-size: 22px; color: #09090B;
             flex-shrink: 0;
         }
         .drawer-user-info { flex: 1; min-width: 0; }
@@ -246,7 +248,7 @@
         .nav-item i { width: 20px; font-size: 16px; color: var(--accent); transition: all 0.3s ease; }
         .nav-item:hover i { transform: scale(1.2); }
         .nav-item:hover { background: var(--accent-dim); color: var(--accent); }
-        .nav-item.active { background: var(--accent); color: white; }
+        .nav-item.active { background: var(--accent); color: #09090B; }
         .nav-item.active i { color: white; }
 
         .drawer-footer { padding: 20px; border-top: 1px solid var(--border); }
@@ -479,25 +481,25 @@
             font-family: inherit;
             text-decoration: none;
         }
-        .btn-login:hover { background: white; color: var(--text); }
+        .btn-login:hover { background: var(--surface-strong); color: var(--text); }
         .btn-cta {
             padding: 8px 18px;
             border-radius: 9px;
             font-size: 14px;
             font-weight: 700;
-            color: white;
+            color: #09090B;
             background: var(--accent);
             border: none;
             cursor: pointer;
             font-family: inherit;
-            box-shadow: 0 3px 12px rgba(99, 102, 241, 0.3);
+            box-shadow: 0 3px 12px rgba(250, 204, 21, 0.3);
             transition: all 0.2s;
             text-decoration: none;
             display: flex;
             align-items: center;
             gap: 6px;
         }
-        .btn-cta:hover { background: #5254d4; transform: translateY(-2px); }
+        .btn-cta:hover { background: var(--accent-light); transform: translateY(-2px); }
 
         
         .page {
@@ -540,7 +542,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            color: white;
+            color: #09090B;
             font-size: 9px;
         }
 
@@ -574,20 +576,20 @@
             padding: 13px 26px;
             border-radius: 11px;
             background: var(--accent);
-            color: white;
+            color: #09090B;
             font-size: 15px;
             font-weight: 700;
             border: none;
             cursor: pointer;
             font-family: inherit;
-            box-shadow: 0 5px 18px rgba(99, 102, 241, 0.35);
+            box-shadow: 0 5px 18px rgba(250, 204, 21, 0.35);
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
             gap: 8px;
             text-decoration: none;
         }
-        .btn-primary:hover { background: #5254d4; transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .btn-primary:hover { background: var(--accent-light); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
         .btn-secondary {
             padding: 13px 26px;
             border-radius: 11px;
@@ -605,7 +607,7 @@
             gap: 8px;
             text-decoration: none;
         }
-        .btn-secondary:hover { background: white; transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+        .btn-secondary:hover { background: rgba(255,255,255,0.06); transform: translateY(-3px); box-shadow: var(--shadow-hover); }
 
         /* Hero card */
         .hero-card {
@@ -636,7 +638,7 @@
             align-items: center;
             justify-content: space-between;
             padding: 10px 0;
-            border-bottom: 1px solid rgba(99, 102, 241, 0.08);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.08);
             font-size: 14px;
         }
         .hcard-row:last-child { border-bottom: none; }
@@ -722,11 +724,11 @@
         .feat-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.6; }
 
         /* Colored feat icons */
-        .feat-card:nth-child(1) .feat-icon { background: rgba(99,102,241,0.12); color: var(--accent); }
+        .feat-card:nth-child(1) .feat-icon { background: rgba(250,204,21,0.12); color: var(--accent); }
         .feat-card:nth-child(2) .feat-icon { background: rgba(245,158,11,0.12); color: #d97706; }
         .feat-card:nth-child(3) .feat-icon { background: rgba(16,185,129,0.12); color: var(--green); }
         .feat-card:nth-child(4) .feat-icon { background: rgba(239,68,68,0.1); color: #ef4444; }
-        .feat-card:nth-child(5) .feat-icon { background: rgba(139,92,246,0.12); color: #8b5cf6; }
+        .feat-card:nth-child(5) .feat-icon { background: rgba(234,88,12,0.12); color: #CA8A04; }
         .feat-card:nth-child(6) .feat-icon { background: rgba(59,130,246,0.12); color: #3b82f6; }
 
         /* Tech ticker */
@@ -766,10 +768,10 @@
         .step-card:hover { transform: translateY(-4px); border-color: var(--border-strong); }
         .step-num {
             width: 56px; height: 56px; border-radius: 50%;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
-            color: white; font-size: 22px; font-weight: 800;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #09090B; font-size: 22px; font-weight: 800;
             display: flex; align-items: center; justify-content: center;
-            margin: 0 auto 18px; box-shadow: 0 8px 20px rgba(99,102,241,0.3);
+            margin: 0 auto 18px; box-shadow: 0 8px 20px rgba(250,204,21,0.3);
         }
         .step-card h3 { font-size: 16px; font-weight: 700; margin-bottom: 8px; }
         .step-card p { font-size: 13.5px; color: var(--text-secondary); line-height: 1.5; }
@@ -789,7 +791,7 @@
         .cta-section .cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
         .cta-btn-white {
             padding: 14px 28px; border-radius: 30px;
-            background: white; color: var(--accent);
+            background: rgba(255,255,255,0.06); color: var(--accent);
             font-weight: 700; font-size: 15px; text-decoration: none;
             transition: all 0.2s; display: flex; align-items: center; gap: 8px;
         }
@@ -824,7 +826,7 @@
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(99, 102, 241, 0.1), transparent 60%);
+            background: radial-gradient(400px circle at var(--x, 50%) var(--y, 50%), rgba(250, 204, 21, 0.1), transparent 60%);
             opacity: 0;
             transition: opacity 0.3s;
             pointer-events: none;
@@ -838,7 +840,7 @@
         .plan-card.featured {
             background: var(--accent);
             border-color: transparent;
-            box-shadow: 0 18px 40px -12px rgba(99, 102, 241, 0.5);
+            box-shadow: 0 18px 40px -12px rgba(250, 204, 21, 0.5);
         }
         .plan-card.featured:hover { transform: translateY(-10px) scale(1.02); }
 
@@ -853,7 +855,7 @@
             margin-bottom: 12px;
         }
         .b-free   { background: rgba(16,185,129,0.12); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
-        .b-pop    { background: white; color: var(--accent); }
+        .b-pop    { background: rgba(255,255,255,0.06); color: var(--accent); }
         .b-power  { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--border-strong); }
         .b-admin  { background: rgba(245,158,11,0.12); color: #d97706; border: 1px solid rgba(245,158,11,0.2); }
 
@@ -886,7 +888,7 @@
             padding: 6px 0;
             font-size: 13.5px;
             color: var(--text-secondary);
-            border-bottom: 1px solid rgba(99, 102, 241, 0.05);
+            border-bottom: 1px solid rgba(250, 204, 21, 0.05);
         }
         .plan-specs li:last-child { border-bottom: none; }
         .plan-specs li i { color: var(--green); font-size: 10px; width: 12px; }
@@ -905,11 +907,11 @@
             font-family: inherit;
             transition: all 0.2s;
             border: 1.5px solid var(--border-strong);
-            background: white;
+            background: var(--surface-strong);
             color: var(--accent);
         }
-        .plan-btn:hover { background: var(--accent); color: white; border-color: var(--accent); transform: translateY(-2px); }
-        .plan-btn.fb { background: white; color: var(--accent); border-color: transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+        .plan-btn:hover { background: var(--accent); color: #09090B; border-color: var(--accent); transform: translateY(-2px); }
+        .plan-btn.fb { background: var(--accent-dim); color: var(--accent); border-color: transparent; box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
 
         
         .stats-grid {
@@ -994,7 +996,7 @@
         }
         .footer-socials a:hover {
             background: var(--accent);
-            color: white;
+            color: #09090B;
             border-color: var(--accent);
             transform: translateY(-3px);
         }
@@ -1023,6 +1025,19 @@
             border-top: 1px solid var(--border);
             font-size: 13px;
             color: var(--text-muted);
+        }
+        .nav-logo {
+            display: flex; align-items: center; gap: 10px;
+            text-decoration: none; font-weight: 800; font-size: 18px;
+            color: var(--text);
+        }
+        .nav-logo-mark {
+            width: 36px; height: 36px; border-radius: 9px;
+            background: var(--accent);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 800; font-size: 14px; color: #09090B;
+            box-shadow: 0 3px 10px rgba(250,204,21,0.25);
+            flex-shrink: 0;
         }
 
         @keyframes pulse {
@@ -1123,15 +1138,15 @@
         .video-player-box {
             position: relative; border-radius: 20px; overflow: hidden;
             background: #0a0a1a; border: 2px solid var(--border-strong);
-            box-shadow: 0 0 60px rgba(99,102,241,0.25), 0 30px 60px rgba(0,0,0,0.5);
+            box-shadow: 0 0 60px rgba(250,204,21,0.25), 0 30px 60px rgba(0,0,0,0.5);
             max-width: 860px; margin: 0 auto;
             transition: box-shadow 0.3s;
         }
-        .video-player-box:hover { box-shadow: 0 0 100px rgba(99,102,241,0.4), 0 40px 80px rgba(0,0,0,0.5); }
+        .video-player-box:hover { box-shadow: 0 0 100px rgba(250,204,21,0.4), 0 40px 80px rgba(0,0,0,0.5); }
         .video-player-box video { display: block; width: 100%; border-radius: 18px; }
         .video-glow-ring {
             position: absolute; inset: -3px; border-radius: 23px; z-index: -1;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6, #06b6d4);
+            background: linear-gradient(135deg, var(--accent), #CA8A04, #06b6d4);
             opacity: 0.6; filter: blur(8px);
         }
 
@@ -1146,7 +1161,7 @@
         .welcome-modal {
             background: var(--surface-strong); border: 1px solid var(--border-strong);
             border-radius: 24px; padding: 32px; max-width: 720px; width: 94%;
-            box-shadow: 0 0 80px rgba(99,102,241,0.4), 0 40px 80px rgba(0,0,0,0.6);
+            box-shadow: 0 0 80px rgba(250,204,21,0.4), 0 40px 80px rgba(0,0,0,0.6);
             transform: scale(0.9) translateY(30px); transition: transform 0.4s;
             position: relative;
         }
@@ -1174,29 +1189,42 @@
         .welcome-modal-footer p { font-size: 13px; color: var(--text-muted); }
         .welcome-skip { display: flex; align-items: center; gap: 8px; }
         .welcome-skip label { font-size: 13px; color: var(--text-muted); cursor: pointer; }
-        .btn-watch { background: linear-gradient(135deg, var(--accent), #8b5cf6); color: white; border: none;
+        .btn-watch { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #09090B; border: none;
             padding: 10px 22px; border-radius: 30px; font-weight: 700; font-size: 14px;
             cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.2s; }
-        .btn-watch:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(99,102,241,0.4); }
+        .btn-watch:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(250,204,21,0.4); }
 
         /* Floating watch button */
         .floating-watch {
             position: fixed; bottom: 30px; right: 30px; z-index: 1000;
-            background: linear-gradient(135deg, var(--accent), #8b5cf6);
-            color: white; border: none; border-radius: 50px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+            color: #09090B; border: none; border-radius: 50px;
             padding: 12px 22px; font-weight: 700; font-size: 14px;
             cursor: pointer; display: flex; align-items: center; gap: 8px;
-            box-shadow: 0 8px 30px rgba(99,102,241,0.5); transition: all 0.3s;
+            box-shadow: 0 8px 30px rgba(250,204,21,0.5); transition: all 0.3s;
             animation: pulse-glow 2.5s ease-in-out infinite;
         }
         .floating-watch:hover { transform: translateY(-3px) scale(1.04); }
-        @keyframes pulse-glow {
-            0%, 100% { box-shadow: 0 8px 30px rgba(99,102,241,0.5); }
-            50% { box-shadow: 0 8px 50px rgba(99,102,241,0.9); }
+        @media (max-width: 480px) {
+            .floating-watch { padding: 14px; border-radius: 50%; bottom: 20px; right: 16px; }
+            .floating-watch .fw-label { display: none; }
         }
-    
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 8px 30px rgba(250,204,21,0.5); }
+            50% { box-shadow: 0 8px 50px rgba(250,204,21,0.9); }
+        }
+
+        /* iOS — évite zoom automatique sur focus */
+        input, select, textarea { font-size: 16px; }
+
+        /* Hero card fluide */
+        @media (max-width: 480px) {
+            .hero-card { max-width: calc(100vw - 24px) !important; }
+        }
+
     </style>
     <script src="/promo-bar.js" defer></script>
+    <script src="/translations.js" defer></script>
 </head>
 <body>
     <!-- MODAL BIENVENUE VIDÉO -->
@@ -1228,7 +1256,7 @@
 
     <!-- Bouton flottant pour revoir la vidéo -->
     <button class="floating-watch" onclick="openWelcomeVideo()" id="floatingWatchBtn" title="Voir le tutoriel de déploiement">
-        <i class="fas fa-play-circle"></i> Comment déployer ?
+        <i class="fas fa-play-circle"></i><span class="fw-label"> Comment déployer ?</span>
     </button>
 
     <!-- FOND ANIMÉ -->
@@ -1248,11 +1276,13 @@
             <a href="#plans" class="tb-nav-link">Tarifs</a>
             <a href="/forum" class="tb-nav-link">Forum</a>
             <a href="/marketplace" class="tb-nav-link">Marketplace</a>
+            <a href="/docs" class="tb-nav-link">Documentation</a>
         </nav>
         <div class="topbar-right">
             <button class="theme-toggle-btn" onclick="toggleTheme()" title="Mode sombre/clair">
                 <i id="themeIcon" class="fas fa-moon"></i>
             </button>
+            <button id="lang-toggle-btn" onclick="FHLang.toggleLang()" style="background:transparent;border:1px solid rgba(255,255,255,0.2);color:rgba(255,255,255,0.85);font-size:12px;font-weight:700;padding:6px 12px;border-radius:8px;cursor:pointer;transition:all 0.2s;font-family:inherit;" title="Switch language">EN</button>
             <div class="topbar-auth-btns" id="guestButtons">
                 <a href="/login" class="tb-btn-ghost">Connexion</a>
                 <a href="/register" class="tb-btn-accent">S'inscrire</a>
@@ -1361,13 +1391,13 @@
             <div>
                 <div class="hero-eyebrow">
                     <span class="eyebrow-dot"><i class="fas fa-check"></i></span>
-                    100% gratuit · Aucune carte requise
+                    <span data-i18n="hero.badge">100% gratuit · Aucune carte requise</span>
                 </div>
-                <h1>Hébergez vos<br>serveurs <em>en 30&nbsp;sec.</em></h1>
-                <p class="hero-desc">Créez vos serveurs Minecraft, bots Discord et applications web en quelques clics. Gagnez des coins chaque jour pour renouveler sans payer.</p>
+                <h1 data-i18n="hero.title">Hébergez vos<br>serveurs <em>en 30&nbsp;sec.</em></h1>
+                <p class="hero-desc" data-i18n="hero.desc">Créez vos serveurs Minecraft, bots Discord et applications web en quelques clics. Gagnez des coins chaque jour pour renouveler sans payer.</p>
                 <div class="hero-btns">
-                    <a href="/register" class="btn-primary"><i class="fas fa-rocket"></i> Créer un compte</a>
-                    <a href="#plans" class="btn-secondary"><i class="fas fa-layer-group"></i> Voir les plans</a>
+                    <a href="/register" class="btn-primary" data-i18n="hero.cta.register"><i class="fas fa-rocket"></i> Créer un compte</a>
+                    <a href="#plans" class="btn-secondary" data-i18n="hero.cta.plans"><i class="fas fa-layer-group"></i> Voir les plans</a>
                 </div>
             </div>
             <div class="hero-card">
@@ -1420,8 +1450,8 @@
 
         <!-- FEATURES -->
         <section class="section" id="features">
-            <div class="sec-label">Pourquoi FLYHOST</div>
-            <div class="sec-title">Tout ce dont vous avez besoin</div>
+            <div class="sec-label" data-i18n="features.label">Pourquoi FLYHOST</div>
+            <div class="sec-title" data-i18n="features.title">Tout ce dont vous avez besoin</div>
             <div class="features-grid">
                 <div class="feat-card">
                     <div class="feat-icon"><i class="fas fa-bolt"></i></div>
@@ -1456,10 +1486,51 @@
             </div>
         </section>
 
+        <!-- TESTIMONIALS -->
+        <section class="section" id="testimonials">
+            <div class="sec-label">Ils nous font confiance</div>
+            <div class="sec-title">Ce que disent nos utilisateurs</div>
+            <div class="features-grid">
+                <div class="feat-card" style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#FACC15,#CA8A04);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:#09090B;flex-shrink:0;">K</div>
+                        <div>
+                            <div style="font-weight:700;font-size:14px;">Kwame_Dev</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Bot Discord</div>
+                        </div>
+                        <div style="margin-left:auto;color:#FACC15;font-size:12px;">★★★★★</div>
+                    </div>
+                    <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.65;">"Mon bot Discord tourne en permanence depuis 3 semaines sans interruption. Le déploiement depuis GitHub m'a pris moins de 2 minutes. Impressionnant."</p>
+                </div>
+                <div class="feat-card" style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#25D366,#128C7E);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:white;flex-shrink:0;">A</div>
+                        <div>
+                            <div style="font-weight:700;font-size:14px;">Aminata_225</div>
+                            <div style="font-size:12px;color:var(--text-muted);">Bot WhatsApp</div>
+                        </div>
+                        <div style="margin-left:auto;color:#FACC15;font-size:12px;">★★★★★</div>
+                    </div>
+                    <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.65;">"J'héberge mon bot WhatsApp Baileys ici depuis 1 mois. Les coins quotidiens me permettent de renouveler sans jamais payer. Le support répond en moins d'1 heure."</p>
+                </div>
+                <div class="feat-card" style="display:flex;flex-direction:column;gap:14px;">
+                    <div style="display:flex;align-items:center;gap:12px;">
+                        <div style="width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#3b82f6,#1d4ed8);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;color:white;flex-shrink:0;">T</div>
+                        <div>
+                            <div style="font-weight:700;font-size:14px;">TechToge_CI</div>
+                            <div style="font-size:12px;color:var(--text-muted);">API Python</div>
+                        </div>
+                        <div style="margin-left:auto;color:#FACC15;font-size:12px;">★★★★★</div>
+                    </div>
+                    <p style="font-size:13.5px;color:var(--text-secondary);line-height:1.65;">"J'ai déployé mon API FastAPI en uploadant un simple ZIP. FLYHOST a détecté automatiquement que c'était du Python et a tout configuré. Vraiment zéro effort."</p>
+                </div>
+            </div>
+        </section>
+
         <!-- PLANS -->
         <section class="section" id="plans">
-            <div class="sec-label">Tarifs</div>
-            <div class="sec-title">Choisissez votre plan</div>
+            <div class="sec-label" data-i18n="plans.label">Tarifs</div>
+            <div class="sec-title" data-i18n="plans.title">Choisissez votre plan</div>
             <div class="plans-grid" style="grid-template-columns:repeat(3,1fr);gap:16px;">
                 <div class="plan-card">
                     <div class="plan-badge b-free">Gratuit</div>
@@ -1532,7 +1603,7 @@
                     <button class="plan-btn" onclick="window.location.href='/register'">Choisir</button>
                 </div>
                 <div class="plan-card">
-                    <div class="plan-badge" style="background:linear-gradient(135deg,#6366f1,#8b5cf6);color:white">Illimité</div>
+                    <div class="plan-badge" style="background:linear-gradient(135deg,#FACC15,#CA8A04);color:white">Illimité</div>
                     <div class="plan-name">Plan Illimité</div>
                     <div class="plan-price">200 <span class="price-unit">coins</span></div>
                     <div class="plan-divider"></div>
@@ -1550,8 +1621,8 @@
 
         <!-- STEPS -->
         <section class="section">
-            <div class="sec-label">Comment ça marche</div>
-            <div class="sec-title">Lancé en 3 étapes</div>
+            <div class="sec-label" data-i18n="steps.label">Comment ça marche</div>
+            <div class="sec-title" data-i18n="steps.title">Lancé en 3 étapes</div>
             <div class="steps-grid">
                 <div class="step-card">
                     <div class="step-num">1</div>
@@ -1585,7 +1656,7 @@
                 </div>
             </div>
             <div style="text-align:center;margin-top:28px;">
-                <a href="/register" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:30px;font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--accent),#8b5cf6);color:white;text-decoration:none;">
+                <a href="/register" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:8px;padding:14px 32px;border-radius:30px;font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--accent),#CA8A04);color:white;text-decoration:none;">
                     <i class="fas fa-rocket"></i> Lancer mon serveur gratuitement
                 </a>
             </div>
@@ -1602,7 +1673,7 @@
                         <span class="stat-trend">↑ +12%</span>
                     </div>
                     <div class="stat-num" id="stat-servers-large">187</div>
-                    <div class="stat-lbl">Serveurs actifs</div>
+                    <div class="stat-lbl" data-i18n="stats.servers">Serveurs actifs</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-top">
@@ -1610,7 +1681,7 @@
                         <span class="stat-trend">↑ +8%</span>
                     </div>
                     <div class="stat-num" id="stat-users-large">642</div>
-                    <div class="stat-lbl">Utilisateurs</div>
+                    <div class="stat-lbl" data-i18n="stats.users">Utilisateurs</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-top">
@@ -1618,7 +1689,7 @@
                         <span class="stat-trend">↑ +23%</span>
                     </div>
                     <div class="stat-num" id="stat-deployments">319</div>
-                    <div class="stat-lbl">Déploiements</div>
+                    <div class="stat-lbl" data-i18n="stats.deploys">Déploiements</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-top">
@@ -1634,8 +1705,8 @@
         <!-- CTA FINAL -->
         <section class="section" style="border-top:none; padding-bottom: 30px;">
             <div class="cta-section">
-                <h2>🚀 Prêt à lancer votre projet ?</h2>
-                <p>Rejoignez des centaines d'utilisateurs qui hébergent leur bot WhatsApp, Discord et bien plus encore — gratuitement.</p>
+                <h2 data-i18n="cta.title">🚀 Prêt à lancer votre projet ?</h2>
+                <p data-i18n="cta.desc">Rejoignez des centaines d'utilisateurs qui hébergent leur bot WhatsApp, Discord et bien plus encore — gratuitement.</p>
                 <div class="cta-btns">
                     <a href="/register" class="cta-btn-white"><i class="fas fa-rocket"></i> Commencer gratuitement</a>
                     <a href="#plans" class="cta-btn-outline"><i class="fas fa-layer-group"></i> Voir les plans</a>
@@ -1729,25 +1800,20 @@
                 });
             });
 
-            // Chargement des statistiques depuis l'API (simulation si API non dispo, mais données intégrées)
-            // Les IDs correspondent aux span dans le HTML pour mise à jour éventuelle.
-            // Les valeurs par défaut sont déjà dans le HTML.
-
-            // Exemple de mise à jour dynamique si on veut appeler l'API plus tard :
-            /*
+            // Chargement des statistiques live depuis l'API
             fetch('/api/public/stats')
                 .then(res => res.json())
                 .then(data => {
-                    if (data.success) {
-                        document.getElementById('stat-servers').textContent = data.stats.active_servers;
-                        document.getElementById('stat-users').textContent = data.stats.total_users;
-                        document.getElementById('stat-servers-large').textContent = data.stats.active_servers;
-                        document.getElementById('stat-users-large').textContent = data.stats.total_users;
-                        document.getElementById('stat-deployments').textContent = data.stats.total_deployments;
-                    }
+                    if (!data.success) return;
+                    const s = data.stats;
+                    const set = (id, val) => { const el = document.getElementById(id); if (el && val != null) el.textContent = val; };
+                    set('stat-servers', s.active_servers);
+                    set('stat-servers-large', s.active_servers);
+                    set('stat-users', s.total_users);
+                    set('stat-users-large', s.total_users);
+                    set('stat-deployments', s.total_deployments);
                 })
                 .catch(() => {});
-            */
         })();
     
         // ========== DRAWER / SIDEBAR ==========
@@ -1854,12 +1920,12 @@
 .ai-cinematic-bg {
     position: absolute;
     inset: -24px;
-    background: radial-gradient(ellipse 120% 100% at 50% 100%, rgba(10,6,30,0.97) 60%, rgba(99,102,241,0.18) 100%);
+    background: radial-gradient(ellipse 120% 100% at 50% 100%, rgba(10,6,30,0.97) 60%, rgba(250,204,21,0.18) 100%);
     border-radius: 28px;
     backdrop-filter: blur(20px);
     -webkit-backdrop-filter: blur(20px);
-    border: 1px solid rgba(99,102,241,0.3);
-    box-shadow: 0 -8px 60px rgba(99,102,241,0.25), 0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
+    border: 1px solid rgba(250,204,21,0.3);
+    box-shadow: 0 -8px 60px rgba(250,204,21,0.25), 0 40px 80px rgba(0,0,0,0.6), inset 0 1px 0 rgba(255,255,255,0.06);
     z-index: 0;
 }
 
@@ -1884,7 +1950,7 @@
     position: absolute;
     inset: -8px;
     border-radius: 50%;
-    background: radial-gradient(circle, rgba(99,102,241,0.4) 0%, transparent 70%);
+    background: radial-gradient(circle, rgba(250,204,21,0.4) 0%, transparent 70%);
     animation: ai-glow-pulse 2.4s ease-in-out infinite;
 }
 @keyframes ai-glow-pulse {
@@ -1896,7 +1962,7 @@
     inset: -4px;
     border-radius: 50%;
     border: 2px solid transparent;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6, #06b6d4) border-box;
+    background: linear-gradient(135deg, #FACC15, #CA8A04, #06b6d4) border-box;
     -webkit-mask: linear-gradient(#fff 0 0) padding-box, linear-gradient(#fff 0 0);
     -webkit-mask-composite: destination-out;
     mask-composite: exclude;
@@ -1909,7 +1975,7 @@
     background: linear-gradient(145deg, #1e1b4b 0%, #312e81 40%, #4c1d95 100%);
     display: flex; align-items: center; justify-content: center;
     overflow: hidden;
-    border: 2px solid rgba(99,102,241,0.5);
+    border: 2px solid rgba(250,204,21,0.5);
 }
 .ai-avatar-svg svg { width: 68px; height: 68px; }
 
@@ -1920,7 +1986,7 @@
     transform: translateX(-50%);
     width: 24px; height: 8px;
     border-radius: 50%;
-    background: rgba(99,102,241,0.6);
+    background: rgba(250,204,21,0.55);
     opacity: 0;
     transition: opacity 0.2s;
 }
@@ -1938,7 +2004,7 @@
 .ai-waves.active { opacity: 1; }
 .ai-wave-bar {
     width: 3px; border-radius: 3px;
-    background: linear-gradient(to top, #6366f1, #a5b4fc);
+    background: linear-gradient(to top, #FACC15, #a5b4fc);
     animation: ai-wave 1s ease-in-out infinite;
 }
 .ai-wave-bar:nth-child(1) { height: 6px; animation-delay: 0s; }
@@ -1956,7 +2022,7 @@
 .ai-name {
     font-size: 11px;
     font-weight: 700;
-    color: #818cf8;
+    color: #FDE047;
     text-transform: uppercase;
     letter-spacing: 1.5px;
     margin-bottom: 6px;
@@ -1981,7 +2047,7 @@
     flex: 1; min-width: 140px;
     padding: 11px 16px;
     border-radius: 50px;
-    background: linear-gradient(135deg, #6366f1, #8b5cf6);
+    background: linear-gradient(135deg, #FACC15, #CA8A04);
     color: white;
     font-weight: 700;
     font-size: 13px;
@@ -1989,9 +2055,9 @@
     cursor: pointer;
     font-family: inherit;
     transition: all 0.25s;
-    box-shadow: 0 4px 20px rgba(99,102,241,0.4);
+    box-shadow: 0 4px 20px rgba(250,204,21,0.4);
 }
-.ai-btn-discover:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(99,102,241,0.5); }
+.ai-btn-discover:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(250,204,21,0.5); }
 .ai-btn-skip {
     padding: 11px 16px;
     border-radius: 50px;
@@ -2013,9 +2079,9 @@
     right: 24px;
     width: 56px; height: 56px;
     border-radius: 50%;
-    background: linear-gradient(135deg, #4c1d95, #6366f1);
-    border: 2px solid rgba(99,102,241,0.6);
-    box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 0 0 rgba(99,102,241,0.4);
+    background: linear-gradient(135deg, #4c1d95, #FACC15);
+    border: 2px solid rgba(250,204,21,0.6);
+    box-shadow: 0 4px 20px rgba(250,204,21,0.4), 0 0 0 0 rgba(250,204,21,0.4);
     cursor: pointer;
     z-index: 9998;
     display: none;
@@ -2027,8 +2093,8 @@
 #ai-mini-bubble:hover { transform: scale(1.1); }
 #ai-mini-bubble svg { width: 28px; height: 28px; }
 @keyframes ai-bubble-pulse {
-    0%, 100% { box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 0 0 rgba(99,102,241,0.3); }
-    50% { box-shadow: 0 4px 20px rgba(99,102,241,0.4), 0 0 0 12px rgba(99,102,241,0); }
+    0%, 100% { box-shadow: 0 4px 20px rgba(250,204,21,0.4), 0 0 0 0 rgba(250,204,21,0.3); }
+    50% { box-shadow: 0 4px 20px rgba(250,204,21,0.4), 0 0 0 12px rgba(250,204,21,0); }
 }
 
 @media (max-width: 480px) {
@@ -2068,19 +2134,19 @@
                     <defs>
                         <radialGradient id="headGrad" cx="40%" cy="35%">
                             <stop offset="0%" stop-color="#a5b4fc"/>
-                            <stop offset="100%" stop-color="#6366f1"/>
+                            <stop offset="100%" stop-color="#FACC15"/>
                         </radialGradient>
                         <linearGradient id="bodyGrad" x1="18" y1="38" x2="50" y2="56" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#4c1d95"/>
-                            <stop offset="100%" stop-color="#6366f1"/>
+                            <stop offset="100%" stop-color="#FACC15"/>
                         </linearGradient>
                         <linearGradient id="collarGrad" x1="28" y1="37" x2="40" y2="44" gradientUnits="userSpaceOnUse">
                             <stop offset="0%" stop-color="#c4b5fd"/>
-                            <stop offset="100%" stop-color="#818cf8"/>
+                            <stop offset="100%" stop-color="#FDE047"/>
                         </linearGradient>
                         <radialGradient id="auraGrad">
                             <stop offset="0%" stop-color="#e0e7ff"/>
-                            <stop offset="100%" stop-color="#6366f1" stop-opacity="0"/>
+                            <stop offset="100%" stop-color="#FACC15" stop-opacity="0"/>
                         </radialGradient>
                     </defs>
                 </svg>
@@ -2114,7 +2180,7 @@
 <div id="ai-mini-bubble" onclick="aiShowFull()" title="Revoir l'assistant">
     <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
         <circle cx="14" cy="10" r="5.5" fill="#a5b4fc"/>
-        <path d="M5 24 C5 18 8 15 14 14 C20 15 23 18 23 24" fill="#6366f1"/>
+        <path d="M5 24 C5 18 8 15 14 14 C20 15 23 18 23 24" fill="#FACC15"/>
         <circle cx="14" cy="5" r="2" fill="#e0e7ff" opacity="0.6"/>
     </svg>
 </div>
@@ -2161,7 +2227,7 @@
             const a = p.alpha * Math.sin(p.life * Math.PI);
             ctx.beginPath();
             ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(139,92,246,${a})`;
+            ctx.fillStyle = `rgba(234,88,12,${a})`;
             ctx.fill();
         });
         requestAnimationFrame(drawParticles);

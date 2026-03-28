@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" data-theme="light">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,19 +7,20 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/global.css">
     <style>
         :root {
-            --accent: #6366f1; --accent-light: #818cf8; --accent-dim: rgba(99,102,241,0.1);
-            --bg: #eef0f7; --surface: rgba(255,255,255,0.75); --surface-strong: rgba(255,255,255,0.92);
-            --border: rgba(99,102,241,0.18); --border-strong: rgba(99,102,241,0.35);
-            --text: #0f172a; --text-secondary: #334155; --text-muted: #64748b;
+            --accent: #FACC15; --accent-light: #FDE047; --accent-dim: rgba(250,204,21,0.10);
+            --bg: #09090B; --surface: rgba(18,18,22,0.90); --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14); --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA; --text-secondary: #A1A1AA; --text-muted: #52525B;
             --green: #10b981; --warning: #f59e0b; --error: #ef4444;
-            --radius: 18px; --radius-lg: 24px;
+            --radius: 14px; --radius-lg: 20px;
         }
         [data-theme="dark"] {
-            --bg: #0d1117; --surface: rgba(22,27,34,0.85); --surface-strong: rgba(30,37,48,0.95);
-            --border: rgba(99,102,241,0.25); --border-strong: rgba(99,102,241,0.45);
-            --text: #f0f6fc; --text-secondary: #c9d1d9; --text-muted: #8b949e;
+            --bg: #09090B; --surface: rgba(18,18,22,0.90); --surface-strong: rgba(28,28,35,0.97);
+            --border: rgba(250,204,21,0.14); --border-strong: rgba(250,204,21,0.32);
+            --text: #FAFAFA; --text-secondary: #A1A1AA; --text-muted: #52525B;
         }
         * { margin:0; padding:0; box-sizing:border-box; }
         body { font-family:'Plus Jakarta Sans',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; }
@@ -106,8 +107,33 @@
         .empty-state { text-align:center; padding:60px 20px; color:var(--text-muted); }
         .empty-state i { font-size:48px; margin-bottom:16px; opacity:0.4; }
         .loading { text-align:center; padding:40px; color:var(--text-muted); }
+
+        @media(max-width:768px){
+            .container{padding:16px 12px;}
+            .forum-toolbar{flex-direction:column;align-items:stretch;gap:10px;}
+            .category-tabs{flex-wrap:wrap;}
+            .new-thread-btn{width:100%;justify-content:center;}
+            .thread-footer{flex-wrap:wrap;gap:8px;}
+            .modal-box{padding:20px 14px;}
+            .modal-actions{flex-direction:column;}
+            .modal-actions .btn-primary,.modal-actions .btn-secondary{width:100%;}
+        }
+
+        @media(max-width:480px){
+            .page-header h1{font-size:22px;}
+            .thread-title{font-size:14px;}
+            .cat-tab{padding:5px 12px;font-size:12px;}
+            .post-card{padding:14px;}
+        }
+
+        @media(max-width:360px){
+            .container{padding:12px 8px;}
+            .page-header h1{font-size:18px;}
+            .cat-tab{padding:5px 9px;font-size:11px;}
+            .thread-card{padding:12px 14px;}
+        }
     </style>
-    <meta name="theme-color" content="#6366f1">
+    <meta name="theme-color" content="#FACC15">
     <link rel="manifest" href="/manifest.json">
 </head>
 <body>
@@ -327,5 +353,6 @@
         if (urlThreadId) { openThread(urlThreadId); } else { loadThreads(); }
     </script>
 <script>if("serviceWorker" in navigator)navigator.serviceWorker.register("/sw.js").catch(()=>{});</script>
+<script src="/notifications.js"></script>
 </body>
 </html>
